@@ -192,27 +192,59 @@ class PhysicalHubResolver
         // 2. WILAYAH LUAR JABODETABEK (Semarang, Lampung, Surabaya, Bandung, dll)
         // ---------------------------------------------------------------------
         else {
-            // Bandar Lampung & Provinsi Lampung
+            // Bandar Lampung & Provinsi Lampung (15 Cabang Kota/Kabupaten)
             if (str_contains($cityNameLower, 'lampung') || str_contains($provinceName, 'lampung') || str_contains($citySlug, 'lampung') || str_contains($citySlug, 'metro')) {
-                $hub = [
-                    'name'             => 'Pool Armada Cabang Kedaton',
-                    'code'             => 'HUB-LMP-03',
-                    'street_address'   => 'Jl. Danau Towuti No. 9',
-                    'locality'         => 'Kedaton',
-                    'city_name'        => 'Bandar Lampung',
-                    'province_name'    => 'Lampung',
-                    'postal_code'      => '35148',
-                    'full_address'     => 'Jl. Danau Towuti No. 9, Kedaton, Kota Bandar Lampung, Lampung 35148',
-                    'telephone'        => '+6281385404000',
-                    'display_phone'    => '0813-8540-4000',
-                    'radius_km'        => 45,
-                    'latitude'         => -5.388639,
-                    'longitude'        => 105.265417,
-                    'coverage_region'  => 'Bandar Lampung, Metro, & Seluruh Provinsi Lampung',
-                    'is_jabodetabek'   => false,
-                    'is_headquarters'  => false,
-                    'headquarters'     => null,
-                ];
+                $rawWa = ($city && !empty($city->whatsapp_number))
+                    ? (preg_replace('/[^0-9]/', '', (string) $city->whatsapp_number) ?: '6281385404000')
+                    : '6281385404000';
+                $telFormatted = '+' . $rawWa;
+                $displayPhone = str_starts_with($rawWa, '62') ? ('0' . substr($rawWa, 2)) : $rawWa;
+
+                if ($citySlug === 'bandar-lampung') {
+                    $hub = [
+                        'name'             => 'Pool Armada Cabang Kedaton',
+                        'code'             => 'HUB-LMP-03',
+                        'street_address'   => $city->street_address ?: 'Jl. Danau Towuti No. 9',
+                        'locality'         => $city->district_locality ?: 'Kedaton',
+                        'city_name'        => 'Bandar Lampung',
+                        'province_name'    => 'Lampung',
+                        'postal_code'      => $city->postal_code ?: '35148',
+                        'full_address'     => ($city->street_address ?: 'Jl. Danau Towuti No. 9') . ', ' . ($city->district_locality ?: 'Kedaton, Kota Bandar Lampung') . ', Lampung ' . ($city->postal_code ?: '35148'),
+                        'telephone'        => $telFormatted,
+                        'display_phone'    => $displayPhone,
+                        'radius_km'        => 45,
+                        'latitude'         => $city->latitude ? (float) $city->latitude : -5.388639,
+                        'longitude'        => $city->longitude ? (float) $city->longitude : 105.265417,
+                        'coverage_region'  => 'Bandar Lampung, Metro, & Seluruh Provinsi Lampung',
+                        'is_jabodetabek'   => false,
+                        'is_headquarters'  => false,
+                        'headquarters'     => null,
+                    ];
+                } else {
+                    $street = ($city && !empty($city->street_address)) ? $city->street_address : "Pos Cabang Armada {$cityName}";
+                    $locality = ($city && !empty($city->district_locality)) ? $city->district_locality : $cityName;
+                    $postal = ($city && !empty($city->postal_code)) ? $city->postal_code : '35000';
+
+                    $hub = [
+                        'name'             => "Pool Armada Cabang {$cityName}",
+                        'code'             => 'HUB-LMP-' . strtoupper(substr(preg_replace('/[^a-z]/', '', str_replace('kabupaten-', '', $citySlug)) ?: 'LMP', 0, 3)),
+                        'street_address'   => $street,
+                        'locality'         => $locality,
+                        'city_name'        => $cityName,
+                        'province_name'    => 'Lampung',
+                        'postal_code'      => $postal,
+                        'full_address'     => "{$street}, {$locality}, Provinsi Lampung {$postal}",
+                        'telephone'        => $telFormatted,
+                        'display_phone'    => $displayPhone,
+                        'radius_km'        => 45,
+                        'latitude'         => ($city && $city->latitude) ? (float) $city->latitude : -5.388639,
+                        'longitude'        => ($city && $city->longitude) ? (float) $city->longitude : 105.265417,
+                        'coverage_region'  => "Seluruh Kecamatan di {$city->full_name} & Sekitarnya",
+                        'is_jabodetabek'   => false,
+                        'is_headquarters'  => false,
+                        'headquarters'     => null,
+                    ];
+                }
             } 
             // Semarang & Jawa Tengah (Semarang, Surakarta, Salatiga, Kudus, dll)
             elseif (

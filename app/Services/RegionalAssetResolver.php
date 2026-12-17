@@ -26,7 +26,7 @@ class RegionalAssetResolver
             $folder = 'jawa-barat';
         } elseif (str_contains($provSlug, 'jawa-tengah') || str_contains($citySlug, 'semarang') || str_contains($citySlug, 'surakarta') || str_contains($citySlug, 'solo') || str_contains($citySlug, 'kudus') || str_contains($citySlug, 'tegal') || str_contains($citySlug, 'brebes') || str_contains($citySlug, 'pati')) {
             $folder = 'jawa-tengah';
-        } elseif (str_contains($provSlug, 'lampung') || str_contains($citySlug, 'lampung')) {
+        } elseif (str_contains($provSlug, 'lampung') || str_contains($citySlug, 'lampung') || $citySlug === 'metro') {
             $folder = 'lampung';
         } else {
             // Default region fallback

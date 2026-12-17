@@ -33,7 +33,7 @@ class AreaServiceController extends Controller
      */
     public function indexDirectory()
     {
-        $html = Cache::remember('area_directory_index_v3', 86400, function () {
+        $html = Cache::remember('area_directory_index_v4', 86400, function () {
             $provinces = Province::where('is_active', true)
                 ->with(['cities' => function ($q) {
                     $q->where('is_active', true)->with(['districts' => function ($dq) {
@@ -79,11 +79,15 @@ class AreaServiceController extends Controller
             'gresik'           => 'surabaya',
         ];
 
+        if ($citySlug === 'lampung') {
+            return redirect(route('area.region', 'lampung'), 301);
+        }
+
         if (isset($aliasMap[$citySlug])) {
             return redirect(url("/jasa-saluran-mampet/{$aliasMap[$citySlug]}"), 301);
         }
 
-        $html = Cache::remember("pseo_city_show_v12_{$citySlug}", 86400, function () use ($citySlug) {
+        $html = Cache::remember("pseo_city_show_v13_{$citySlug}", 86400, function () use ($citySlug) {
             // Eager loading relasi City & Districts
             $city = City::where('slug', $citySlug)
                 ->where('is_active', true)
@@ -188,12 +192,12 @@ class AreaServiceController extends Controller
      */
     public function showRegion(string $regionSlug)
     {
-        $html = Cache::remember("area_region_v3_{$regionSlug}", 86400, function () use ($regionSlug) {
+        $html = Cache::remember("area_region_v4_{$regionSlug}", 86400, function () use ($regionSlug) {
             $province = Province::where('slug', $regionSlug)
                 ->where('is_active', true)
                 ->with(['cities' => function ($q) {
                     $q->where('is_active', true)->with(['districts' => function ($dq) {
-                        $dq->where('is_active', true)->orderBy('sort_order')->orderBy('name');
+                        $dq->where('is_active', true)->where('is_indexable', true)->orderBy('sort_order')->orderBy('name');
                     }])->orderBy('sort_order')->orderBy('name');
                 }])
                 ->firstOrFail();
@@ -238,7 +242,7 @@ class AreaServiceController extends Controller
             return redirect(url("/jasa-saluran-mampet/{$aliasMap[$citySlug]}/{$districtSlug}"), 301);
         }
 
-        $html = Cache::remember("pseo_district_show_v9_{$citySlug}_{$districtSlug}", 86400, function () use ($citySlug, $districtSlug) {
+        $html = Cache::remember("pseo_district_show_v10_{$citySlug}_{$districtSlug}", 86400, function () use ($citySlug, $districtSlug) {
             // Eager loading relasi City & Districts
             $city = City::where('slug', $citySlug)
                 ->where('is_active', true)

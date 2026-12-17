@@ -25,7 +25,7 @@ $directorySchema = [
     [
       "@type" => "CollectionPage",
       "name" => "Pusat Wilayah Operasional Jasa Saluran Pipa Mampet - Rootera Plumbing",
-      "description" => "Direktori resmi wilayah operasional pelancaran pipa mampet di Jabodetabek, Semarang, dan Bandar Lampung.",
+      "description" => "Direktori resmi wilayah operasional pelancaran pipa mampet di Jabodetabek, Semarang, dan seluruh Provinsi Lampung (15 Kota & Kabupaten).",
       "url" => route('area-layanan'),
       "provider" => [
         "@type" => "Plumber",
@@ -99,8 +99,9 @@ $directorySchema = [
 
       $jabodetabekCities = $allCities->filter(fn($c) => in_array($c->slug, $jabodetabekSlugs))->values();
       $semarangCity = $allCities->firstWhere('slug', 'semarang');
-      $lampungCity = $allCities->firstWhere('slug', 'bandar-lampung');
-      $otherCities = $allCities->reject(fn($c) => in_array($c->slug, $jabodetabekSlugs) || in_array($c->slug, ['semarang', 'bandar-lampung']))->values();
+      $lampungCities = $allCities->filter(fn($c) => $c->province && $c->province->slug === 'lampung')->values();
+      $lampungSlugs = $lampungCities->pluck('slug')->all();
+      $otherCities = $allCities->reject(fn($c) => in_array($c->slug, $jabodetabekSlugs) || $c->slug === 'semarang' || in_array($c->slug, $lampungSlugs))->values();
     ?>
     <section class="py-10 sm:py-16 bg-slate-50 relative" aria-labelledby="network-heading">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -286,74 +287,90 @@ $directorySchema = [
                 @endif
 
 
-                {{-- HUB 3: KOTA BANDAR LAMPUNG & SEKITARNYA --}}
-                @if($lampungCity)
+                {{-- HUB 3: SELURUH PROVINSI LAMPUNG (15 KOTA & KABUPATEN) --}}
+                @if($lampungCities->isNotEmpty())
                 <?php
                     $lampHeroImg = asset('assets/wilayah/lampung/jasa-saluran-pipa-mampet-menara-siger-lampung-selatan-lampung-rootera-plumbing-6.webp');
+                    $totalLampungDistricts = $lampungCities->sum(fn($c) => $c->districts->count());
                 ?>
                 <div class="province-card-block bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
                     
                     <div class="relative min-h-[160px] sm:min-h-[180px] bg-[#0B3B60] overflow-hidden p-5 sm:p-8 flex flex-col justify-center">
-                        <img src="{{ $lampHeroImg }}" alt="Jasa Saluran Pipa Mampet Kota Bandar Lampung - Rootera Plumbing" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.35]" loading="lazy" decoding="async">
+                        <img src="{{ $lampHeroImg }}" alt="Jasa Saluran Pipa Mampet Provinsi Lampung - Rootera Plumbing" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.35]" loading="lazy" decoding="async">
                         
                         <div class="relative z-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 w-full">
                             <div class="space-y-1.5 max-w-2xl">
                                 <span class="inline-flex items-center gap-1 bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-[10px] sm:text-xs font-bold px-3 py-0.5 rounded-full uppercase">
-                                    📍 Master Hub 3: Bandar Lampung &amp; Sumatera
+                                    📍 Master Hub 3: Provinsi Lampung ({{ $lampungCities->count() }} Kota/Kabupaten)
                                 </span>
                                 <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-tight">
-                                    Jasa Saluran Pipa Mampet Kota Bandar Lampung
+                                    Jasa Saluran Pipa Mampet Seluruh Provinsi Lampung
                                 </h3>
                                 <p class="text-xs sm:text-sm text-slate-200 font-medium leading-relaxed">
-                                    Cabang resmi wilayah Sumatera. Disiagakan di <strong>{{ $lampungCity->districts->count() }} Kecamatan Utama</strong> (Kedaton, Rajabasa, Tanjung Karang, Teluk Betung, Way Halim, Sukarame, &amp; sekitarnya) siap meluncur cepat 24 Jam.
+                                    Cabang lokal resmi di seluruh <strong>{{ $lampungCities->count() }} Kota &amp; Kabupaten Lampung</strong> mencakup <strong>{{ $totalLampungDistricts }} Kecamatan Operasional</strong> (Bandar Lampung, Metro, Lampung Selatan, Pesawaran, Pringsewu, Lampung Tengah, Lampung Timur, Tanggamus, Lampung Utara, hingga Pesisir Barat).
                                 </p>
                             </div>
 
                             <div class="mt-2 md:mt-0 shrink-0">
-                                <a href="{{ route('area.city', $lampungCity->slug) }}" class="w-full md:w-auto min-h-[48px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full inline-flex items-center justify-center gap-2 transition-colors shadow-md">
-                                    <span>Halaman Cabang Bandar Lampung</span>
+                                <a href="{{ route('area.region', 'lampung') }}" class="w-full md:w-auto min-h-[48px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full inline-flex items-center justify-center gap-2 transition-colors shadow-md">
+                                    <span>Hub Provinsi Lampung</span>
                                     <span>&rarr;</span>
                                 </a>
                             </div>
                         </div>
                     </div>
 
-                    {{-- Full-Width District Grid Showcase for Bandar Lampung --}}
-                    <div class="city-search-item p-5 sm:p-6 bg-slate-50/50"
-                         data-city-name="{{ strtolower($lampungCity->name . ' ' . $lampungCity->full_name) }}" 
-                         data-districts="{{ strtolower($lampungCity->districts->pluck('name')->implode(' ')) }}">
-                        
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b border-slate-200 pb-3">
-                            <div>
-                                <h4 class="font-bold text-sm sm:text-base text-slate-900">
-                                    Cakupan {{ $lampungCity->districts->count() }} Kecamatan Operasional di {{ $lampungCity->full_name }}
-                                </h4>
-                                <p class="text-xs text-slate-500">Pilih kecamatan untuk estimasi teknisi meluncur 30-90 menit:</p>
-                            </div>
-                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full self-start sm:self-auto">
-                                ⏱️ SLA Respon: {{ $lampungCity->estimated_arrival ?? '30-45 Mnt' }}
-                            </span>
-                        </div>
+                    {{-- Grid 15 Kota/Kabupaten Lampung --}}
+                    <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 bg-slate-50/50">
+                        @foreach($lampungCities as $city)
+                        <div class="city-search-item bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs hover:shadow-md hover:border-emerald-300 transition-all flex flex-col justify-between"
+                             data-city-name="{{ strtolower($city->name . ' ' . $city->full_name) }}" 
+                             data-districts="{{ strtolower($city->districts->pluck('name')->implode(' ')) }}">
 
-                        <div class="flex flex-wrap gap-2 max-h-60 overflow-y-auto pr-1 scrollbar-thin">
-                            @forelse($lampungCity->districts as $dist)
-                                <a href="{{ url('/jasa-saluran-mampet/' . $lampungCity->slug . '/' . $dist->slug) }}" 
-                                   class="bg-white hover:bg-emerald-50 text-slate-800 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 rounded-xl px-3 py-1.5 text-xs font-semibold shadow-2xs transition-all flex items-center gap-1.5">
-                                    <span>📍</span> {{ $dist->name }}
+                            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">{{ $city->type }}</span>
+                                        <h4 class="font-bold text-sm sm:text-base text-slate-900 leading-snug">
+                                            {{ $city->full_name }}
+                                        </h4>
+                                    </div>
+                                    <span class="bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0">
+                                        {{ $city->estimated_arrival ?? '25-45 Mnt' }}
+                                    </span>
+                                </div>
+
+                                <p class="text-xs text-slate-500">
+                                    Cabang aktif melayani pelancaran saluran &amp; drainase mampet di {{ $city->districts->count() }} kecamatan prioritas.
+                                </p>
+
+                                <details class="group border-t border-slate-100 pt-2.5">
+                                    <summary class="text-xs font-bold text-emerald-600 hover:text-emerald-700 cursor-pointer flex items-center justify-between select-none py-1 min-h-[40px] break-words pr-1">
+                                        <span class="pr-2">Lihat {{ $city->districts->count() }} Kecamatan di {{ $city->name }}</span>
+                                        <span class="group-open:rotate-180 transition-transform text-emerald-600 font-bold text-sm shrink-0">↓</span>
+                                    </summary>
+
+                                    <div class="flex flex-wrap gap-1.5 mt-2 pt-2 border-t border-slate-100 max-h-44 overflow-y-auto pr-1 scrollbar-thin">
+                                        @forelse($city->districts as $dist)
+                                            <a href="{{ url('/jasa-saluran-mampet/' . $city->slug . '/' . $dist->slug) }}" 
+                                               class="bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all break-words max-w-full">
+                                                {{ $dist->name }}
+                                            </a>
+                                        @empty
+                                            <span class="text-[11px] text-slate-400 italic">Kecamatan Utama {{ $city->name }}</span>
+                                        @endforelse
+                                    </div>
+                                </details>
+
+                                <a href="{{ route('area.city', $city->slug) }}" 
+                                   class="w-full min-h-[44px] bg-[#0B3B60] hover:bg-emerald-600 active:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl text-center flex items-center justify-center gap-1.5 transition-colors shadow-xs mt-2">
+                                    <span>Landing Page {{ $city->name }}</span>
+                                    <span>&rarr;</span>
                                 </a>
-                            @empty
-                                <span class="text-xs text-slate-400 italic">Seluruh Kecamatan di Kota Bandar Lampung</span>
-                            @endforelse
-                        </div>
+                            </div>
 
-                        <div class="mt-5 pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-                            <span class="text-xs text-slate-600">
-                                💡 Membutuhkan bantuan darurat pelancaran pipa mampet di Kota Bandar Lampung?
-                            </span>
-                            <a href="{{ route('area.city', $lampungCity->slug) }}" class="w-full sm:w-auto bg-[#0B3B60] hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-5 rounded-xl text-center transition-colors">
-                                Selengkapnya Cabang Bandar Lampung &rarr;
-                            </a>
                         </div>
+                        @endforeach
                     </div>
 
                 </div>

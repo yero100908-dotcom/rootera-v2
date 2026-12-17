@@ -165,6 +165,12 @@ $etaOptions = ['15-25 Menit', '20-30 Menit', '25-35 Menit', '30-40 Menit'];
                             <span>🏢 Hub Utama: Jasa Saluran Mampet {{ $city->name }}</span>
                             <span>→</span>
                         </a>
+                        @if(isset($city->province) && is_object($city->province))
+                        <a href="{{ route('area.region', $city->province->slug) }}" style="background: #1E3A8A; color: #ffffff; padding: 0.7rem 1.35rem; border-radius: 12px; font-weight: 700; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;" class="hover:bg-blue-700 transition">
+                            <span>🗺️ Provinsi {{ $city->province->name }}</span>
+                            <span>→</span>
+                        </a>
+                        @endif
                         @endif
 
                         {{-- 2. Reverse Link ke Homepage (Short-Tail Target Booster) --}}

@@ -981,7 +981,7 @@ $graphSchema = [
 {{-- ========================================================================= --}}
 {{-- 6. TRUST SIGNAL SEKUNDER: POOL ARMADA & TRANSPARANSI HUB FISIK            --}}
 {{-- ========================================================================= --}}
-@if((isset($city) && $city->slug === 'bandar-lampung') || (isset($city->province) && $city->province->slug === 'lampung'))
+@if(isset($city) && $city->slug === 'bandar-lampung')
     <x-workshop-posko-bandar-lampung :city="$city" />
 @endif
 

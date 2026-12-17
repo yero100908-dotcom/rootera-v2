@@ -161,14 +161,16 @@
             {{-- KOLOM 5: CABANG UTAMA LAIN --}}
             <div class="space-y-3">
                 <h4 class="font-bold text-white text-xs uppercase tracking-wider border-b border-blue-500/30 pb-2">
-                    CABANG UTAMA LAIN
+                    CABANG JATENG &amp; LAMPUNG
                 </h4>
                 <ul class="space-y-2 text-xs text-slate-300">
                     <li><a href="{{ url('/jasa-saluran-mampet/semarang') }}" class="hover:text-white transition duration-150 inline-block font-medium">Kota Semarang (Jateng)</a></li>
-                    <li><a href="{{ url('/jasa-saluran-mampet/bandar-lampung') }}" class="hover:text-white transition duration-150 inline-block font-medium">Kota Bandar Lampung (Lampung)</a></li>
-                    <li><a href="{{ url('/jasa-saluran-mampet/kabupaten-bekasi') }}" class="hover:text-white transition duration-150 inline-block font-medium">Kawasan Industri Cikarang</a></li>
-                    <li><a href="{{ url('/jasa-saluran-mampet/tangerang-selatan') }}" class="hover:text-white transition duration-150 inline-block font-medium">Area BSD &amp; Alam Sutera</a></li>
-                    <li><a href="{{ url('/jasa-saluran-mampet/kabupaten-bogor') }}" class="hover:text-white transition duration-150 inline-block font-medium">Area Sentul &amp; Cibinong</a></li>
+                    <li><a href="{{ route('area.region', 'lampung') }}" class="text-emerald-400 hover:text-emerald-300 transition duration-150 inline-block font-semibold">Provinsi Lampung (15 Kota/Kab)</a></li>
+                    <li><a href="{{ url('/jasa-saluran-mampet/bandar-lampung') }}" class="hover:text-white transition duration-150 inline-block">Kota Bandar Lampung</a></li>
+                    <li><a href="{{ url('/jasa-saluran-mampet/metro') }}" class="hover:text-white transition duration-150 inline-block">Kota Metro</a></li>
+                    <li><a href="{{ url('/jasa-saluran-mampet/kabupaten-lampung-selatan') }}" class="hover:text-white transition duration-150 inline-block">Lampung Selatan (Natar, Kalianda)</a></li>
+                    <li><a href="{{ url('/jasa-saluran-mampet/kabupaten-lampung-tengah') }}" class="hover:text-white transition duration-150 inline-block">Lampung Tengah &amp; Pringsewu</a></li>
+                    <li><a href="{{ url('/jasa-saluran-mampet/kabupaten-lampung-timur') }}" class="hover:text-white transition duration-150 inline-block">Lampung Timur &amp; Utara</a></li>
                     <li><a href="{{ route('area-layanan') }}" class="text-emerald-400 font-semibold hover:text-emerald-300 transition duration-150 inline-block">Direktori Seluruh Wilayah →</a></li>
                 </ul>
             </div>

@@ -61,7 +61,14 @@ $homeSchema = [
         ["@type" => "AdministrativeArea", "name" => "Depok"],
         ["@type" => "AdministrativeArea", "name" => "Bogor"],
         ["@type" => "AdministrativeArea", "name" => "Semarang"],
-        ["@type" => "AdministrativeArea", "name" => "Bandar Lampung"]
+        ["@type" => "AdministrativeArea", "name" => "Provinsi Lampung (15 Kota & Kabupaten)"],
+        ["@type" => "AdministrativeArea", "name" => "Bandar Lampung"],
+        ["@type" => "AdministrativeArea", "name" => "Metro"],
+        ["@type" => "AdministrativeArea", "name" => "Lampung Selatan"],
+        ["@type" => "AdministrativeArea", "name" => "Lampung Tengah"],
+        ["@type" => "AdministrativeArea", "name" => "Lampung Timur"],
+        ["@type" => "AdministrativeArea", "name" => "Pringsewu"],
+        ["@type" => "AdministrativeArea", "name" => "Pesawaran"]
       ],
       "sameAs" => [
         "https://www.youtube.com/@RooteraPlumbing",
@@ -110,7 +117,7 @@ $homeSchema = [
       "provider" => [
         "@id" => url('/') . '#organization'
       ],
-      "areaServed" => ["Jabodetabek", "Semarang", "Bandar Lampung"],
+      "areaServed" => ["Jabodetabek", "Semarang", "Seluruh Provinsi Lampung (15 Kota/Kabupaten)"],
       "description" => "Layanan darurat 24 jam pelancaran saluran pipa mampet tanpa bongkar keramik bergaransi tuntas 30 hari dengan peralatan mesin Spiral Rotary Ridgid & Hydro Jetting 300 Bar. Response time teknisi tiba di lokasi kurang dari 30 menit. Pengerjaan ulang tanpa biaya jika masalah sumbatan berulang dalam masa garansi."
     ],
     [
@@ -129,7 +136,7 @@ $homeSchema = [
           "name" => "Berapa SLA ketibaan teknisi Rootera Plumbing ke lokasi pelanggan?",
           "acceptedAnswer" => [
             "@type" => "Answer",
-            "text" => "Teknisi Rootera Plumbing siap meluncur dengan SLA kedatangan rata-rata di bawah 30 menit untuk area Jabodetabek, Semarang, dan Bandar Lampung setelah pemesanan dikonfirmasi."
+            "text" => "Teknisi Rootera Plumbing siap meluncur dengan SLA kedatangan rata-rata di bawah 30 menit untuk area Jabodetabek, Semarang, dan seluruh Provinsi Lampung (15 Kota/Kabupaten) setelah pemesanan dikonfirmasi."
           ]
         ],
         [

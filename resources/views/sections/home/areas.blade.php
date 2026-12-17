@@ -19,7 +19,7 @@
             </h2>
 
             <p class="text-xs sm:text-sm md:text-[1.05rem] text-slate-600 leading-relaxed max-w-2xl mx-auto mb-4 md:mb-8">
-                Teknisi profesional kami disiagakan di <strong>3 Target Wilayah Operasional Utama</strong> (Jabodetabek, Semarang, &amp; Bandar Lampung) siap datang cepat tanpa membongkar keramik.
+                Teknisi profesional kami disiagakan di <strong>3 Target Wilayah Operasional Utama</strong> (Jabodetabek, Semarang, &amp; Seluruh Provinsi Lampung — 15 Kota/Kabupaten) siap datang cepat tanpa membongkar keramik.
             </p>
 
             {{-- Quick Stats Summary Pills (Light Theme 2-Column Grid on Mobile, Flex on Desktop) --}}
@@ -28,7 +28,7 @@
                     <span>🏛️</span> 3 Hub Utama
                 </div>
                 <div class="bg-white border border-slate-200 shadow-2xs py-1.5 px-2.5 sm:py-2 sm:px-4 rounded-xl text-[11px] sm:text-xs md:text-[0.82rem] font-bold text-slate-700 flex items-center justify-center sm:justify-start gap-1.5">
-                    <span>📍</span> 15 Kota &amp; Kabupaten
+                    <span>📍</span> 25+ Kota &amp; Kabupaten
                 </div>
                 <div class="bg-emerald-50 border border-emerald-200 shadow-2xs py-1.5 px-2.5 sm:py-2 sm:px-4 rounded-xl text-[11px] sm:text-xs md:text-[0.82rem] font-bold text-emerald-700 flex items-center justify-center sm:justify-start gap-1.5">
                     <span>⏱️</span> Standby 24 Jam
@@ -65,15 +65,16 @@
                     'cta'         => 'Hub Semarang'
                 ],
                 [
-                    'province'    => 'Bandar Lampung (Sumatera)',
-                    'cities'      => 'Kota Bandar Lampung & Sekitarnya',
-                    'status'      => 'Cabang Resmi Sumatera',
+                    'province'    => 'Provinsi Lampung (15 Kota/Kab)',
+                    'cities'      => 'Bandar Lampung, Metro, Lamsel, Pringsewu, Lamteng, & 10 Kab lainnya',
+                    'status'      => '15 Cabang Lokal',
                     'badge_theme' => 'emerald',
                     'image'       => asset('assets/wilayah/lampung/jasa-saluran-pipa-mampet-menara-siger-lampung-selatan-lampung-rootera-plumbing-6.webp'),
-                    'highlights'  => ['Kedaton', 'Rajabasa', 'Tanjung Karang', 'Teluk Betung', 'Way Halim'],
-                    'service'     => 'Cabang resmi Sumatera untuk hunian, ruko, & instansi di Kota Bandar Lampung.',
-                    'slug'        => 'bandar-lampung',
-                    'cta'         => 'Hub Bandar Lampung'
+                    'highlights'  => ['Bandar Lampung', 'Kota Metro', 'Lampung Selatan', 'Pringsewu', 'Lampung Tengah', '+10 Kabupaten'],
+                    'service'     => 'Cabang lokal resmi di seluruh Provinsi Lampung (2 Kota & 13 Kabupaten) untuk pelancaran saluran & drainase tanpa bongkar.',
+                    'slug'        => 'lampung',
+                    'url'         => route('area.region', 'lampung'),
+                    'cta'         => 'Hub Provinsi Lampung'
                 ],
             ];
         @endphp
@@ -158,7 +159,7 @@
                         {{-- BOTTOM DUAL CTA ACTION BUTTONS --}}
                         <div class="mt-auto pt-2.5 sm:pt-4 border-t border-slate-100 flex items-center gap-2">
                             {{-- Primary CTA Button --}}
-                            <a href="{{ url('/jasa-saluran-mampet/' . $hub['slug']) }}" class="flex-1 bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-600 hover:text-white text-xs sm:text-[0.82rem] font-bold py-2 px-2.5 sm:py-2.5 sm:px-3.5 rounded-xl flex items-center justify-center gap-1 transition-all min-h-[36px] sm:min-h-[40px] text-decoration-none">
+                            <a href="{{ $hub['url'] ?? url('/jasa-saluran-mampet/' . $hub['slug']) }}" class="flex-1 bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-600 hover:text-white text-xs sm:text-[0.82rem] font-bold py-2 px-2.5 sm:py-2.5 sm:px-3.5 rounded-xl flex items-center justify-center gap-1 transition-all min-h-[36px] sm:min-h-[40px] text-decoration-none">
                                 <span>{{ $hub['cta'] }}</span>
                                 <span class="group-hover:translate-x-1 transition-transform">→</span>
                             </a>

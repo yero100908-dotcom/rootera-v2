@@ -18,9 +18,12 @@
                 <a href="{{ url('/jasa-saluran-mampet/tangerang-selatan/pondok-aren-bintaro-jaya') }}" class="spoke-link">📍 Bintaro Jaya Tangsel</a>
                 <a href="{{ url('/jasa-saluran-mampet/tangerang-selatan/serpong-bsd-city') }}" class="spoke-link">📍 BSD City Serpong</a>
                 <a href="{{ url('/jasa-saluran-mampet/kabupaten-bogor/sentul-city') }}" class="spoke-link">📍 Sentul City Bogor</a>
-                <a href="{{ url('/jasa-saluran-mampet/depok/tapos-margonda-gdc') }}" class="spoke-link">📍 Margonda Depok</a>
-                <a href="{{ url('/jasa-saluran-mampet/bekasi/rawalumbu-grand-galaxy-jatiwaringin-jatiwarna-summarecon') }}" class="spoke-link">📍 Grand Galaxy Bekasi</a>
-                <a href="{{ url('/jasa-saluran-mampet/kabupaten-bekasi/cikarang-selatan-kawasan-mm2100-jababeka-ejip-delta-silicon') }}" class="spoke-link">📍 Cikarang Industri</a>
+                <a href="{{ url('/jasa-saluran-mampet/bandar-lampung') }}" class="spoke-link">📍 Kota Bandar Lampung</a>
+                <a href="{{ url('/jasa-saluran-mampet/metro') }}" class="spoke-link">📍 Kota Metro Lampung</a>
+                <a href="{{ url('/jasa-saluran-mampet/kabupaten-lampung-selatan') }}" class="spoke-link">📍 Lampung Selatan</a>
+                <a href="{{ url('/jasa-saluran-mampet/kabupaten-pringsewu') }}" class="spoke-link">📍 Kab. Pringsewu</a>
+                <a href="{{ url('/jasa-saluran-mampet/kabupaten-lampung-tengah') }}" class="spoke-link">📍 Lampung Tengah</a>
+                <a href="{{ route('area.region', 'lampung') }}" class="spoke-link">🗺️ Provinsi Lampung (15 Kota/Kab)</a>
             @endif
         </div>
     </div>
