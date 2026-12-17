@@ -45,7 +45,6 @@ $serviceSchema = [
     "@type" => "AggregateOffer",
     "priceCurrency" => "IDR",
     "lowPrice" => $numericLowPrice,
-    "priceRange" => "$$",
     "description" => $category->price_description
   ]
 ];
@@ -474,7 +473,7 @@ $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
                     @foreach($docItems as $doc)
                     <div class="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
                         <div class="relative h-40 bg-slate-100 border-b border-slate-200/60 overflow-hidden">
-                            <img src="{{ asset('images/dokumentasi/' . $doc['img']) }}" alt="{{ $doc['title'] }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/JnJ.jpeg') }}';">
+                            <img src="{{ asset('images/dokumentasi/' . $doc['img']) }}" alt="{{ $doc['title'] }}" width="600" height="400" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/JnJ.jpeg') }}';">
                             <span class="absolute bottom-2 left-2 bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded-md border border-white/20">
                                 ✓ Real Documentation
                             </span>
@@ -503,7 +502,7 @@ $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
 
                 <div class="flex flex-wrap gap-2 pt-1">
                     @foreach($cities as $c)
-                        <a href="{{ url('/layanan-pipa-mampet/' . $category->slug . '/' . $c->slug) }}" class="bg-white border border-slate-200/90 hover:border-emerald-500 hover:text-emerald-700 text-slate-700 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-2xs transition-all flex items-center gap-1.5">
+                        <a href="{{ url('/jasa-saluran-mampet/' . $c->slug) }}" class="bg-white border border-slate-200/90 hover:border-emerald-500 hover:text-emerald-700 text-slate-700 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-2xs transition-all flex items-center gap-1.5">
                             <span class="text-emerald-600">📍</span> {{ $category->name }} {{ $c->name }}
                         </a>
                     @endforeach
@@ -658,19 +657,43 @@ $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
             <div class="bg-gradient-to-br from-[#0A2E78] via-[#0d3a94] to-[#169F81] rounded-3xl p-6 sm:p-10 text-center text-white relative overflow-hidden shadow-xl mt-8">
                 <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px); background-size: 28px 28px;"></div>
                 
+                <?php
+                    $ctaIsCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
+                        || str_contains(strtolower($category->slug ?? ''), 'inspeksi')
+                        || str_contains(strtolower($category->slug ?? ''), 'deteksi')
+                        || (isset($alias) && $alias && str_contains(strtolower($alias->slug ?? ''), 'cctv'));
+                    $ctaServiceTitle = (isset($alias) && $alias)
+                        ? ucwords($alias->keyword)
+                        : $category->name;
+                    $ctaHeadingTitle = str_starts_with(strtolower($ctaServiceTitle), 'jasa ')
+                        ? $ctaServiceTitle
+                        : 'Jasa ' . $ctaServiceTitle;
+                ?>
                 <div class="relative z-10 max-w-2xl mx-auto">
                     <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-white text-[11px] font-bold uppercase tracking-wider mb-3 backdrop-blur-md">
-                        ⚡ INSPEKSI KAMERA &amp; LOKASI PRESISI
+                        @if($ctaIsCctv)
+                            ⚡ INSPEKSI KAMERA &amp; LOKASI PRESISI
+                        @else
+                            ⚡ TEKNISI SIAGA 24 JAM &amp; GARANSI RESMI 30 HARI
+                        @endif
                     </span>
                     <h3 class="text-xl sm:text-3xl font-extrabold text-white mb-2 sm:mb-3 font-['Plus_Jakarta_Sans',sans-serif] leading-tight">
-                        Pesan Layanan Inspeksi Kamera CCTV Pipa Sekarang!
+                        @if($ctaIsCctv)
+                            Pesan Layanan Inspeksi Kamera CCTV Pipa Sekarang!
+                        @else
+                            Pesan Layanan {{ $ctaHeadingTitle }} Sekarang!
+                        @endif
                     </h3>
                     <p class="text-xs sm:text-base text-slate-100 max-w-xl mx-auto mb-6 leading-relaxed">
-                        Konsultasikan kebutuhan inspeksi saluran pipa Anda dan dapatkan bukti rekaman video HD serta penandaan posisi akurat dari tim teknisi bersertifikat kami.
+                        @if($ctaIsCctv)
+                            Konsultasikan kebutuhan inspeksi saluran pipa Anda dan dapatkan bukti rekaman video HD serta penandaan posisi akurat dari tim teknisi bersertifikat kami.
+                        @else
+                            Konsultasikan kendala {{ strtolower($ctaServiceTitle) }} Anda bersama tim teknisi bersertifikat kami — pengerjaan rapi tanpa bongkar lantai dan bergaransi resmi 30 hari.
+                        @endif
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
-                        <a href="https://wa.me/6281385404000?text=Halo%20Rootera%2C%20saya%20butuh%20layanan%20jasa%20{{ urlencode($category->name) }}." target="_blank" rel="noopener" class="w-full sm:w-auto min-h-[48px] bg-[#25D366] hover:bg-[#1EBE5A] active:bg-[#19a34d] text-white font-bold text-sm py-3.5 px-6 rounded-full flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/40 transition-all hover:-translate-y-0.5">
+                        <a href="https://wa.me/6281385404000?text=Halo%20Rootera%2C%20saya%20butuh%20layanan%20jasa%20{{ urlencode($ctaServiceTitle) }}." target="_blank" rel="noopener" class="w-full sm:w-auto min-h-[48px] bg-[#25D366] hover:bg-[#1EBE5A] active:bg-[#19a34d] text-white font-bold text-sm py-3.5 px-6 rounded-full flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/40 transition-all hover:-translate-y-0.5">
                             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                             <span>Hubungi via WhatsApp</span>
                         </a>

@@ -437,7 +437,11 @@
         <nav aria-label="breadcrumb" style="margin-bottom:1.5rem; font-size:0.83rem; color:rgba(255,255,255,0.6);">
             <a href="{{ route('home') }}" style="color:rgba(255,255,255,0.6); text-decoration:none;">Beranda</a>
             <span style="margin:0 0.5rem;">›</span>
-            <a href="{{ url('/area-perumahan') }}" style="color:rgba(255,255,255,0.6); text-decoration:none;">Area Perumahan</a>
+            @if(isset($cluster->city) && $cluster->city)
+                <a href="{{ url('/jasa-saluran-mampet/' . $cluster->city->slug) }}" style="color:rgba(255,255,255,0.6); text-decoration:none;">{{ $cluster->city->name }}</a>
+            @else
+                <a href="{{ url('/jasa-saluran-mampet') }}" style="color:rgba(255,255,255,0.6); text-decoration:none;">Area Layanan</a>
+            @endif
             <span style="margin:0 0.5rem;">›</span>
             <span style="color:#fff; font-weight:700;">{{ $cluster->name }}</span>
         </nav>
@@ -462,15 +466,16 @@
             @endif
         </p>
 
+        <?php $clusterWaNumber = preg_replace('/[^0-9]/', '', (string) ($cluster->city->whatsapp_number ?? '6281385404000')) ?: '6281385404000'; ?>
         <div style="display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
-            <a href="https://wa.me/6281385404000?text=Halo+Rootera%2C+saya+butuh+jasa+plumbing+di+{{ urlencode($cluster->name) }}"
+            <a href="https://wa.me/{{ $clusterWaNumber }}?text=Halo+Rootera%2C+saya+butuh+jasa+plumbing+di+{{ urlencode($cluster->name) }}"
                class="cl-cta-primary"
                target="_blank" rel="noopener noreferrer"
                id="cluster-hero-wa-cta">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.554 4.1 1.523 5.82L.057 23.857l6.225-1.434A11.938 11.938 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.001-1.367l-.36-.214-3.694.851.876-3.593-.236-.369A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
                 Chat WhatsApp Sekarang
             </a>
-            <a href="tel:+6281385404000" class="cl-cta-secondary" id="cluster-hero-call-cta">
+            <a href="tel:+{{ $clusterWaNumber }}" class="cl-cta-secondary" id="cluster-hero-call-cta">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
                 0813-8540-4000
             </a>
@@ -507,7 +512,7 @@
 
             {{-- Left: Full intro --}}
             <div>
-                <p class="cl-section-title">Tentang Layanan di {{ $cluster->name }}</p>
+                <h2 class="cl-section-title">Tentang Layanan di {{ $cluster->name }}</h2>
                 <div style="color:#475569; line-height:1.8; font-size:1rem;">
                     {!! nl2br(e($cluster->intro_override ?? "Rootera Plumbing melayani seluruh kawasan {$cluster->name} dengan layanan plumbing profesional 24 jam. Tim teknisi berpengalaman kami siap menangani pipa mampet, kebocoran, instalasi, hingga cuci toren kapan pun Anda membutuhkan.")) !!}
                 </div>
@@ -526,7 +531,7 @@
 
             {{-- Right: Landmarks + Developer info --}}
             <div>
-                <p class="cl-section-title" style="font-size:1.25rem;">Landmark Terdekat</p>
+                <h2 class="cl-section-title" style="font-size:1.25rem;">Landmark Terdekat</h2>
                 <p style="color:#64748B; font-size:0.9rem; margin-bottom:1rem;">Area jangkauan teknisi kami di {{ $cluster->name }}:</p>
 
                 @if(!empty($cluster->landmarks) && count($cluster->landmarks) > 0)
@@ -570,7 +575,7 @@
     <div class="container" style="max-width:1100px; margin:0 auto; padding:0 1.5rem;">
 
         <div style="text-align:center; margin-bottom:2.5rem;">
-            <p class="cl-section-title">Masalah Plumbing Umum di {{ $cluster->short_name ?? $cluster->name }}</p>
+            <h2 class="cl-section-title">Masalah Plumbing Umum di {{ $cluster->short_name ?? $cluster->name }}</h2>
             <p class="cl-section-subtitle" style="margin:0 auto;">
                 Berdasarkan pengalaman ratusan pengerjaan di kawasan ini, inilah tantangan plumbing paling sering kami temui:
             </p>
@@ -612,7 +617,7 @@
     <div class="container" style="max-width:1100px; margin:0 auto; padding:0 1.5rem;">
 
         <div style="text-align:center; margin-bottom:0.5rem;">
-            <p class="cl-section-title">Layanan Plumbing di {{ $cluster->name }}</p>
+            <h2 class="cl-section-title">Layanan Plumbing di {{ $cluster->name }}</h2>
             <p class="cl-section-subtitle" style="margin:0 auto;">
                 Klik kategori layanan untuk melihat informasi spesifik di kawasan {{ $cluster->name }}:
             </p>
@@ -638,7 +643,7 @@
 <section class="cl-section">
     <div class="container" style="max-width:1100px; margin:0 auto; padding:0 1.5rem;">
 
-        <p class="cl-section-title">Portofolio Pengerjaan di {{ $cluster->name }}</p>
+        <h2 class="cl-section-title">Portofolio Pengerjaan di {{ $cluster->name }}</h2>
         <p class="cl-section-subtitle">Bukti nyata kepercayaan penghuni kawasan ini kepada Rootera Plumbing:</p>
 
         <div class="cl-gallery-grid">
@@ -670,7 +675,7 @@
     <div class="container" style="max-width:800px; margin:0 auto; padding:0 1.5rem;">
 
         <div style="text-align:center; margin-bottom:2.5rem;">
-            <p class="cl-section-title">Pertanyaan Umum Seputar Plumbing di {{ $cluster->name }}</p>
+            <h2 class="cl-section-title">Pertanyaan Umum Seputar Plumbing di {{ $cluster->name }}</h2>
         </div>
 
         <div id="cl-faq-list">
@@ -703,7 +708,7 @@
                 Chat WhatsApp sekarang untuk konsultasi gratis dan estimasi biaya.
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:1rem; justify-content:center;">
-                <a href="https://wa.me/6281385404000?text=Halo+Rootera%2C+saya+di+kawasan+{{ urlencode($cluster->name) }}+butuh+bantuan+plumbing"
+                <a href="https://wa.me/{{ $clusterWaNumber }}?text=Halo+Rootera%2C+saya+di+kawasan+{{ urlencode($cluster->name) }}+butuh+bantuan+plumbing"
                    class="cl-cta-primary"
                    target="_blank" rel="noopener noreferrer"
                    id="cluster-bottom-wa-cta"
@@ -711,7 +716,7 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.554 4.1 1.523 5.82L.057 23.857l6.225-1.434A11.938 11.938 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.001-1.367l-.36-.214-3.694.851.876-3.593-.236-.369A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
                     Chat WhatsApp
                 </a>
-                <a href="tel:+6281385404000" class="cl-cta-secondary" id="cluster-bottom-call-cta">
+                <a href="tel:+{{ $clusterWaNumber }}" class="cl-cta-secondary" id="cluster-bottom-call-cta">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
                     0813-8540-4000
                 </a>

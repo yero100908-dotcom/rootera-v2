@@ -115,7 +115,7 @@ class ClusterSeoController extends Controller
 
     public function service(string $clusterSlug, string $categorySlug): Response
     {
-        $cacheKey = "cluster_service_v2_{$clusterSlug}_{$categorySlug}";
+        $cacheKey = "cluster_service_v3_{$clusterSlug}_{$categorySlug}";
 
         $html = Cache::remember($cacheKey, 3600, function () use ($clusterSlug, $categorySlug): string {
             $cluster = ResidentialCluster::with(['city.province', 'district'])
@@ -152,7 +152,7 @@ class ClusterSeoController extends Controller
                 ->orderBy('sort_order')
                 ->get(['id', 'name', 'slug', 'icon']);
 
-            // ── FAQs ──────────────────────────────────────────────────
+            // ── FAQs (with fallback if LIKE yields < 3 results) ───────
             $faqs = Faq::where('is_active', true)
                 ->where(function ($q) use ($cluster, $category) {
                     $q->whereRaw("LOWER(question) LIKE ?", ['%' . strtolower($category->name) . '%'])
@@ -160,7 +160,16 @@ class ClusterSeoController extends Controller
                 })
                 ->orderByDesc('is_featured_home')
                 ->take(5)
-                ->get(['question', 'answer']);
+                ->get(['id', 'question', 'answer']);
+
+            if ($faqs->count() < 3) {
+                $extra = Faq::where('is_active', true)
+                    ->whereNotIn('id', $faqs->pluck('id'))
+                    ->orderByDesc('is_featured_home')
+                    ->take(3 - $faqs->count())
+                    ->get(['id', 'question', 'answer']);
+                $faqs = $faqs->merge($extra);
+            }
 
             // ── JSON-LD schemas ───────────────────────────────────────
             $faqArr = $faqs->map(fn ($f) => [

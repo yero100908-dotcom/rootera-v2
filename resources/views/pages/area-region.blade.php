@@ -118,7 +118,7 @@ $regionSchema = [
 
                         <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem;">
                             @forelse($city->districts as $dist)
-                                <a href="{{ url('/layanan-pipa-mampet/pipa-mampet/' . $city->slug . '/' . $dist->slug) }}" style="background: #ffffff; border: 1px solid #CBD5E1; border-radius: 6px; padding: 0.25rem 0.6rem; color: #334155; font-size: 0.78rem; text-decoration: none; font-weight: 600;" class="hover:border-[#169F81] hover:text-[#169F81]">
+                                <a href="{{ url('/jasa-saluran-mampet/' . $city->slug . '/' . $dist->slug) }}" style="background: #ffffff; border: 1px solid #CBD5E1; border-radius: 6px; padding: 0.25rem 0.6rem; color: #334155; font-size: 0.78rem; text-decoration: none; font-weight: 600;" class="hover:border-[#169F81] hover:text-[#169F81]">
                                     {{ $dist->name }}
                                 </a>
                             @empty

@@ -109,14 +109,14 @@
                     </div>
                 </div>
 
-                <div class="pt-2.5 md:pt-4 border-t border-slate-100 mt-auto">
-                    @if(isset($item['direct_link']) && $item['direct_link'])
-                        <a href="{{ $item['url'] }}" class="text-sky-600 font-bold text-xs md:text-sm inline-flex items-center gap-1 hover:text-sky-700 min-h-[40px] md:min-h-[44px] text-decoration-none">
-                            <span>Lihat Layanan Cuci Toren →</span>
-                        </a>
-                    @else
-                        <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera Plumbing, saya butuh jasa pelancaran: ' . $item['title']) }}" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold text-xs md:text-sm inline-flex items-center gap-1 hover:text-emerald-700 min-h-[40px] md:min-h-[44px] text-decoration-none">
-                            <span>Panggil Teknisi untuk Masalah Ini →</span>
+                <div class="pt-2.5 md:pt-4 border-t border-slate-100 mt-auto flex flex-wrap items-center justify-between gap-2">
+                    <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera Plumbing, saya butuh jasa pelancaran: ' . $item['title']) }}" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold text-xs md:text-sm inline-flex items-center gap-1 hover:text-emerald-700 min-h-[40px] md:min-h-[44px] text-decoration-none">
+                        <span>Panggil Teknisi →</span>
+                    </a>
+                    @if(!empty($item['url']))
+                        <a href="{{ url($item['url']) }}" class="text-slate-600 hover:text-slate-900 font-semibold text-xs inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 transition-colors min-h-[36px] text-decoration-none">
+                            <span>Detail Layanan</span>
+                            <span aria-hidden="true">↗</span>
                         </a>
                     @endif
                 </div>

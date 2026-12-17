@@ -187,7 +187,7 @@ $directorySchema = [
 
                                     <div class="flex flex-wrap gap-1.5 mt-2 pt-2 border-t border-slate-100 max-h-44 overflow-y-auto pr-1 scrollbar-thin">
                                         @forelse($city->districts as $dist)
-                                            <a href="{{ url('/layanan-pipa-mampet/pipa-mampet/' . $city->slug . '/' . $dist->slug) }}" 
+                                            <a href="{{ url('/jasa-saluran-mampet/' . $city->slug . '/' . $dist->slug) }}" 
                                                class="bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all break-words max-w-full">
                                                 {{ $dist->name }}
                                             </a>
@@ -263,7 +263,7 @@ $directorySchema = [
 
                         <div class="flex flex-wrap gap-2 max-h-60 overflow-y-auto pr-1 scrollbar-thin">
                             @forelse($semarangCity->districts as $dist)
-                                <a href="{{ url('/layanan-pipa-mampet/pipa-mampet/' . $semarangCity->slug . '/' . $dist->slug) }}" 
+                                <a href="{{ url('/jasa-saluran-mampet/' . $semarangCity->slug . '/' . $dist->slug) }}" 
                                    class="bg-white hover:bg-emerald-50 text-slate-800 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 rounded-xl px-3 py-1.5 text-xs font-semibold shadow-2xs transition-all flex items-center gap-1.5">
                                     <span>📍</span> {{ $dist->name }}
                                 </a>
@@ -337,7 +337,7 @@ $directorySchema = [
 
                         <div class="flex flex-wrap gap-2 max-h-60 overflow-y-auto pr-1 scrollbar-thin">
                             @forelse($lampungCity->districts as $dist)
-                                <a href="{{ url('/layanan-pipa-mampet/pipa-mampet/' . $lampungCity->slug . '/' . $dist->slug) }}" 
+                                <a href="{{ url('/jasa-saluran-mampet/' . $lampungCity->slug . '/' . $dist->slug) }}" 
                                    class="bg-white hover:bg-emerald-50 text-slate-800 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 rounded-xl px-3 py-1.5 text-xs font-semibold shadow-2xs transition-all flex items-center gap-1.5">
                                     <span>📍</span> {{ $dist->name }}
                                 </a>

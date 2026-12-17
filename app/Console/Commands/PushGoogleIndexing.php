@@ -290,22 +290,6 @@ class PushGoogleIndexing extends Command
         }
 
         if (!$filterType || $filterType === 'gallery') {
-            $projGalleries = ProjectGallery::where('is_active', true)
-                ->where('updated_at', '>=', Carbon::now()->subDays(7))
-                ->get();
-
-            foreach ($projGalleries as $pg) {
-                if ($pg->slug) {
-                    $url = "{$baseUrl}/galeri-dokumentasi/{$pg->slug}";
-                    $priority1[] = [
-                        'url'         => $url,
-                        'type'        => 'gallery',
-                        'priority'    => 'P1 (High)',
-                        'last_pushed' => isset($allPushed[$url]) ? $allPushed[$url]->format('Y-m-d') : null,
-                    ];
-                }
-            }
-
             $galleries = Gallery::where('is_active', true)
                 ->where('updated_at', '>=', Carbon::now()->subDays(7))
                 ->get();
@@ -348,7 +332,14 @@ class PushGoogleIndexing extends Command
         // PRIORITAS 2 & 3: New canonical pSEO /layanan/{service}/{city}
         // -------------------------------------------------------------
         if (!$filterType || str_contains($filterType, 'pseo') || $filterType === 'pseo_service') {
+            $pipeServices = [
+                'pipa-mampet', 'saluran-mampet', 'jasa-pipa-mampet', 'pelancar-pipa', 'jasa-saluran-mampet',
+                'wastafel-mampet', 'kamar-mandi-mampet', 'wc-toilet-mampet', 'got-saluran-pembuangan',
+                'inspeksi-pipa-kamera', 'pipa-industri-pabrik',
+            ];
+
             $serviceCategories = \App\Models\ServiceCategory::where('is_active', true)
+                ->whereNotIn('slug', $pipeServices)
                 ->orderBy('sort_order')
                 ->get();
 

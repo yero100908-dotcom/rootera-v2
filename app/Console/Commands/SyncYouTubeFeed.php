@@ -75,21 +75,32 @@ class SyncYouTubeFeed extends Command
                 $thumbnailUrl = "https://i.ytimg.com/vi/{$videoId}/hqdefault.jpg";
                 $embedUrl = "https://www.youtube-nocookie.com/embed/{$videoId}";
 
-                $baseSlug = Str::slug($title);
-                $slug = $baseSlug;
-
-                // Ensure unique slug if new record
+                // Check existing article by youtube_video_id
                 $existingArticle = Article::where('youtube_video_id', $videoId)->first();
-                if (!$existingArticle) {
-                    $count = 1;
-                    while (Article::where('slug', $slug)->exists()) {
-                        $slug = $baseSlug . '-' . $count++;
-                    }
-                } else {
-                    $slug = $existingArticle->slug;
+
+                if ($existingArticle) {
+                    // Only sync safe technical video metadata; preserve manually optimized SEO copy
+                    $existingArticle->update([
+                        'thumbnail'       => $thumbnailUrl,
+                        'video_embed_url' => $embedUrl,
+                    ]);
+                    $updatedCount++;
+                    $this->line("  🔄 Video Diperbarui (metadata teknis): {$existingArticle->title}");
+                    continue;
                 }
 
-                $data = [
+                // Ensure unique slug for newly imported video article
+                $baseSlug = Str::slug($title);
+                $slug = $baseSlug;
+                $count = 1;
+                while (Article::where('slug', $slug)->exists()) {
+                    $slug = $baseSlug . '-' . $count++;
+                }
+
+                $iframeTitle = e($title ?: 'Video Panduan Rootera Plumbing');
+
+                Article::create([
+                    'youtube_video_id' => $videoId,
                     'title'            => $title,
                     'slug'             => $slug,
                     'post_type'        => 'video_guide',
@@ -97,26 +108,16 @@ class SyncYouTubeFeed extends Command
                     'thumbnail'        => $thumbnailUrl,
                     'video_embed_url'  => $embedUrl,
                     'excerpt'          => Str::limit(strip_tags($description), 200),
-                    'content'          => '<div class="aspect-video w-full rounded-2xl overflow-hidden shadow-lg mb-6"><iframe class="w-full h-full" src="' . $embedUrl . '" allowfullscreen style="width:100%;height:420px;border:0;"></iframe></div><p>' . nl2br(e($description)) . '</p>',
+                    'content'          => '<div class="aspect-video w-full rounded-2xl overflow-hidden shadow-lg mb-6"><iframe class="w-full h-full" src="' . $embedUrl . '" title="' . $iframeTitle . '" loading="lazy" allowfullscreen style="width:100%;height:420px;border:0;"></iframe></div><p>' . nl2br(e($description)) . '</p>',
                     'author'           => 'Rootera Plumbing',
                     'status'           => 'published',
                     'published_at'     => Carbon::parse($published),
                     'meta_title'       => $title . ' | Video Panduan Rootera Plumbing',
                     'meta_description' => Str::limit(strip_tags($description), 150),
-                ];
+                ]);
 
-                $article = Article::updateOrCreate(
-                    ['youtube_video_id' => $videoId],
-                    $data
-                );
-
-                if ($article->wasRecentlyCreated) {
-                    $createdCount++;
-                    $this->line("  ➕ Video Baru Diimpor: {$title}");
-                } else {
-                    $updatedCount++;
-                    $this->line("  🔄 Video Diperbarui: {$title}");
-                }
+                $createdCount++;
+                $this->line("  ➕ Video Baru Diimpor: {$title}");
             }
 
             $total = $createdCount + $updatedCount;

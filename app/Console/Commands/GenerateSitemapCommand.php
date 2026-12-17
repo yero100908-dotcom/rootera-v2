@@ -59,6 +59,23 @@ class GenerateSitemapCommand extends Command
     ];
 
     /**
+     * Pipe service slugs that 301-redirect /layanan/{service}/{city} to /jasa-saluran-mampet/{city}.
+     */
+    protected const PIPE_SERVICE_SLUGS = [
+        'pipa-mampet',
+        'saluran-mampet',
+        'jasa-pipa-mampet',
+        'pelancar-pipa',
+        'jasa-saluran-mampet',
+        'wastafel-mampet',
+        'kamar-mandi-mampet',
+        'wc-toilet-mampet',
+        'got-saluran-pembuangan',
+        'inspeksi-pipa-kamera',
+        'pipa-industri-pabrik',
+    ];
+
+    /**
      * Canonical HTTPS base URL for all sitemap entries.
      */
     protected string $baseUrl;
@@ -152,61 +169,17 @@ class GenerateSitemapCommand extends Command
     // ════════════════════════════════════════════════════════════════════════
 
     /**
-     * sitemap-static.xml — Home, Tentang, Kontak, Layanan root pages.
+     * sitemap-static.xml — Unique hub pages not already covered by sitemap-pages.xml.
      *
      * @return string  Public path of written file.
      */
     protected function buildStaticSitemap(bool $dryRun): string
     {
         $entries = [
-            ['loc' => $this->baseUrl . '/',                     'priority' => '1.0', 'changefreq' => 'daily'],
-            [
-                'loc'        => $this->baseUrl . '/layanan',
-                'priority'   => '0.9',
-                'changefreq' => 'weekly',
-                'images'     => [
-                    [
-                        'loc'     => $this->baseUrl . '/assets/TOOLKIT/mesin-rooter-ridgid-k50-spiral-baja.webp',
-                        'title'   => 'Mesin Rooter Ridgid Spiral Baja - Rootera Plumbing',
-                        'caption' => 'Peralatan mekanik modern pelancar pipa mampet tanpa bongkar lantai.',
-                    ],
-                    [
-                        'loc'     => $this->baseUrl . '/images/dokumentasi/after-gutter-resto-bersih-rootera.webp',
-                        'title'   => 'Hasil Pengerjaan Pelancaran Pipa Mampet Rootera Plumbing',
-                        'caption' => 'Dokumentasi hasil pembersihan pipa saluran air bersih 100% lancar.',
-                    ],
-                ],
-            ],
-            ['loc' => $this->baseUrl . '/jasa-saluran-mampet',  'priority' => '0.9', 'changefreq' => 'weekly'],
-            [
-                'loc'        => $this->baseUrl . '/tentang-kami',
-                'priority'   => '0.7',
-                'changefreq' => 'monthly',
-                'images'     => [
-                    [
-                        'loc'     => $this->baseUrl . '/assets/staff/rafael-abimanyu-rootera-plumbing.webp',
-                        'title'   => 'Rafael Abimanyu - Founder & Lead Director Rootera Plumbing',
-                        'caption' => 'Profil Rafael Abimanyu pimpinan teknis dan founder Rootera Plumbing Indonesia.',
-                    ],
-                    [
-                        'loc'     => $this->baseUrl . '/images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp',
-                        'title'   => 'Logo Resmi Rootera Plumbing Jasa Saluran Pipa Mampet',
-                        'caption' => 'Kantor pusat dan workshop resmi Rootera Plumbing di Cijantung, Jakarta Timur.',
-                    ],
-                    [
-                        'loc'     => $this->baseUrl . '/images/dokumentasi/teknisi-apd-lengkap-sink-pabrik-makanan.webp',
-                        'title'   => 'Tim Teknisi APD K3 Rootera Plumbing',
-                        'caption' => 'Armada teknisi profesional Rootera Plumbing dengan standar keselamatan K3.',
-                    ],
-                ],
-            ],
-            ['loc' => $this->baseUrl . '/kontak',               'priority' => '0.8', 'changefreq' => 'monthly'],
-            ['loc' => $this->baseUrl . '/faq',                  'priority' => '0.7', 'changefreq' => 'weekly'],
-            ['loc' => $this->baseUrl . '/blog',                 'priority' => '0.8', 'changefreq' => 'daily'],
-            ['loc' => $this->baseUrl . '/layanan-b2b-komersial','priority' => '0.8', 'changefreq' => 'weekly'],
-            ['loc' => $this->baseUrl . '/kategori-properti',    'priority' => '0.7', 'changefreq' => 'weekly'],
-            ['loc' => $this->baseUrl . '/galeri-dokumentasi',   'priority' => '0.6', 'changefreq' => 'weekly'],
-            ['loc' => $this->baseUrl . '/cek-kondisi-pipa',     'priority' => '0.7', 'changefreq' => 'monthly'],
+            ['loc' => $this->baseUrl . '/jasa-saluran-mampet', 'priority' => '0.9', 'changefreq' => 'weekly'],
+            ['loc' => $this->baseUrl . '/blog',                'priority' => '0.8', 'changefreq' => 'daily'],
+            ['loc' => $this->baseUrl . '/kategori-properti',   'priority' => '0.7', 'changefreq' => 'weekly'],
+            ['loc' => $this->baseUrl . '/galeri-dokumentasi',  'priority' => '0.6', 'changefreq' => 'weekly'],
         ];
 
         $this->info("📄 sitemap-static.xml — " . count($entries) . " URLs");
@@ -250,16 +223,30 @@ class GenerateSitemapCommand extends Command
         }
 
         $sectors = \App\Models\ServiceSector::where('is_active', true)->get();
+        $sectorCities = City::where('is_active', true)
+            ->whereNotIn('slug', self::ALIAS_SLUGS)
+            ->get();
+
         foreach ($sectors as $sec) {
+            $lastmod = $sec->updated_at?->tz('UTC')->toAtomString() ?? $this->now;
             $entries[] = [
                 'loc'        => $this->baseUrl . '/sektor-plumbing/' . $sec->slug,
                 'priority'   => '0.8',
                 'changefreq' => 'weekly',
-                'lastmod'    => $sec->updated_at?->tz('UTC')->toAtomString() ?? $this->now,
+                'lastmod'    => $lastmod,
             ];
+
+            foreach ($sectorCities as $city) {
+                $entries[] = [
+                    'loc'        => $this->baseUrl . '/sektor-plumbing/' . $sec->slug . '/' . $city->slug,
+                    'priority'   => '0.75',
+                    'changefreq' => 'weekly',
+                    'lastmod'    => $lastmod,
+                ];
+            }
         }
 
-        $this->info("📄 sitemap-services.xml — " . count($entries) . " service categories, aliases, and commercial sectors");
+        $this->info("📄 sitemap-services.xml — " . count($entries) . " service categories, aliases, and commercial sectors (incl. B2B × City)");
 
         return $this->writeXml('sitemap-services.xml', $entries, $dryRun);
     }
@@ -273,6 +260,7 @@ class GenerateSitemapCommand extends Command
     protected function buildPseoSitemap(bool $dryRun, int $chunkSize): array
     {
         $categories = ServiceCategory::where('is_active', true)
+            ->whereNotIn('slug', self::PIPE_SERVICE_SLUGS)
             ->orderBy('sort_order')
             ->get();
 
@@ -300,7 +288,26 @@ class GenerateSitemapCommand extends Command
 
         $this->info("📄 sitemap-pseo.xml — {$totalUrls} URLs across {$totalChunks} chunk(s) (chunk size: {$chunkSize})");
 
+        if (!$dryRun) {
+            $stalePseoFiles = array_merge(
+                glob(public_path('sitemap-pseo.xml')) ?: [],
+                glob(public_path('sitemap-pseo-*.xml')) ?: []
+            );
+            foreach ($stalePseoFiles as $staleFile) {
+                if (is_file($staleFile)) {
+                    @unlink($staleFile);
+                    Cache::forget('sitemap_file_' . basename($staleFile));
+                    $this->warn('   🗑  Removed stale pSEO sitemap: ' . basename($staleFile));
+                }
+            }
+        }
+
         $writtenFiles = [];
+
+        if ($totalChunks === 0) {
+            $this->line('   ℹ No non-redirect pSEO Service × City URLs to write.');
+            return $writtenFiles;
+        }
 
         if ($totalChunks === 1) {
             // Single chunk — write as sitemap-pseo.xml

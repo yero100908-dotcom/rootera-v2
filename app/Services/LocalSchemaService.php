@@ -12,7 +12,7 @@ class LocalSchemaService
     public const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/rootera_plumbing/';
 
     /**
-     * Build dynamic LocalBusiness/PlumbingService, Service, and FAQPage JSON-LD schemas.
+     * Build dynamic LocalBusiness/Plumber, Service, and FAQPage JSON-LD schemas.
      */
     public static function buildSchemas(
         City $city,
@@ -63,10 +63,10 @@ class LocalSchemaService
             }
         }
 
-        // 1. PlumbingService / LocalBusiness Schema
+        // 1. Plumber / LocalBusiness Schema
         $plumbingSchema = [
             '@context' => 'https://schema.org',
-            '@type' => ['PlumbingService', 'LocalBusiness', 'EmergencyService'],
+            '@type' => ['Plumber', 'LocalBusiness', 'EmergencyService'],
             '@id' => $canonical . '#plumbing-service',
             'name' => "Rootera Plumbing - {$serviceName} {$locationName}",
             'alternateName' => [
@@ -117,7 +117,7 @@ class LocalSchemaService
             'name' => "{$serviceName} {$locationName}",
             'serviceType' => $serviceName,
             'provider' => [
-                '@type' => 'PlumbingService',
+                '@type' => 'Plumber',
                 'name' => 'Rootera Plumbing',
                 'url' => route('home'),
                 'hasMap' => self::GOOGLE_MAPS_CID_URL,

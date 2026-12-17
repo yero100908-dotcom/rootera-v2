@@ -50,7 +50,7 @@ $etaOptions = ['15-25 Menit', '20-30 Menit', '25-35 Menit', '30-40 Menit'];
                 @foreach($coreServices as $index => $srv)
                 <?php
                     $isActive = ($srv['slug'] === $currentCatSlug);
-                    $targetUrl = url('/layanan-pipa-mampet/' . $srv['slug'] . '/' . $citySlug . ($districtSlug ? '/' . $districtSlug : ''));
+                    $targetUrl = url('/jasa-saluran-mampet/' . $citySlug . ($districtSlug ? '/' . $districtSlug : ''));
                 ?>
                 <a href="{{ $targetUrl }}" style="background: {{ $isActive ? 'linear-gradient(135deg, #0B192C 0%, #1E3E62 100%)' : '#F8FAFC' }}; color: {{ $isActive ? '#ffffff' : '#0B192C' }}; border: 1px solid {{ $isActive ? '#10B981' : '#E2E8F0' }}; border-radius: 16px; padding: 1.35rem; text-decoration: none; display: block; box-shadow: {{ $isActive ? '0 10px 25px rgba(11,25,44,0.15)' : '0 2px 8px rgba(0,0,0,0.02)' }}; transition: all 0.25s ease;" class="hover:-translate-y-1.5 hover:shadow-lg hover:border-emerald-400">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
@@ -95,7 +95,7 @@ $etaOptions = ['15-25 Menit', '20-30 Menit', '25-35 Menit', '30-40 Menit'];
                     $sibName = is_object($sib) ? $sib->name : $sib['name'];
                     $sibSlug = is_object($sib) ? $sib->slug : $sib['slug'];
                     $eta = is_object($sib) && !empty($sib->estimated_arrival) ? $sib->estimated_arrival : $etaOptions[$idx % count($etaOptions)];
-                    $targetUrl = url('/layanan-pipa-mampet/' . $currentCatSlug . '/' . $citySlug . '/' . $sibSlug);
+                    $targetUrl = url('/jasa-saluran-mampet/' . $citySlug . '/' . $sibSlug);
                 ?>
                 <a href="{{ $targetUrl }}" style="background: #ffffff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 0.9rem 1.1rem; text-decoration: none; color: #0B192C; font-weight: 700; font-size: 0.92rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.02); transition: all 0.2s ease;" class="hover:border-emerald-500 hover:text-emerald-600 hover:-translate-y-1">
                     <div style="display: flex; flex-direction: column;">

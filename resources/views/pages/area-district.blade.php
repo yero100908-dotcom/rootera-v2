@@ -30,7 +30,7 @@ $districtAddress = [
 ];
 
 $districtBusinessSchema = [
-  "@type" => ["PlumbingService", "LocalBusiness", "EmergencyService"],
+  "@type" => ["Plumber", "LocalBusiness", "EmergencyService"],
   "@id" => $districtCanonical . "#organization",
   "name" => "Rootera Plumbing - Jasa Perbaikan & Tukang Pipa Mampet " . $districtName,
   "alternateName" => ["Rootera " . $districtName, "Jasa Perbaikan Pipa Mampet " . $districtName, "Tukang Pipa Mampet " . $districtName],
@@ -521,22 +521,63 @@ $graphSchema = [
 </section>
 
 {{-- ========================================================================= --}}
-{{-- 2.5. CAKUPAN LINGKUNGAN & PERUMAHAN LOKAL KECAMATAN                       --}}
+{{-- 2.5. PROFIL TEKNIS LOKAL, KONTEN UNIK & CAKUPAN KELURAHAN KECAMATAN       --}}
 {{-- ========================================================================= --}}
+<?php
+    $normalizedLandmarks = collect($district->landmarks ?? [])
+        ->map(function ($lm) {
+            if (is_array($lm)) {
+                return trim((string) ($lm['name'] ?? ($lm['title'] ?? '')));
+            }
+            return trim((string) $lm);
+        })
+        ->filter()
+        ->values()
+        ->all();
+
+    $typicalIssues = collect($district->typical_issues ?? [])
+        ->filter(fn($item) => !empty($item))
+        ->values()
+        ->all();
+?>
 <section class="py-12 bg-slate-50 border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md">
             <div class="flex items-center gap-3 mb-4">
                 <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-[#169F81] font-bold flex items-center justify-center text-lg">🏡</span>
                 <div>
-                    <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl font-['Plus_Jakarta_Sans',sans-serif]">
-                        Cakupan Lingkungan, Kelurahan &amp; Perumahan di {{ $districtName }}
-                    </h3>
+                    <h2 class="font-extrabold text-slate-900 text-lg sm:text-xl font-['Plus_Jakarta_Sans',sans-serif]">
+                        Profil Sanitasi &amp; Cakupan Layanan di Kecamatan {{ $districtName }}
+                    </h2>
                     <p class="text-xs sm:text-sm text-slate-600">
                         Armada teknisi siaga melayani area rumah tinggal, ruko, apartemen, &amp; kawasan usaha di seluruh Kecamatan {{ $districtName }}, {{ $cityNameClean }}.
                     </p>
                 </div>
             </div>
+
+            @if(!empty($district->intro_override))
+                <div class="prose prose-slate max-w-none text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+                    {!! str_contains($district->intro_override, '<') ? strip_tags($district->intro_override, '<p><br><strong><em><ul><li>') : nl2br(e($district->intro_override)) !!}
+                </div>
+            @endif
+
+            @if(!empty($areaTechnicalIntro))
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+                    {!! $areaTechnicalIntro !!}
+                </p>
+            @endif
+
+            @if(!empty($district->soil_water_profile))
+                <div class="bg-sky-50/70 border border-sky-200/80 rounded-2xl p-4 sm:p-5 mb-5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-sky-800 mb-1">
+                        💧 Profil Kontur Tanah &amp; Karakter Air {{ $districtName }}
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        {{ $district->soil_water_profile }}
+                    </p>
+                </div>
+            @endif
+
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-100 text-xs text-slate-700 font-medium">
                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/60">✓ Area Pemukiman Warga</div>
                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/60">✓ Kompleks Perumahan</div>
@@ -544,8 +585,68 @@ $graphSchema = [
                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/60">✓ Gedung &amp; Perkantoran</div>
             </div>
         </div>
+
+        @if(!empty($typicalIssues))
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs uppercase tracking-wider mb-3">
+                ⚠️ Kasus Tersumbat Khas di {{ $districtName }}
+            </span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-4 font-['Plus_Jakarta_Sans',sans-serif]">
+                Diagnosa Penyebab Mampet yang Sering Ditangani di {{ $districtName }}
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                @foreach($typicalIssues as $item)
+                <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80">
+                    @if(is_array($item))
+                        <h4 class="font-bold text-sm sm:text-base text-slate-900 mb-1.5">
+                            {{ $item['issue'] ?? ($item['title'] ?? 'Kendala Saluran Pipa') }}
+                        </h4>
+                        @if(!empty($item['detail']))
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-2">{{ $item['detail'] }}</p>
+                        @endif
+                        @if(!empty($item['solution']) || !empty($item['description']))
+                            <p class="text-xs sm:text-sm text-emerald-700 font-semibold leading-relaxed">
+                                Solusi Rootera: {{ $item['solution'] ?? $item['description'] }}
+                            </p>
+                        @endif
+                    @else
+                        <p class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">✓ {{ $item }}</p>
+                    @endif
+                </div>
+                @endforeach
+            </div>
+        </div>
+        @endif
+
+        @if(!empty($valueProps) && is_array($valueProps))
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            @foreach($valueProps as $prop)
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+                <div class="text-2xl mb-2.5">{{ $prop['icon'] ?? '✅' }}</div>
+                <h3 class="font-bold text-sm sm:text-base text-slate-900 mb-1.5 font-['Plus_Jakarta_Sans',sans-serif]">
+                    {{ $prop['title'] ?? '' }}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {{ $prop['desc'] ?? '' }}
+                </p>
+            </div>
+            @endforeach
+        </div>
+        @endif
     </div>
 </section>
+
+@if(!empty($normalizedLandmarks))
+    <x-local-micro-mesh
+        :locationShort="$locationShort ?? $districtName"
+        :locationName="$locationName ?? ($districtName . ', ' . $cityNameClean)"
+        :estimatedArrival="$estimatedArrival ?? ($physicalHub['estimated_arrival'] ?? 'Teknisi Siaga Hari Ini')"
+        :dispatchHub="$dispatchHub ?? ($physicalHub['name'] ?? 'Pos Hub Armada Utama')"
+        :landmarks="$normalizedLandmarks"
+        :districtName="$districtName"
+        :whatsappNumber="$cityPhone"
+    />
+@endif
 
 {{-- ========================================================================= --}}
 {{-- 2.8. DOKUMENTASI PROYEK & ARTIKEL LOKAL KECAMATAN                         --}}
@@ -571,9 +672,9 @@ $graphSchema = [
                         <span class="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse"></span>
                         <span>🏢 Transparansi Hub Fisik Penanggung Jawab Kecamatan {{ $districtName }}</span>
                     </div>
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-white font-['Plus_Jakarta_Sans',sans-serif]">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white font-['Plus_Jakarta_Sans',sans-serif]">
                         {{ $physicalHub['name'] }}
-                    </h3>
+                    </h2>
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                         📍 <strong>Alamat Pool Fisik Resmi:</strong> {{ $physicalHub['full_address'] }}<br>
                         📡 <strong>Radius Siaga Layanan:</strong> Hingga {{ $physicalHub['radius_km'] }} KM (Cakupan: {{ $physicalHub['coverage_region'] }})

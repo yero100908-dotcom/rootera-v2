@@ -55,7 +55,7 @@ class SchemaGeneratorService
     ];
 
     /**
-     * Build a PlumbingService / HomeAndConstructionBusiness LocalBusiness schema.
+     * Build a Plumber / HomeAndConstructionBusiness LocalBusiness schema.
      *
      * Dynamically resolves GeoCoordinates and AreaServed from the City model
      * when a city is provided, or falls back to the Rootera HQ address.
@@ -131,7 +131,7 @@ class SchemaGeneratorService
 
         return [
             '@context' => 'https://schema.org',
-            '@type'    => ['PlumbingService', 'HomeAndConstructionBusiness'],
+            '@type'    => ['Plumber', 'HomeAndConstructionBusiness'],
             '@id'      => $canonicalUrl . '#local-business',
             'name'     => $businessName,
             'url'      => $canonicalUrl,
@@ -262,10 +262,10 @@ class SchemaGeneratorService
             '@type'       => 'Service',
             '@id'         => $canonicalUrl . '#service',
             'name'        => "{$serviceName} {$locationName}",
-            'serviceType' => $alias ? $alias->name : $service->name,
+            'serviceType' => $alias ? $alias->keyword : $service->name,
             'description' => $serviceDesc,
             'provider' => [
-                '@type' => 'PlumbingService',
+                '@type' => 'Plumber',
                 'name'  => 'Rootera Plumbing',
                 'url'   => url('/'),
                 '@id'   => url('/') . '#local-business',
@@ -311,12 +311,6 @@ class SchemaGeneratorService
                         ],
                     ],
                 ],
-            ],
-            'aggregateRating' => [
-                '@type'       => 'AggregateRating',
-                'ratingValue' => $area && $area->rating_value > 0 ? (float) $area->rating_value : 5.0,
-                'reviewCount' => $area && $area->review_count > 0 ? (int) $area->review_count : 127,
-                'bestRating'  => 5,
             ],
         ];
     }

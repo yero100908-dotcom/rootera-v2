@@ -1,14 +1,29 @@
 {{-- Floating WhatsApp Button - Dynamic Page Context Aware --}}
 <?php
-$waPhone = isset($city) && !empty($city->whatsapp_number) ? preg_replace('/[^0-9]/', '', $city->whatsapp_number) : "6281385404000";
+$targetCity = $city ?? (isset($cluster) && is_object($cluster) ? ($cluster->city ?? null) : null);
+$waPhone = ($targetCity && !empty($targetCity->whatsapp_number))
+    ? (preg_replace('/[^0-9]/', '', (string) $targetCity->whatsapp_number) ?: "6281385404000")
+    : "6281385404000";
 
-if (isset($district) && isset($category)) {
-    $waText = "Halo Rootera Plumbing, saya butuh order jasa {$category->name} di area Kecamatan {$district->name}, {$city->name}. Mohon info ketersediaan teknisi.";
-} elseif (isset($category) && isset($city)) {
+$serviceLabel = (isset($alias) && is_object($alias) && !empty($alias->keyword))
+    ? ucwords($alias->keyword)
+    : (isset($category) && is_object($category) ? $category->name : null);
+
+if (isset($cluster) && is_object($cluster) && $serviceLabel) {
+    $waText = "Halo Rootera Plumbing, saya di kawasan {$cluster->name} butuh layanan {$serviceLabel}. Mohon info ketersediaan teknisi.";
+} elseif (isset($cluster) && is_object($cluster)) {
+    $clusterCity = isset($cluster->city) && is_object($cluster->city) ? " ({$cluster->city->name})" : "";
+    $waText = "Halo Rootera Plumbing, saya di kawasan {$cluster->name}{$clusterCity} butuh jasa pelancar pipa mampet. Mohon info jadwal teknisi.";
+} elseif (isset($district) && $serviceLabel) {
+    $waText = "Halo Rootera Plumbing, saya butuh order jasa {$serviceLabel} di area Kecamatan {$district->name}, {$city->name}. Mohon info ketersediaan teknisi.";
+} elseif ($serviceLabel && isset($city)) {
     $cityName = $city->full_name ?? $city->name;
-    $waText = "Halo Rootera Plumbing, saya butuh order jasa {$category->name} di area {$cityName}. Mohon info ketersediaan teknisi.";
-} elseif (isset($category)) {
-    $waText = "Halo Rootera Plumbing, saya butuh info & konsultasi gratis jasa {$category->name}. Mohon info ketersediaan teknisi.";
+    $waText = "Halo Rootera Plumbing, saya butuh order jasa {$serviceLabel} di area {$cityName}. Mohon info ketersediaan teknisi.";
+} elseif ($serviceLabel) {
+    $waText = "Halo Rootera Plumbing, saya butuh info & konsultasi gratis jasa {$serviceLabel}. Mohon info ketersediaan teknisi.";
+} elseif (isset($property) && is_object($property)) {
+    $propCityName = isset($city) && is_object($city) ? " di " . ($city->full_name ?? $city->name) : "";
+    $waText = "Halo Rootera Plumbing, saya butuh layanan pipa mampet untuk properti {$property->name}{$propCityName}. Mohon info jadwal teknisi.";
 } elseif (isset($sector)) {
     $sectorCityName = isset($city) ? " di " . ($city->full_name ?? $city->name) : "";
     $waText = "Halo Rootera B2B Sales, kami ingin konsultasi kontrak maintenance plumbing sektor {$sector->sector_name}{$sectorCityName}. Mohon info penawaran.";

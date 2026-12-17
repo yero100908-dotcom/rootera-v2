@@ -105,7 +105,7 @@ if (isset($city) && is_object($city) && isset($city->districts) && count($city->
 }
 
 $cityBusinessSchema = [
-  "@type" => ["PlumbingService", "LocalBusiness", "EmergencyService"],
+  "@type" => ["Plumber", "LocalBusiness", "EmergencyService"],
   "@id" => $cityCanonical . "#organization",
   "name" => "Rootera Plumbing - Jasa Perbaikan & Tukang Pipa Mampet " . $cityNameClean,
   "alternateName" => ["Rootera " . $cityNameClean, "Jasa Perbaikan Pipa Mampet " . $cityNameClean, "Tukang Pipa Mampet " . $cityNameClean],
@@ -561,6 +561,45 @@ $graphSchema = [
 <x-multi-sector-grid :locationName="$cityNameClean" :whatsappNumber="$city->whatsapp_number ?? '6281385404000'" />
 
 {{-- ========================================================================= --}}
+{{-- 2.6. PROFIL TEKNIS WILAYAH & STANDAR LAYANAN LOKAL KOTA                   --}}
+{{-- ========================================================================= --}}
+@if(!empty($areaTechnicalIntro) || !empty($valueProps))
+<section class="py-12 sm:py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        @if(!empty($areaTechnicalIntro))
+        <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs uppercase tracking-wider mb-3">
+                🔧 Analisis Teknis Wilayah {{ $cityNameClean }}
+            </span>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 mb-3 font-['Plus_Jakarta_Sans',sans-serif]">
+                Karakteristik Saluran Pipa &amp; Penanganan di {{ $city->full_name ?? $cityNameClean }}
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                {!! $areaTechnicalIntro !!}
+            </p>
+        </div>
+        @endif
+
+        @if(!empty($valueProps) && is_array($valueProps))
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            @foreach($valueProps as $prop)
+            <div class="bg-slate-50/70 rounded-2xl p-5 border border-slate-200/80 shadow-2xs">
+                <div class="text-2xl mb-2.5">{{ $prop['icon'] ?? '✅' }}</div>
+                <h3 class="font-bold text-sm sm:text-base text-slate-900 mb-1.5 font-['Plus_Jakarta_Sans',sans-serif]">
+                    {{ $prop['title'] ?? '' }}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {{ $prop['desc'] ?? '' }}
+                </p>
+            </div>
+            @endforeach
+        </div>
+        @endif
+    </div>
+</section>
+@endif
+
+{{-- ========================================================================= --}}
 {{-- 3. MENGAPA PILIH ROOTERA (COMPACT 2x2 MOBILE GRID & DUAL-TONE SVG)       --}}
 {{-- ========================================================================= --}}
 <section class="py-12 sm:py-20 bg-[#F8FAFC] border-b border-slate-200" id="keunggulan-utama">
@@ -956,9 +995,9 @@ $graphSchema = [
                         <span class="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse"></span>
                         <span>🏢 Transparansi Hub Fisik Penanggung Jawab Armada {{ $cityNameClean }}</span>
                     </div>
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-white font-['Plus_Jakarta_Sans',sans-serif]">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white font-['Plus_Jakarta_Sans',sans-serif]">
                         {{ $physicalHub['name'] }}
-                    </h3>
+                    </h2>
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                         📍 <strong>Alamat Pool Fisik Resmi:</strong> {{ $physicalHub['full_address'] }}<br>
                         📡 <strong>Radius Siaga Layanan:</strong> Hingga {{ $physicalHub['radius_km'] }} KM (Cakupan: {{ $physicalHub['coverage_region'] }})
@@ -1138,7 +1177,7 @@ $graphSchema = [
 @if($uniqueSiblingCities->isNotEmpty())
 <section class="py-12 bg-slate-50 border-b border-slate-200" id="area-sekitar">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h3 class="text-base font-extrabold text-slate-900 mb-2 font-['Plus_Jakarta_Sans',sans-serif]">📍 Layanan Pipa Mampet di Kota Sekitar {{ $cityNameClean }}</h3>
+        <h2 class="text-base font-extrabold text-slate-900 mb-2 font-['Plus_Jakarta_Sans',sans-serif]">📍 Layanan Pipa Mampet di Kota Sekitar {{ $cityNameClean }}</h2>
         <p class="text-xs text-slate-500 mb-4">Teknisi Rootera juga melayani wilayah tetangga di provinsi {{ $city->province->name ?? 'Jabodetabek & Java' }}:</p>
 
         <div class="flex flex-wrap gap-2">

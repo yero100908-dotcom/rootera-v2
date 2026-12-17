@@ -19,17 +19,15 @@
 @endif
 @endpush
 
-{{-- ══ Inject the SEO head component with 3 JSON-LD schemas ══════════════ --}}
+{{-- ══ Inject JSON-LD schemas (meta tags are rendered by layouts/app) ═══ --}}
 @section('structured_data')
-    <x-seo-head
-        :meta-title="$metaTitle"
-        :meta-description="$metaDescription"
-        :canonical-url="$canonicalUrl"
-        :schemas="$schemas"
-        :og-image="$ogImage ?? ''"
-        og-type="website"
-        robots="index, follow"
-    />
+    @if(!empty($schemas))
+        @foreach($schemas as $schemaJson)
+            @if(!empty($schemaJson))
+                <script type="application/ld+json">{!! $schemaJson !!}</script>
+            @endif
+        @endforeach
+    @endif
 @endsection
 
 @push('styles')

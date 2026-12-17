@@ -44,7 +44,16 @@ class WarmupCacheCommand extends Command
             'sleman', 'sidoarjo', 'gresik', 'solo',
         ];
 
-        $categories = ServiceCategory::where('is_active', true)->orderBy('sort_order')->get();
+        $pipeServices = [
+            'pipa-mampet', 'saluran-mampet', 'jasa-pipa-mampet', 'pelancar-pipa', 'jasa-saluran-mampet',
+            'wastafel-mampet', 'kamar-mandi-mampet', 'wc-toilet-mampet', 'got-saluran-pembuangan',
+            'inspeksi-pipa-kamera', 'pipa-industri-pabrik',
+        ];
+
+        $categories = ServiceCategory::where('is_active', true)
+            ->whereNotIn('slug', $pipeServices)
+            ->orderBy('sort_order')
+            ->get();
         $cities = City::where('is_active', true)
             ->whereNotIn('slug', $aliasSlugs)
             ->with(['districts' => fn($q) => $q->where('is_active', true)->where('is_indexable', true)])

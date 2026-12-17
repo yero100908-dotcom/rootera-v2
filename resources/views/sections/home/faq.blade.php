@@ -24,9 +24,9 @@
         </div>
         
         {{-- FAQ Accordion List --}}
-        <div class="max-w-3xl mx-auto flex flex-col gap-3.5 sm:gap-4" id="home-faq-container" itemscope itemtype="https://schema.org/FAQPage">
+        <div class="max-w-3xl mx-auto flex flex-col gap-3.5 sm:gap-4" id="home-faq-container">
             @forelse($faqs ?? [] as $index => $faq)
-            <div class="faq-item group bg-white border border-slate-200/80 rounded-2xl shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <div class="faq-item group bg-white border border-slate-200/80 rounded-2xl shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden">
                 <button type="button" 
                         class="faq-question w-full text-left px-4 py-4 sm:px-6 sm:py-5 min-h-[52px] flex items-center justify-between gap-4 transition-colors focus:outline-none cursor-pointer select-none" 
                         aria-expanded="false" 
@@ -47,7 +47,7 @@
                                 </span>
                             </div>
                             @endif
-                            <h3 class="faq-text text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors font-['Plus_Jakarta_Sans',sans-serif] leading-snug" itemprop="name">
+                            <h3 class="faq-text text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors font-['Plus_Jakarta_Sans',sans-serif] leading-snug">
                                 {{ $faq->question }}
                             </h3>
                         </div>
@@ -61,8 +61,8 @@
                     </span>
                 </button>
 
-                <div id="faq-answer-{{ $index }}" class="faq-answer-wrapper max-h-0 overflow-hidden transition-all duration-300 ease-in-out opacity-0" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                    <div class="faq-answer-inner px-4 pb-5 sm:px-6 sm:pb-6 pt-3.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-white/70" itemprop="text">
+                <div id="faq-answer-{{ $index }}" class="faq-answer-wrapper max-h-0 overflow-hidden transition-all duration-300 ease-in-out opacity-0">
+                    <div class="faq-answer-inner px-4 pb-5 sm:px-6 sm:pb-6 pt-3.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-white/70">
                         <div class="prose prose-slate prose-sm max-w-none text-slate-600 leading-relaxed">
                             {!! $faq->answer !!}
                         </div>

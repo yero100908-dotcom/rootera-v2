@@ -171,7 +171,9 @@ class SitemapController extends Controller
             $cities = City::where('is_active', true)
                 ->whereNotIn('slug', $this->aliasSlugs)
                 ->with(['districts' => function ($q) {
-                    $q->where('is_active', true)->orderBy('name');
+                    $q->where('is_active', true)
+                        ->where('is_indexable', true)
+                        ->orderBy('name');
                 }])
                 ->get();
             $categories = ServiceCategory::where('is_active', true)->get();

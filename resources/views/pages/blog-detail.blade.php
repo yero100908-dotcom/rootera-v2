@@ -38,7 +38,7 @@ $reviewerPerson = [
 ];
 
 $providerSchema = [
-    "@type" => "PlumbingService",
+    "@type" => "Plumber",
     "name" => "Rootera Plumbing",
     "url" => url('/'),
     "telephone" => "+6281385404000",
@@ -126,7 +126,7 @@ if ($article->isPromo()) {
             "addressCountry" => "ID"
         ],
         "department" => [
-            "@type" => "PlumbingService",
+            "@type" => "Plumber",
             "name" => "Divisi Proyek Industri & B2B Rootera"
         ]
     ];

@@ -39,7 +39,7 @@ $graphSchema = [
     "@context" => "https://schema.org",
     "@graph" => [
         [
-            "@type" => ["PlumbingService", "LocalBusiness", "EmergencyService"],
+            "@type" => ["Plumber", "LocalBusiness", "EmergencyService"],
             "@id" => url()->current() . "#service",
             "name" => "Rootera Plumbing - Solusi " . $sanitizedTitle . " di " . $locName,
             "url" => url()->current(),
@@ -75,7 +75,7 @@ $graphSchema = [
                             "description" => "Pelancaran pipa mampet rumah tinggal tanpa bongkar keramik."
                         ],
                         "priceCurrency" => "IDR",
-                        "price" => $problemInfo['price_home'] ?? "300000"
+                        "price" => (string) (preg_replace('/[^0-9]/', '', (string) ($problemInfo['price_home'] ?? '300000')) ?: '300000')
                     ],
                     [
                         "@type" => "Offer",
@@ -84,8 +84,7 @@ $graphSchema = [
                             "name" => $sanitizedTitle . " Komersial B2B",
                             "description" => "Hydro-jetting tekanan tinggi & kontrak maintenance gedung/resto."
                         ],
-                        "priceCurrency" => "IDR",
-                        "price" => "Custom Quote"
+                        "availability" => "https://schema.org/InStock"
                     ]
                 ]
             ]

@@ -256,8 +256,9 @@
         </div>
         @endif
 
+        <?php $clusterWaNumber = preg_replace('/[^0-9]/', '', (string) ($cluster->city->whatsapp_number ?? '6281385404000')) ?: '6281385404000'; ?>
         <div style="display:flex; flex-wrap:wrap; gap:1rem;">
-            <a href="https://wa.me/6281385404000?text=Halo+Rootera%2C+saya+butuh+{{ urlencode($category->name) }}+di+{{ urlencode($cluster->name) }}"
+            <a href="https://wa.me/{{ $clusterWaNumber }}?text=Halo+Rootera%2C+saya+butuh+{{ urlencode($category->name) }}+di+{{ urlencode($cluster->name) }}"
                target="_blank" rel="noopener noreferrer"
                style="display:inline-flex; align-items:center; gap:0.6rem; background:#22C55E; color:#fff; font-weight:800; padding:0.95rem 2rem; border-radius:50px; text-decoration:none; box-shadow:0 4px 20px rgba(34,197,94,0.4); transition:all 0.25s ease;"
                id="cs-hero-wa-cta"
@@ -266,7 +267,7 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.554 4.1 1.523 5.82L.057 23.857l6.225-1.434A11.938 11.938 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.001-1.367l-.36-.214-3.694.851.876-3.593-.236-.369A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
                 Konsultasi Gratis Sekarang
             </a>
-            <a href="tel:+6281385404000"
+            <a href="tel:+{{ $clusterWaNumber }}"
                style="display:inline-flex; align-items:center; gap:0.6rem; background:rgba(255,255,255,0.15); border:2px solid rgba(255,255,255,0.4); color:#fff; font-weight:700; padding:0.85rem 1.75rem; border-radius:50px; text-decoration:none;"
                id="cs-hero-call-cta">
                 📞 0813-8540-4000
@@ -282,7 +283,7 @@
         <div class="cs-layout">
 
             {{-- ── MAIN COLUMN ──────────────────────────────────────── --}}
-            <main>
+            <div>
 
                 {{-- Category Description --}}
                 <div style="background:#fff; border-radius:20px; padding:2rem; box-shadow:0 4px 20px rgba(0,0,0,0.055); margin-bottom:2rem; border:1.5px solid #E2E8F0;">
@@ -359,7 +360,7 @@
                     <div style="color:rgba(255,255,255,0.8); font-size:0.95rem; margin-bottom:1.75rem;">
                         Respons {{ $cluster->estimated_arrival ?? '20–40 menit' }} · Garansi 30 Hari · Teknisi Tersertifikasi
                     </div>
-                    <a href="https://wa.me/6281385404000?text=Halo+Rootera%2C+saya+butuh+{{ urlencode($category->name) }}+di+{{ urlencode($cluster->name) }}"
+                    <a href="https://wa.me/{{ $clusterWaNumber }}?text=Halo+Rootera%2C+saya+butuh+{{ urlencode($category->name) }}+di+{{ urlencode($cluster->name) }}"
                        target="_blank" rel="noopener noreferrer"
                        style="display:inline-flex; align-items:center; gap:0.6rem; background:#fff; color:#169F81; font-weight:800; padding:1rem 2.5rem; border-radius:50px; text-decoration:none; box-shadow:0 4px 20px rgba(0,0,0,0.2);"
                        id="cs-bottom-wa-cta">
@@ -367,7 +368,7 @@
                     </a>
                 </div>
 
-            </main>
+            </div>
 
             {{-- ── SIDEBAR ───────────────────────────────────────────── --}}
             <aside class="cs-sidebar">
@@ -375,13 +376,13 @@
                 {{-- Quick Contact --}}
                 <div class="cs-sidebar-box" style="margin-bottom:1.25rem;">
                     <div class="cs-sidebar-title">Hubungi Kami</div>
-                    <a href="https://wa.me/6281385404000?text=Halo+Rootera%2C+saya+di+{{ urlencode($cluster->name) }}+butuh+{{ urlencode($category->name) }}"
+                    <a href="https://wa.me/{{ $clusterWaNumber }}?text=Halo+Rootera%2C+saya+di+{{ urlencode($cluster->name) }}+butuh+{{ urlencode($category->name) }}"
                        target="_blank" rel="noopener noreferrer"
                        style="display:block; background:#22C55E; color:#fff; text-align:center; font-weight:800; padding:0.9rem; border-radius:12px; text-decoration:none; margin-bottom:0.75rem; font-size:0.92rem;"
                        id="cs-sidebar-wa-cta">
                         📱 Chat WhatsApp
                     </a>
-                    <a href="tel:+6281385404000"
+                    <a href="tel:+{{ $clusterWaNumber }}"
                        style="display:block; background:#EFF6FF; color:#1D4ED8; text-align:center; font-weight:700; padding:0.85rem; border-radius:12px; text-decoration:none; font-size:0.9rem;"
                        id="cs-sidebar-call-cta">
                         📞 0813-8540-4000

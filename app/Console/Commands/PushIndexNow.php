@@ -13,6 +13,8 @@ use App\Models\Gallery;
 use App\Models\IndexingLog;
 use App\Models\ProjectGallery;
 use App\Models\PropertyType;
+use App\Models\ResidentialCluster;
+use App\Models\ServiceAlias;
 use App\Models\ServiceCategory;
 use App\Models\ServiceSector;
 use App\Services\Seo\IndexNowService;
@@ -32,7 +34,7 @@ class PushIndexNow extends Command
                             {--limit=500 : Maximum number of URLs to push (default 500, max 10000)} 
                             {--batch-size=200 : Batch chunk size for each POST payload (default 200)} 
                             {--dry-run : Simulate URL collection and show preview without calling IndexNow API} 
-                            {--type= : Filter specific URL type: article, gallery, service, pseo, pseo_service, static, b2b, property, faq} 
+                            {--type= : Filter specific URL type: article, gallery, service, alias, cluster, pseo, pseo_service, static, b2b, property, faq} 
                             {--force : Force submission ignoring the recent skip guard}';
 
     /**
@@ -225,22 +227,6 @@ class PushIndexNow extends Command
 
         // 2. Galleries (Fresh)
         if (!$filterType || $filterType === 'gallery') {
-            $projGalleries = ProjectGallery::where('is_active', true)
-                ->where('updated_at', '>=', Carbon::now()->subDays(7))
-                ->get();
-
-            foreach ($projGalleries as $pg) {
-                if ($pg->slug) {
-                    $url = "{$baseUrl}/galeri/{$pg->slug}";
-                    $priority1[] = [
-                        'url'         => $url,
-                        'type'        => 'gallery',
-                        'priority'    => 'P1 (Fresh Gallery)',
-                        'last_pushed' => isset($allPushed[$url]) ? $allPushed[$url]->format('Y-m-d') : null,
-                    ];
-                }
-            }
-
             $galleries = Gallery::where('is_active', true)
                 ->where('updated_at', '>=', Carbon::now()->subDays(7))
                 ->get();
@@ -258,15 +244,44 @@ class PushIndexNow extends Command
             }
         }
 
-        // 3. Service Categories
-        if (!$filterType || $filterType === 'service') {
-            $categories = ServiceCategory::where('is_active', true)->get();
-            foreach ($categories as $cat) {
-                $url = "{$baseUrl}/layanan/{$cat->slug}";
-                $priority2[] = [
+        // 3. Service Categories & Service Aliases (landing pages)
+        if (!$filterType || $filterType === 'service' || $filterType === 'alias') {
+            if (!$filterType || $filterType === 'service') {
+                $categories = ServiceCategory::where('is_active', true)->get();
+                foreach ($categories as $cat) {
+                    $url = "{$baseUrl}/layanan/{$cat->slug}";
+                    $priority2[] = [
+                        'url'         => $url,
+                        'type'        => 'service_category',
+                        'priority'    => 'P2 (Service)',
+                        'last_pushed' => isset($allPushed[$url]) ? $allPushed[$url]->format('Y-m-d') : null,
+                    ];
+                }
+            }
+
+            if (!$filterType || $filterType === 'alias') {
+                $aliases = ServiceAlias::active()->landingPage()->get();
+                foreach ($aliases as $alias) {
+                    $url = "{$baseUrl}/layanan/{$alias->slug}";
+                    $priority2[] = [
+                        'url'         => $url,
+                        'type'        => 'service_alias',
+                        'priority'    => 'P2 (Service Alias)',
+                        'last_pushed' => isset($allPushed[$url]) ? $allPushed[$url]->format('Y-m-d') : null,
+                    ];
+                }
+            }
+        }
+
+        // 3b. Residential Clusters (/area-perumahan/{slug})
+        if (!$filterType || str_contains($filterType, 'pseo') || $filterType === 'cluster') {
+            $clusters = ResidentialCluster::indexable()->get();
+            foreach ($clusters as $cluster) {
+                $url = "{$baseUrl}/area-perumahan/{$cluster->slug}";
+                $priority3[] = [
                     'url'         => $url,
-                    'type'        => 'service_category',
-                    'priority'    => 'P2 (Service)',
+                    'type'        => 'residential_cluster',
+                    'priority'    => 'P3 (Cluster)',
                     'last_pushed' => isset($allPushed[$url]) ? $allPushed[$url]->format('Y-m-d') : null,
                 ];
             }
@@ -303,7 +318,16 @@ class PushIndexNow extends Command
 
         // 5. pSEO Services x Cities
         if (!$filterType || str_contains($filterType, 'pseo') || $filterType === 'pseo_service') {
-            $serviceCategories = ServiceCategory::where('is_active', true)->orderBy('sort_order')->get();
+            $pipeServices = [
+                'pipa-mampet', 'saluran-mampet', 'jasa-pipa-mampet', 'pelancar-pipa', 'jasa-saluran-mampet',
+                'wastafel-mampet', 'kamar-mandi-mampet', 'wc-toilet-mampet', 'got-saluran-pembuangan',
+                'inspeksi-pipa-kamera', 'pipa-industri-pabrik',
+            ];
+
+            $serviceCategories = ServiceCategory::where('is_active', true)
+                ->whereNotIn('slug', $pipeServices)
+                ->orderBy('sort_order')
+                ->get();
             $serviceCities = City::where('is_active', true)->whereNotIn('slug', $aliasSlugs)->get();
 
             foreach ($serviceCategories as $cat) {

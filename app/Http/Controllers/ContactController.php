@@ -37,6 +37,7 @@ class ContactController extends Controller
             'service_type' => 'nullable|string|max:100',
             'area'         => 'nullable|string|max:100',
             'message'      => 'required|string|max:1000',
+            'source'       => 'nullable|string|max:60',
         ], [
             'name.required'    => 'Nama wajib diisi.',
             'phone.required'   => 'Nomor telepon WhatsApp wajib diisi.',
@@ -53,10 +54,17 @@ class ContactController extends Controller
             'area'         => strip_tags(trim($validated['area'] ?? 'Jabodetabek')),
             'message'      => strip_tags(trim($validated['message'])),
             'status'       => 'new',
-            'source'       => 'kontak_resmi_web',
+            'source'       => strip_tags(trim($validated['source'] ?? 'kontak_resmi_web')) ?: 'kontak_resmi_web',
         ];
 
         Contact::create($sanitized);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Lead berhasil disimpan.',
+            ], 201);
+        }
 
         return redirect()->back()->with('success', 'Terima kasih! Pesan Anda telah kami terima. Tim Rootera akan segera menghubungi Anda.');
     }

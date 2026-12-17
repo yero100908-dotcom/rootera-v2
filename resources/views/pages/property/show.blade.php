@@ -45,7 +45,7 @@ if (isset($city) && is_object($city)) {
 }
 
 $mainPropEntity = [
-    "@type" => ["PlumbingService", "LocalBusiness", "EmergencyService"],
+    "@type" => ["Plumber", "LocalBusiness", "EmergencyService"],
     "@id" => $propCanonical . "#property-service",
     "name" => "Jasa Pelancaran Saluran Mampet " . $propName . $propCityName,
     "serviceType" => "Emergency Drain Cleaning",
@@ -92,27 +92,12 @@ $breadcrumbItems = [
 ];
 
 if (isset($city) && is_object($city)) {
-    if (isset($city->province)) {
-        $breadcrumbItems[] = [
-            "@type" => "ListItem",
-            "position" => 4,
-            "name" => $city->province->name,
-            "item" => url("/solusi-properti/{$propSlug}")
-        ];
-        $breadcrumbItems[] = [
-            "@type" => "ListItem",
-            "position" => 5,
-            "name" => $city->full_name ?? $city->name,
-            "item" => $propCanonical
-        ];
-    } else {
-        $breadcrumbItems[] = [
-            "@type" => "ListItem",
-            "position" => 4,
-            "name" => $city->full_name ?? $city->name,
-            "item" => $propCanonical
-        ];
-    }
+    $breadcrumbItems[] = [
+        "@type" => "ListItem",
+        "position" => 4,
+        "name" => $city->full_name ?? $city->name,
+        "item" => $propCanonical
+    ];
 }
 
 $propGraph = [

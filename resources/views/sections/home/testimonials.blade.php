@@ -56,12 +56,42 @@
             </div>
         </div>
 
-        {{-- Elfsight Live Widget Component --}}
+        {{-- Elfsight Live Widget Component (Lazy-loaded near viewport) --}}
         <div class="w-full">
-            <!-- Elfsight Google Reviews -->
-            <script src="https://elfsightcdn.com/platform.js" async></script>
             <div class="elfsight-app-d736a051-79f5-4dc0-847d-0633b20dc8f5"></div>
         </div>
 
     </div>
 </section>
+
+@push('scripts')
+<script>
+(function() {
+    const section = document.getElementById('ulasan-pelanggan');
+    if (!section) return;
+
+    let loaded = false;
+    function loadElfsight() {
+        if (loaded || document.getElementById('elfsight-platform-js')) return;
+        loaded = true;
+        const script = document.createElement('script');
+        script.id = 'elfsight-platform-js';
+        script.src = 'https://elfsightcdn.com/platform.js';
+        script.async = true;
+        document.body.appendChild(script);
+    }
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+            if (entries.some(entry => entry.isIntersecting)) {
+                loadElfsight();
+                obs.disconnect();
+            }
+        }, { rootMargin: '250px 0px' });
+        observer.observe(section);
+    } else {
+        loadElfsight();
+    }
+})();
+</script>
+@endpush

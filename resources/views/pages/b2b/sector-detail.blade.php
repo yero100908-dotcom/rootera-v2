@@ -57,7 +57,7 @@ if (isset($city) && is_object($city)) {
 }
 
 $mainB2BEntity = [
-    "@type" => ["PlumbingService", "LocalBusiness"],
+    "@type" => ["Plumber", "LocalBusiness"],
     "@id" => $sectorCanonical . "#b2b-service",
     "name" => "Rootera B2B Plumbing Sektor " . $sectorName . $sectorCityName,
     "serviceType" => "Commercial Plumbing & Maintenance",
@@ -104,27 +104,12 @@ $breadcrumbItems = [
 ];
 
 if (isset($city) && is_object($city)) {
-    if (isset($city->province)) {
-        $breadcrumbItems[] = [
-            "@type" => "ListItem",
-            "position" => 4,
-            "name" => $city->province->name,
-            "item" => url("/sektor-plumbing/{$sectorSlug}")
-        ];
-        $breadcrumbItems[] = [
-            "@type" => "ListItem",
-            "position" => 5,
-            "name" => $city->full_name ?? $city->name,
-            "item" => $sectorCanonical
-        ];
-    } else {
-        $breadcrumbItems[] = [
-            "@type" => "ListItem",
-            "position" => 4,
-            "name" => $city->full_name ?? $city->name,
-            "item" => $sectorCanonical
-        ];
-    }
+    $breadcrumbItems[] = [
+        "@type" => "ListItem",
+        "position" => 4,
+        "name" => $city->full_name ?? $city->name,
+        "item" => $sectorCanonical
+    ];
 }
 
 $b2bGraph = [

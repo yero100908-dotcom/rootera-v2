@@ -68,7 +68,7 @@
             
             {{-- IMAGE CONTAINER WITH UNIFORM ASPECT RATIO & GLASS BADGE --}}
             <div class="relative aspect-video sm:aspect-[4/3] bg-slate-100 border-b border-slate-200/60 overflow-hidden">
-                <img src="{{ $tool['url'] }}" alt="{{ $tool['alt'] }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('assets/TOOLKIT/mesin-rooter-ridgid-k50-spiral-baja.webp') }}';">
+                <img src="{{ $tool['url'] }}" alt="{{ $tool['alt'] }}" width="800" height="600" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('assets/TOOLKIT/mesin-rooter-ridgid-k50-spiral-baja.webp') }}';">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 
                 {{-- BADGE ALAT RESMI WITH GLASSMORPHISM --}}

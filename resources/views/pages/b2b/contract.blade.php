@@ -182,23 +182,29 @@
 
 @push('scripts')
 <script>
-function handleB2bSubmit(e) {
+async function handleB2bSubmit(e) {
     e.preventDefault();
-    
-    const company = document.getElementById('company_name').value;
-    const category = document.getElementById('property_category').value;
-    const pic = document.getElementById('pic_name').value;
-    const phone = document.getElementById('pic_phone').value;
-    const outlets = document.getElementById('outlets_count').value;
-    const pkg = document.getElementById('contract_package').value;
-    const address = document.getElementById('building_address').value;
-    const notes = document.getElementById('additional_notes').value;
+
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+
+    const company = document.getElementById('company_name').value.trim();
+    const category = document.getElementById('property_category').value.trim();
+    const pic = document.getElementById('pic_name').value.trim();
+    const rawPhone = document.getElementById('pic_phone').value.trim();
+    const cleanPhone = rawPhone.replace(/[\s\-().]/g, '');
+    const outlets = document.getElementById('outlets_count').value.trim();
+    const pkg = document.getElementById('contract_package').value.trim();
+    const address = document.getElementById('building_address').value.trim();
+    const notes = document.getElementById('additional_notes').value.trim();
+    const csrfInput = form.querySelector('input[name="_token"]');
 
     const message = `*PENGAJUAN KONTRAK MAINTENANCE B2B ROOTERA*\n\n` +
                     `• *Perusahaan/Instansi*: ${company}\n` +
                     `• *Sektor/Properti*: ${category}\n` +
                     `• *PIC/Jabatan*: ${pic}\n` +
-                    `• *No. WA PIC*: ${phone}\n` +
+                    `• *No. WA PIC*: ${rawPhone}\n` +
                     `• *Jumlah Titik*: ${outlets}\n` +
                     `• *Pilihan Skema*: ${pkg}\n` +
                     `• *Alamat Gedung*: ${address}\n` +
@@ -206,7 +212,44 @@ function handleB2bSubmit(e) {
                     `Mohon dapat dikirimkan Surat Penawaran Resmi & Jadwal Survey Lokasi. Terima kasih.`;
 
     const waUrl = `https://wa.me/6281385404000?text=${encodeURIComponent(message)}`;
-    window.open(waUrl, '_blank');
+    const waWindow = window.open('about:blank', '_blank');
+
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>⏳ Menyimpan &amp; Membuka WhatsApp...</span>';
+    }
+
+    try {
+        await fetch('{{ route("kontak.store") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': csrfInput ? csrfInput.value : ''
+            },
+            body: JSON.stringify({
+                name: `${pic} (${company})`.slice(0, 100),
+                phone: cleanPhone,
+                service_type: `B2B: ${category}`.slice(0, 100),
+                area: address.slice(0, 100),
+                message: `Skema: ${pkg} | Titik: ${outlets}` + (notes ? ` | Catatan: ${notes}` : ''),
+                source: 'b2b_contract_form'
+            })
+        });
+    } catch (_) {
+        // Jangan blokir alur konversi WhatsApp jika request pencatatan gagal sementara
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+        }
+    }
+
+    if (waWindow) {
+        waWindow.location.href = waUrl;
+    } else {
+        window.location.href = waUrl;
+    }
 }
 </script>
 @endpush
