@@ -22,7 +22,7 @@ class LampungFullExpansionSeeder extends Seeder
      */
     public function run(): void
     {
-        $placeholderWa = (string) env('LAMPUNG_BRANCH_WA_PLACEHOLDER', config('services.whatsapp.lampung_placeholder', '6281300000000'));
+        $placeholderWa = (string) env('LAMPUNG_BRANCH_WA_FALLBACK', config('services.whatsapp.lampung_fallback', '6281385404000'));
         $calculator    = new ContentScoreCalculator();
 
         $province = Province::updateOrCreate(
@@ -37,8 +37,8 @@ class LampungFullExpansionSeeder extends Seeder
         foreach ($this->getRegionsData($placeholderWa) as $cIdx => $region) {
             $existingCity = City::where('slug', $region['slug'])->first();
 
-            // Jaga agar nomor WA & alamat cabang yang sudah terisi (terutama Bandar Lampung) tidak tertimpa
-            $resolveCityField = static function (?City $current, string $field, mixed $fallback, bool $treatDefaultAsEmpty = false): mixed {
+            // Jaga agar nomor WA & alamat cabang Bandar Lampung maupun cabang yang sudah diubah admin tidak tertimpa
+            $resolveCityField = static function (?City $current, string $field, mixed $fallback, bool $treatPlaceholderAsEmpty = false): mixed {
                 if (! $current) {
                     return $fallback;
                 }
@@ -46,23 +46,35 @@ class LampungFullExpansionSeeder extends Seeder
                 if ($currentVal === null || trim((string) $currentVal) === '') {
                     return $fallback;
                 }
-                if ($treatDefaultAsEmpty && trim((string) $currentVal) === '6281385404000' && $current->slug !== 'bandar-lampung') {
+                if ($treatPlaceholderAsEmpty && trim((string) $currentVal) === '6281300000000') {
                     return $fallback;
                 }
 
                 return $currentVal;
             };
 
+            $isBandarLampung = ($region['slug'] === 'bandar-lampung');
+
+            $resolvedStreet = $isBandarLampung
+                ? $resolveCityField($existingCity, 'street_address', $region['street_address'])
+                : (($existingCity && !empty($existingCity->street_address) && !str_contains((string) $existingCity->street_address, '(Pos Cabang'))
+                    ? $existingCity->street_address
+                    : $region['street_address']);
+
+            $hasPhysicalBranch = $isBandarLampung
+                ? ($existingCity ? (bool) $existingCity->has_physical_branch : true)
+                : ($existingCity && !empty($resolvedStreet) ? (bool) $existingCity->has_physical_branch : (bool) ($region['has_physical_branch'] ?? false));
+
             $cityPayload = [
                 'province_id'         => $province->id,
                 'name'                => $region['name'],
                 'type'                => $region['type'],
-                'whatsapp_number'     => $resolveCityField($existingCity, 'whatsapp_number', $region['whatsapp_number'], true),
-                'phone_number'        => $resolveCityField($existingCity, 'phone_number', $region['whatsapp_number']),
-                'branch_phone'        => $resolveCityField($existingCity, 'branch_phone', $region['whatsapp_number'], true),
+                'whatsapp_number'     => $resolveCityField($existingCity, 'whatsapp_number', $region['whatsapp_number'], !$isBandarLampung),
+                'phone_number'        => $resolveCityField($existingCity, 'phone_number', $region['whatsapp_number'], !$isBandarLampung),
+                'branch_phone'        => $resolveCityField($existingCity, 'branch_phone', $region['whatsapp_number'], !$isBandarLampung),
                 'estimated_arrival'   => $existingCity && ! empty($existingCity->estimated_arrival) ? $existingCity->estimated_arrival : $region['estimated_arrival'],
-                'has_physical_branch' => true,
-                'street_address'      => $resolveCityField($existingCity, 'street_address', $region['street_address']),
+                'has_physical_branch' => $hasPhysicalBranch,
+                'street_address'      => $resolvedStreet,
                 'district_locality'   => $resolveCityField($existingCity, 'district_locality', $region['district_locality']),
                 'postal_code'         => $resolveCityField($existingCity, 'postal_code', $region['postal_code']),
                 'latitude'            => $existingCity && $existingCity->latitude !== null ? $existingCity->latitude : $region['latitude'],
@@ -381,7 +393,8 @@ class LampungFullExpansionSeeder extends Seeder
                 'whatsapp_number'   => $placeholderWa,
                 'estimated_arrival' => '25-40 Menit',
                 'district_eta'      => '20-35 Menit',
-                'street_address'    => 'Jl. AH Nasution (Pos Cabang Metro Pusat)',
+                'has_physical_branch' => false,
+                'street_address'    => null,
                 'district_locality' => 'Metro Pusat, Kota Metro',
                 'postal_code'       => '34111',
                 'latitude'          => -5.1136,
@@ -451,7 +464,8 @@ class LampungFullExpansionSeeder extends Seeder
                 'whatsapp_number'   => $placeholderWa,
                 'estimated_arrival' => '25-45 Menit',
                 'district_eta'      => '25-40 Menit',
-                'street_address'    => 'Jl. Lintas Sumatera (Pos Cabang Kalianda–Natar)',
+                'has_physical_branch' => false,
+                'street_address'    => null,
                 'district_locality' => 'Kalianda & Natar, Lampung Selatan',
                 'postal_code'       => '35511',
                 'latitude'          => -5.7122,
@@ -531,7 +545,8 @@ class LampungFullExpansionSeeder extends Seeder
                 'whatsapp_number'   => $placeholderWa,
                 'estimated_arrival' => '25-45 Menit',
                 'district_eta'      => '25-40 Menit',
-                'street_address'    => 'Jl. Ahmad Yani (Pos Cabang Gedong Tataan)',
+                'has_physical_branch' => false,
+                'street_address'    => null,
                 'district_locality' => 'Gedong Tataan, Kabupaten Pesawaran',
                 'postal_code'       => '35371',
                 'latitude'          => -5.3679,
@@ -591,7 +606,8 @@ class LampungFullExpansionSeeder extends Seeder
                 'whatsapp_number'   => $placeholderWa,
                 'estimated_arrival' => '25-45 Menit',
                 'district_eta'      => '20-35 Menit',
-                'street_address'    => 'Jl. Jenderal Sudirman (Pos Cabang Pringsewu)',
+                'has_physical_branch' => false,
+                'street_address'    => null,
                 'district_locality' => 'Pringsewu, Kabupaten Pringsewu',
                 'postal_code'       => '35373',
                 'latitude'          => -5.3587,
@@ -651,7 +667,8 @@ class LampungFullExpansionSeeder extends Seeder
                 'whatsapp_number'   => $placeholderWa,
                 'estimated_arrival' => '25-45 Menit',
                 'district_eta'      => '25-40 Menit',
-                'street_address'    => 'Jl. Proklamator Raya (Pos Cabang Bandar Jaya–Gunung Sugih)',
+                'has_physical_branch' => false,
+                'street_address'    => null,
                 'district_locality' => 'Terbanggi Besar & Gunung Sugih, Lampung Tengah',
                 'postal_code'       => '34161',
                 'latitude'          => -4.9540,
@@ -731,7 +748,8 @@ class LampungFullExpansionSeeder extends Seeder
                 'whatsapp_number'   => $placeholderWa,
                 'estimated_arrival' => '30-50 Menit',
                 'district_eta'      => '25-45 Menit',
-                'street_address'    => 'Jl. Lintas Timur (Pos Cabang Sukadana)',
+                'has_physical_branch' => false,
+                'street_address'    => null,
                 'district_locality' => 'Sukadana, Kabupaten Lampung Timur',
                 'postal_code'       => '34194',
                 'latitude'          => -5.0725,
@@ -811,7 +829,8 @@ class LampungFullExpansionSeeder extends Seeder
                 'whatsapp_number'   => $placeholderWa,
                 'estimated_arrival' => '30-50 Menit',
                 'district_eta'      => '25-45 Menit',
-                'street_address'    => 'Jl. Ir. H. Juanda (Pos Cabang Kota Agung)',
+                'has_physical_branch' => false,
+                'street_address'    => null,
                 'district_locality' => 'Kota Agung, Kabupaten Tanggamus',
                 'postal_code'       => '35384',
                 'latitude'          => -5.4855,
@@ -871,7 +890,8 @@ class LampungFullExpansionSeeder extends Seeder
                 'whatsapp_number'   => $placeholderWa,
                 'estimated_arrival' => '25-45 Menit',
                 'district_eta'      => '25-40 Menit',
-                'street_address'    => 'Jl. Jenderal Sudirman (Pos Cabang Kotabumi)',
+                'has_physical_branch' => false,
+                'street_address'    => null,
                 'district_locality' => 'Kotabumi, Kabupaten Lampung Utara',
                 'postal_code'       => '34511',
                 'latitude'          => -4.8266,
@@ -921,7 +941,8 @@ class LampungFullExpansionSeeder extends Seeder
                 'whatsapp_number'   => $placeholderWa,
                 'estimated_arrival' => '30-50 Menit',
                 'district_eta'      => '25-45 Menit',
-                'street_address'    => 'Jl. Lintas Timur Sumatera (Pos Cabang Menggala–Unit 2)',
+                'has_physical_branch' => false,
+                'street_address'    => null,
                 'district_locality' => 'Menggala & Banjar Agung, Tulang Bawang',
                 'postal_code'       => '34596',
                 'latitude'          => -4.5422,
@@ -961,7 +982,8 @@ class LampungFullExpansionSeeder extends Seeder
                 'whatsapp_number'   => $placeholderWa,
                 'estimated_arrival' => '30-50 Menit',
                 'district_eta'      => '25-45 Menit',
-                'street_address'    => 'Jl. Raya Panaragan–Daya Murni (Pos Cabang Tubaba)',
+                'has_physical_branch' => false,
+                'street_address'    => null,
                 'district_locality' => 'Tulang Bawang Tengah & Tumijajar, Tubaba',
                 'postal_code'       => '34593',
                 'latitude'          => -4.4628,
@@ -1001,7 +1023,8 @@ class LampungFullExpansionSeeder extends Seeder
                 'whatsapp_number'   => $placeholderWa,
                 'estimated_arrival' => '30-50 Menit',
                 'district_eta'      => '25-45 Menit',
-                'street_address'    => 'Jl. Lintas Timur Sumatera (Pos Cabang Simpang Pematang)',
+                'has_physical_branch' => false,
+                'street_address'    => null,
                 'district_locality' => 'Simpang Pematang, Kabupaten Mesuji',
                 'postal_code'       => '34698',
                 'latitude'          => -4.0416,
@@ -1041,7 +1064,8 @@ class LampungFullExpansionSeeder extends Seeder
                 'whatsapp_number'   => $placeholderWa,
                 'estimated_arrival' => '30-50 Menit',
                 'district_eta'      => '25-45 Menit',
-                'street_address'    => 'Jl. Lintas Tengah Sumatera (Pos Cabang Blambangan Umpu–Baradatu)',
+                'has_physical_branch' => false,
+                'street_address'    => null,
                 'district_locality' => 'Blambangan Umpu & Baradatu, Way Kanan',
                 'postal_code'       => '34764',
                 'latitude'          => -4.5126,
@@ -1091,7 +1115,8 @@ class LampungFullExpansionSeeder extends Seeder
                 'whatsapp_number'   => $placeholderWa,
                 'estimated_arrival' => '30-50 Menit',
                 'district_eta'      => '25-45 Menit',
-                'street_address'    => 'Jl. Raden Intan (Pos Cabang Liwa–Balik Bukit)',
+                'has_physical_branch' => false,
+                'street_address'    => null,
                 'district_locality' => 'Balik Bukit (Liwa), Kabupaten Lampung Barat',
                 'postal_code'       => '34811',
                 'latitude'          => -5.0258,
@@ -1131,7 +1156,8 @@ class LampungFullExpansionSeeder extends Seeder
                 'whatsapp_number'   => $placeholderWa,
                 'estimated_arrival' => '30-50 Menit',
                 'district_eta'      => '25-45 Menit',
-                'street_address'    => 'Jl. Lintas Barat Sumatera (Pos Cabang Krui–Pesisir Tengah)',
+                'has_physical_branch' => false,
+                'street_address'    => null,
                 'district_locality' => 'Pesisir Tengah (Krui), Kabupaten Pesisir Barat',
                 'postal_code'       => '34874',
                 'latitude'          => -5.1931,

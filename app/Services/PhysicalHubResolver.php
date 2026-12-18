@@ -194,9 +194,11 @@ class PhysicalHubResolver
         else {
             // Bandar Lampung & Provinsi Lampung (15 Cabang Kota/Kabupaten)
             if (str_contains($cityNameLower, 'lampung') || str_contains($provinceName, 'lampung') || str_contains($citySlug, 'lampung') || str_contains($citySlug, 'metro')) {
-                $rawWa = ($city && !empty($city->whatsapp_number))
-                    ? (preg_replace('/[^0-9]/', '', (string) $city->whatsapp_number) ?: '6281385404000')
-                    : '6281385404000';
+                $defaultActiveWa = (string) env('LAMPUNG_BRANCH_WA_FALLBACK', config('services.whatsapp.lampung_fallback', '6281385404000'));
+                $candidateWa = ($city && !empty($city->whatsapp_number))
+                    ? preg_replace('/[^0-9]/', '', (string) $city->whatsapp_number)
+                    : '';
+                $rawWa = ($candidateWa !== '' && $candidateWa !== '6281300000000') ? $candidateWa : $defaultActiveWa;
                 $telFormatted = '+' . $rawWa;
                 $displayPhone = str_starts_with($rawWa, '62') ? ('0' . substr($rawWa, 2)) : $rawWa;
 
@@ -221,25 +223,32 @@ class PhysicalHubResolver
                         'headquarters'     => null,
                     ];
                 } else {
-                    $street = ($city && !empty($city->street_address)) ? $city->street_address : "Pos Cabang Armada {$cityName}";
+                    $hasRealBranch = $city && (bool) ($city->has_physical_branch ?? false)
+                        && !empty($city->street_address)
+                        && !str_contains((string) $city->street_address, '(Pos Cabang');
                     $locality = ($city && !empty($city->district_locality)) ? $city->district_locality : $cityName;
                     $postal = ($city && !empty($city->postal_code)) ? $city->postal_code : '35000';
+                    $street = $hasRealBranch
+                        ? $city->street_address
+                        : "Armada Layanan Mobile Area {$cityName}";
 
                     $hub = [
-                        'name'             => "Pool Armada Cabang {$cityName}",
+                        'name'             => $hasRealBranch ? "Pool Armada Cabang {$cityName}" : "Service Area Hub {$cityName}",
                         'code'             => 'HUB-LMP-' . strtoupper(substr(preg_replace('/[^a-z]/', '', str_replace('kabupaten-', '', $citySlug)) ?: 'LMP', 0, 3)),
                         'street_address'   => $street,
                         'locality'         => $locality,
                         'city_name'        => $cityName,
                         'province_name'    => 'Lampung',
                         'postal_code'      => $postal,
-                        'full_address'     => "{$street}, {$locality}, Provinsi Lampung {$postal}",
+                        'full_address'     => $hasRealBranch
+                            ? "{$street}, {$locality}, Provinsi Lampung {$postal}"
+                            : "Layanan Armada Panggilan 24 Jam — Cakupan {$locality}, Provinsi Lampung",
                         'telephone'        => $telFormatted,
                         'display_phone'    => $displayPhone,
                         'radius_km'        => 45,
                         'latitude'         => ($city && $city->latitude) ? (float) $city->latitude : -5.388639,
                         'longitude'        => ($city && $city->longitude) ? (float) $city->longitude : 105.265417,
-                        'coverage_region'  => "Seluruh Kecamatan di {$city->full_name} & Sekitarnya",
+                        'coverage_region'  => "Seluruh Kecamatan di " . ($city->full_name ?? $cityName) . " & Sekitarnya",
                         'is_jabodetabek'   => false,
                         'is_headquarters'  => false,
                         'headquarters'     => null,

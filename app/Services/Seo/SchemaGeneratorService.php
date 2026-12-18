@@ -253,11 +253,18 @@ class SchemaGeneratorService
                 ? url("/layanan/{$service->slug}/{$area->slug}")
                 : url("/layanan/{$service->slug}"));
 
+        $catSlug = strtolower((string) ($service->slug ?? ''));
+        $aliasSlug = strtolower((string) ($alias->slug ?? ''));
+        $isCctv = str_contains($catSlug, 'cctv') || str_contains($catSlug, 'inspeksi') || str_contains($catSlug, 'deteksi')
+            || str_contains($catSlug, 'kamera')
+            || str_contains($aliasSlug, 'cctv') || str_contains($aliasSlug, 'inspeksi') || str_contains($aliasSlug, 'deteksi')
+            || str_contains($aliasSlug, 'kamera');
+
         $serviceDesc = ($alias && $alias->intro_override)
             ? $alias->intro_override
             : ($service->description ?? "Jasa {$serviceName} profesional di {$locationName}. Teknisi spesialis mesin spiral & CCTV pipa, respon cepat 24 jam.");
 
-        return [
+        $schema = [
             '@context'    => 'https://schema.org',
             '@type'       => 'Service',
             '@id'         => $canonicalUrl . '#service',
@@ -273,7 +280,6 @@ class SchemaGeneratorService
             'areaServed' => $area
                 ? ['@type' => 'City', 'name' => $area->full_name]
                 : ['@type' => 'State', 'name' => 'Jabodetabek'],
-            'termsOfService' => 'Garansi Pengerjaan Ulang 30 Hari (Tuntas Baru Bayar)',
             'offers' => [
                 '@type'        => 'Offer',
                 'priceCurrency' => 'IDR',
@@ -313,6 +319,12 @@ class SchemaGeneratorService
                 ],
             ],
         ];
+
+        if (! $isCctv) {
+            $schema['termsOfService'] = 'Garansi Pengerjaan Ulang 30 Hari (Tuntas Baru Bayar)';
+        }
+
+        return $schema;
     }
 
     /**

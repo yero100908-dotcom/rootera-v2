@@ -100,13 +100,23 @@ class ServiceController extends Controller
             ->get();
 
         $catSlug = strtolower($category->slug ?? '');
-        $isCctv = str_contains($catSlug, 'cctv') || str_contains($catSlug, 'inspeksi') || str_contains($catSlug, 'deteksi');
+        $aliasSlug = strtolower((string) ($alias->slug ?? ''));
+        $isCctv = str_contains($catSlug, 'cctv') || str_contains($catSlug, 'inspeksi') || str_contains($catSlug, 'deteksi')
+            || str_contains($catSlug, 'kamera')
+            || str_contains($aliasSlug, 'cctv') || str_contains($aliasSlug, 'inspeksi') || str_contains($aliasSlug, 'deteksi')
+            || str_contains($aliasSlug, 'kamera');
 
         if ($alias) {
             $keywordTitle = ucwords($alias->keyword);
-            $title = Str::limit("Jasa {$keywordTitle} 24 Jam Bergaransi Tanpa Bongkar - Rootera", 60, '');
+            if ($isCctv) {
+                $title = Str::limit("Jasa {$keywordTitle} HD & Deteksi Pipa Akurat - Rootera", 60, '');
+            } else {
+                $title = Str::limit("Jasa {$keywordTitle} 24 Jam Bergaransi Tanpa Bongkar - Rootera", 60, '');
+            }
             if ($alias->intro_override) {
                 $description = Str::limit(strip_tags($alias->intro_override), 150, '');
+            } elseif ($isCctv) {
+                $description = Str::limit("Layanan {$alias->keyword} dengan kamera endoskopi HD & Sonde 512Hz di Jabodetabek, Bandung, Semarang, Lampung, Jogja, Solo. Tanpa bongkar lantai.", 150, '');
             } else {
                 $description = Str::limit("Layanan {$alias->keyword} profesional, cepat, tanpa bongkar dari Rootera. Teknisi bergaransi 30 hari di Jabodetabek, Bandung, Semarang, Lampung, Jogja, Solo.", 150, '');
             }

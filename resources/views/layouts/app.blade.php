@@ -173,7 +173,7 @@
     @hasSection('meta_keywords')
         <meta name="keywords" content="@yield('meta_keywords')">
     @else
-        <meta name="keywords" content="{{ $seo['keywords'] ?? 'jasa saluran pipa mampet, jasa saluran mampet, jasa pipa mampet, jasa sedot wc, jasa perbaikan pipa saluran air, saluran mampet jabodetabek, rootera plumbing, rootera' }}">
+        <meta name="keywords" content="{{ $seo['keywords'] ?? 'jasa saluran pipa mampet, jasa saluran mampet, jasa pipa mampet, jasa perbaikan pipa saluran air, saluran mampet jabodetabek, rootera plumbing, rootera' }}">
     @endif
 
     <link rel="canonical" href="{{ $effectiveUrl }}">

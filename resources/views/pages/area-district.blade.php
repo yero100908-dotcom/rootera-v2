@@ -14,15 +14,28 @@ $districtSlug = (isset($district) && is_object($district) && isset($district->sl
 $districtName = (isset($district) && is_object($district)) ? ($district->name ?? 'Kecamatan') : 'Kecamatan';
 
 $districtCanonical = url("/jasa-saluran-mampet/{$citySlug}/{$districtSlug}");
-$cityPhone = (isset($city) && is_object($city) && !empty($city->whatsapp_number)) ? $city->whatsapp_number : "6281385404000";
+$fallbackWa = (string) env('LAMPUNG_BRANCH_WA_FALLBACK', config('services.whatsapp.lampung_fallback', '6281385404000'));
+$rawCityWa = (isset($city) && is_object($city) && !empty($city->whatsapp_number))
+    ? preg_replace('/[^0-9]/', '', (string) $city->whatsapp_number)
+    : '';
+$cityPhone = ($rawCityWa !== '' && $rawCityWa !== '6281300000000') ? $rawCityWa : $fallbackWa;
+$rawBranchPhone = (isset($city) && is_object($city) && !empty($city->branch_phone))
+    ? preg_replace('/[^0-9]/', '', (string) $city->branch_phone)
+    : '';
+$cityBranchPhone = ($rawBranchPhone !== '' && $rawBranchPhone !== '6281300000000') ? $rawBranchPhone : $cityPhone;
 $cityProvName = (isset($city) && is_object($city) && isset($city->province) && is_object($city->province)) ? ($city->province->name ?? "Indonesia") : "Indonesia";
 
 $districtLat = (isset($district) && !empty($district->latitude)) ? (float)$district->latitude : ((isset($city) && !empty($city->latitude)) ? (float)$city->latitude : -6.3275975);
 $districtLng = (isset($district) && !empty($district->longitude)) ? (float)$district->longitude : ((isset($city) && !empty($city->longitude)) ? (float)$city->longitude : 106.8627125);
 
+$hasRealPhysicalBranch = isset($city) && is_object($city)
+    && (bool) ($city->has_physical_branch ?? false)
+    && !empty($city->street_address)
+    && !str_contains((string) $city->street_address, '(Pos Cabang');
+
 $districtAddress = [
   "@type" => "PostalAddress",
-  "streetAddress" => "Pos Hub Armada Kecamatan " . $districtName,
+  "streetAddress" => $hasRealPhysicalBranch ? $city->street_address : ("Layanan Mobile Kecamatan " . $districtName),
   "addressLocality" => $districtName . ", " . $cityNameClean,
   "addressRegion" => $cityProvName,
   "postalCode" => (isset($district) && !empty($district->postal_code)) ? $district->postal_code : ((isset($city) && !empty($city->postal_code)) ? $city->postal_code : "10000"),
@@ -52,7 +65,6 @@ $districtBusinessSchema = [
     "name" => "J&J GROUP",
     "url" => url('/')
   ],
-  "address" => $districtAddress,
   "areaServed" => [
     [
       "@type" => "AdministrativeArea",
@@ -311,14 +323,14 @@ $graphSchema = [
 
                 {{-- CTA Group --}}
                 <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
-                    <a href="https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text={{ urlencode('Halo Rootera Plumbing, saya butuh jasa pelancaran saluran pipa mampet di area Kecamatan ' . $districtName . ', ' . $cityNameClean . '. Bisa panggil teknisi sekarang?') }}" 
+                    <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera Plumbing, saya butuh jasa pelancaran saluran pipa mampet di area Kecamatan ' . $districtName . ', ' . $cityNameClean . '. Bisa panggil teknisi sekarang?') }}" 
                        target="_blank" rel="noopener" 
                        class="inline-flex items-center justify-center gap-2.5 bg-[#169F81] hover:bg-emerald-600 text-white font-bold text-sm sm:text-base px-6 py-3.5 sm:py-4 rounded-2xl shadow-xl shadow-emerald-900/40 transition-all hover:scale-[1.02] active:scale-95 text-decoration-none">
                         <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
                         <span>Panggil Teknisi {{ $districtName }} (24 Jam)</span>
                     </a>
 
-                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $city->branch_phone ?? ($city->whatsapp_number ?? '081385404000')) }}" 
+                    <a href="tel:+{{ $cityBranchPhone }}" 
                        class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm sm:text-base px-6 py-3.5 sm:py-4 rounded-2xl shadow-lg shadow-blue-900/30 transition-all hover:scale-[1.02] active:scale-95 text-decoration-none">
                         <svg class="w-5 h-5 fill-none stroke-current stroke-2 shrink-0" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                         <span>Telepon CS</span>
@@ -398,7 +410,7 @@ $graphSchema = [
                         <div class="text-2xl font-extrabold text-[#169F81]">Rp 400.000-an</div>
                     </div>
                 </div>
-                <a href="https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text={{ urlencode('Halo Rootera, saya mau pesan pelancaran Wastafel Cuci Piring mampet di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}" 
+                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya mau pesan pelancaran Wastafel Cuci Piring mampet di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}" 
                    target="_blank" rel="noopener" 
                    class="mt-6 w-full py-3 bg-[#169F81] text-white font-bold text-xs rounded-xl text-center shadow-md hover:bg-emerald-600 transition-colors">
                     Pesan Wastafel {{ $districtName }}
@@ -421,7 +433,7 @@ $graphSchema = [
                         <div class="text-2xl font-extrabold text-[#169F81]">Rp 400.000-an</div>
                     </div>
                 </div>
-                <a href="https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text={{ urlencode('Halo Rootera, saya mau pesan pelancaran Kloset WC mampet di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}" 
+                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya mau pesan pelancaran Kloset WC mampet di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}" 
                    target="_blank" rel="noopener" 
                    class="mt-6 w-full py-3 bg-[#169F81] text-white font-bold text-xs rounded-xl text-center shadow-md hover:bg-emerald-600 transition-colors">
                     Pesan WC {{ $districtName }}
@@ -441,7 +453,7 @@ $graphSchema = [
                         <div class="text-2xl font-extrabold text-slate-900">Rp 400.000-an</div>
                     </div>
                 </div>
-                <a href="https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text={{ urlencode('Halo Rootera, saya mau pesan pelancaran Floor Drain kamar mandi di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}" 
+                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya mau pesan pelancaran Floor Drain kamar mandi di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}" 
                    target="_blank" rel="noopener" 
                    class="mt-6 w-full py-3 bg-slate-900 text-white font-bold text-xs rounded-xl text-center shadow-md hover:bg-[#169F81] transition-colors">
                     Pesan Kamar Mandi
@@ -461,7 +473,7 @@ $graphSchema = [
                         <div class="text-2xl font-extrabold text-slate-900">Rp 400.000-an</div>
                     </div>
                 </div>
-                <a href="https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text={{ urlencode('Halo Rootera, saya mau pesan pelancaran Pipa Utama / Got / Talang mampet di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}" 
+                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya mau pesan pelancaran Pipa Utama / Got / Talang mampet di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}" 
                    target="_blank" rel="noopener" 
                    class="mt-6 w-full py-3 bg-slate-900 text-white font-bold text-xs rounded-xl text-center shadow-md hover:bg-[#169F81] transition-colors">
                     Pesan Pipa Utama &amp; Got
@@ -481,7 +493,7 @@ $graphSchema = [
                         <div class="text-2xl font-extrabold text-slate-900">Deteksi 1080p</div>
                     </div>
                 </div>
-                <a href="https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text={{ urlencode('Halo Rootera, saya ingin pesan layanan Inspeksi CCTV Pipa di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}" 
+                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya ingin pesan layanan Inspeksi CCTV Pipa di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}" 
                    target="_blank" rel="noopener" 
                    class="mt-6 w-full py-3 bg-slate-900 text-white font-bold text-xs rounded-xl text-center shadow-md hover:bg-[#169F81] transition-colors">
                     Pesan CCTV Pipa
@@ -501,7 +513,7 @@ $graphSchema = [
                         <div class="text-2xl font-extrabold text-emerald-400">Hydro-Jetting 300 Bar</div>
                     </div>
                 </div>
-                <a href="https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text={{ urlencode('Halo Rootera B2B, saya ingin konsultasi Hydro-Jetting untuk lokasi usaha di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}" 
+                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera B2B, saya ingin konsultasi Hydro-Jetting untuk lokasi usaha di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}" 
                    target="_blank" rel="noopener" 
                    class="mt-6 w-full py-3 bg-[#169F81] text-white font-bold text-xs rounded-xl text-center shadow-md hover:bg-emerald-600 transition-colors">
                     Konsultasi B2B / Resto
@@ -712,7 +724,7 @@ $graphSchema = [
 {{-- ========================================================================= --}}
 {{-- 3. SEKSI MULTI-SEKTOR PROPERTI                                         --}}
 {{-- ========================================================================= --}}
-<x-multi-sector-grid :locationName="$districtName" :whatsappNumber="$city->whatsapp_number ?? '6281385404000'" />
+<x-multi-sector-grid :locationName="$districtName" :whatsappNumber="$cityPhone" />
 
 {{-- ========================================================================= --}}
 {{-- 4. KEUNGGULAN UTAMA                                                       --}}

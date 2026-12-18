@@ -9,7 +9,9 @@
 <?php
 $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv') 
        || str_contains(strtolower($category->slug ?? ''), 'inspeksi') 
-       || str_contains(strtolower($category->slug ?? ''), 'deteksi');
+       || str_contains(strtolower($category->slug ?? ''), 'deteksi')
+       || str_contains(strtolower($category->slug ?? ''), 'kamera')
+       || (isset($alias) && $alias && (str_contains(strtolower($alias->slug ?? ''), 'cctv') || str_contains(strtolower($alias->slug ?? ''), 'kamera') || str_contains(strtolower($alias->slug ?? ''), 'deteksi')));
 
 $formattedPriceHome = is_numeric($category->price_home) 
     ? 'Rp ' . number_format((float) $category->price_home, 0, ',', '.') 
@@ -153,7 +155,9 @@ $videoSchema = $isCctv ? [
 @php
 $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv') 
        || str_contains(strtolower($category->slug ?? ''), 'inspeksi') 
-       || str_contains(strtolower($category->slug ?? ''), 'deteksi');
+       || str_contains(strtolower($category->slug ?? ''), 'deteksi')
+       || str_contains(strtolower($category->slug ?? ''), 'kamera')
+       || (isset($alias) && $alias && (str_contains(strtolower($alias->slug ?? ''), 'cctv') || str_contains(strtolower($alias->slug ?? ''), 'kamera') || str_contains(strtolower($alias->slug ?? ''), 'deteksi')));
 @endphp
 
 {{-- 1. HERO HEADER SECTION (Mobile-First with Safe Spacing & Ambient Glow) --}}
@@ -279,7 +283,7 @@ $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
             <div class="{{ $isCctv ? 'bg-cyan-50/80 border-l-4 border-cyan-500' : 'bg-emerald-50/80 border-l-4 border-emerald-500' }} p-4 sm:p-6 rounded-r-2xl shadow-xs">
                 <p class="text-xs sm:text-base text-slate-900 leading-relaxed font-medium">
                     @if($isCctv)
-                    <strong class="text-cyan-800 font-bold">Direct Answer:</strong> Jasa Inspeksi Pipa Kamera CCTV dari Rootera menghadirkan solusi diagnostik visual presisi non-destruktif untuk melacak titik retak, pipa amblas, pemetaan alur pembuangan, dan lokasi septic tank tersembunyi menggunakan kamera waterproof IP68, meteran kedalaman digital, serta transmitter Sonde 512Hz bergaransi di Jabodetabek, Bandung, Semarang, Yogyakarta, Lampung, Cirebon, dan Solo.
+                    <strong class="text-cyan-800 font-bold">Direct Answer:</strong> Jasa Inspeksi Pipa Kamera CCTV dari Rootera menghadirkan solusi diagnostik visual presisi non-destruktif untuk melacak titik retak, pipa amblas, pemetaan alur pembuangan, dan lokasi septic tank tersembunyi menggunakan kamera waterproof IP68, meteran kedalaman digital, serta transmitter Sonde 512Hz berakurasi tinggi di Jabodetabek, Bandung, Semarang, Yogyakarta, Lampung, Cirebon, dan Solo.
                     @else
                     <strong class="text-emerald-800 font-bold">Direct Answer:</strong> Jasa {{ isset($alias) && $alias ? ucwords($alias->keyword) : $category->name }} dari Rootera menawarkan solusi pembersihan pipa mampet tanpa bongkar menggunakan teknologi spiral cable mekanis dan hydro-jetting ramah lingkungan (100% bebas asam kimia korosif) yang dijamin membersihkan lemak serta kerak pipa hingga 98% bersih total bergaransi di Jabodetabek, Bandung, Semarang, Yogyakarta, Lampung, Cirebon, dan Solo.
                     @endif
@@ -324,9 +328,14 @@ $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
                     </div>
 
                     <div class="bg-slate-50/90 p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col">
-                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg mb-3 shrink-0">🛡️</div>
-                        <h4 class="font-bold text-sm sm:text-base text-slate-900 mb-1">Garansi Layanan Nyata</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed">Jaminan garansi tertulis. Hasil rekaman transparan tanpa manipulasi data.</p>
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg mb-3 shrink-0">{{ $isCctv ? '🎥' : '🛡️' }}</div>
+                        @if($isCctv)
+                            <h4 class="font-bold text-sm sm:text-base text-slate-900 mb-1">Akurasi Diagnostik &amp; Video HD</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Hasil rekaman video Full HD dan laporan audit kondisi pipa transparan tanpa manipulasi data.</p>
+                        @else
+                            <h4 class="font-bold text-sm sm:text-base text-slate-900 mb-1">Garansi Layanan Nyata</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Jaminan garansi tertulis. Hasil rekaman transparan tanpa manipulasi data.</p>
+                        @endif
                     </div>
 
                     <div class="bg-slate-50/90 p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col">
@@ -362,7 +371,11 @@ $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
                         </div>
                         <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-emerald-700 font-semibold">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                            <span>Garansi Tuntas 30 Hari</span>
+                            @if($isCctv)
+                                <span>Rekaman HD &amp; Laporan Diagnostik</span>
+                            @else
+                                <span>Garansi Tuntas 30 Hari</span>
+                            @endif
                         </div>
                     </div>
                     @empty
