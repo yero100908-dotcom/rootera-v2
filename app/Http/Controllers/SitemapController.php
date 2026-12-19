@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\Province;
 use App\Models\ResidentialCluster;
 use App\Models\ServiceCategory;
 use App\Models\City;
@@ -122,7 +123,8 @@ class SitemapController extends Controller
         $content = Cache::remember(self::CACHE_KEYS['sitemap_pages'], 86400, function () {
             $faqCategories = FaqCategory::where('is_active', true)->get();
             $technologies = Technology::where('is_active', true)->get();
-            return view('sitemap-pages', compact('faqCategories', 'technologies'))->render();
+            $provinces = Province::where('is_active', true)->orderBy('sort_order')->get();
+            return view('sitemap-pages', compact('faqCategories', 'technologies', 'provinces'))->render();
         });
 
         return response(trim($content), 200)->header('Content-Type', 'text/xml; charset=utf-8');

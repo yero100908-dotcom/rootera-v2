@@ -86,8 +86,8 @@ class HomeController extends Controller
                 ->get();
 
             $seo = [
-                'title'       => 'Rootera Plumbing — Jasa Saluran Pipa Mampet Jakarta & Jabodetabek 24 Jam',
-                'description' => 'Spesialis jasa saluran mampet & tukang perbaikan pipa tersumbat di Jakarta & Jabodetabek. Tanpa bongkar, garansi 30 hari, & respon cepat. Hubungi WA 24 jam!',
+                'title'       => 'Rootera Plumbing — Jasa Saluran Pipa Mampet Jakarta, Jabodetabek, Lampung & Palembang 24 Jam',
+                'description' => 'Spesialis jasa saluran mampet & tukang perbaikan pipa tersumbat di Jabodetabek, Semarang, Lampung, & Palembang (Sumsel). Tanpa bongkar, garansi 30 hari. Hubungi WA 24 jam!',
                 'canonical'   => url('/'),
                 'og_image'    => secure_url('images/og/rootera-default.jpg'),
             ];

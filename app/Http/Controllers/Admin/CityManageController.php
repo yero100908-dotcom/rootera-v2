@@ -46,7 +46,8 @@ class CityManageController extends Controller
         $validated['estimated_arrival'] = $validated['estimated_arrival'] ?: '25-40 Menit';
 
         $city = City::create($validated);
-        $this->invalidateCityCache($city->slug);
+        $provinceSlug = $city->province?->slug;
+        $this->invalidateCityCache($city->slug, null, $provinceSlug);
 
         return redirect()->route('admin.cities.index')
             ->with('success', 'Data kota berhasil ditambahkan.');
@@ -65,8 +66,10 @@ class CityManageController extends Controller
         ]);
 
         $oldSlug = $city->slug;
+        $oldProvinceSlug = $city->province?->slug;
         $city->update($validated);
-        $this->invalidateCityCache($city->slug, $oldSlug);
+        $city->load('province');
+        $this->invalidateCityCache($city->slug, $oldSlug, $city->province?->slug, $oldProvinceSlug);
 
         return redirect()->route('admin.cities.index')
             ->with('success', 'Data kota berhasil diperbarui.');
@@ -75,8 +78,9 @@ class CityManageController extends Controller
     public function destroy(City $city)
     {
         $slug = $city->slug;
+        $provinceSlug = $city->province?->slug;
         $city->delete();
-        $this->invalidateCityCache($slug);
+        $this->invalidateCityCache($slug, null, $provinceSlug);
 
         return redirect()->route('admin.cities.index')
             ->with('success', 'Data kota beserta kecamatan terkait berhasil dihapus.');
@@ -115,15 +119,24 @@ class CityManageController extends Controller
     /**
      * Invalidate target cache specifically without flushing the whole application cache.
      */
-    protected function invalidateCityCache(string $slug, ?string $oldSlug = null): void
+    protected function invalidateCityCache(string $slug, ?string $oldSlug = null, ?string $provinceSlug = null, ?string $oldProvinceSlug = null): void
     {
-        Cache::forget("pseo_city_show_v6_{$slug}");
+        Cache::forget("pseo_city_show_v13_{$slug}");
         if ($oldSlug && $oldSlug !== $slug) {
-            Cache::forget("pseo_city_show_v6_{$oldSlug}");
+            Cache::forget("pseo_city_show_v13_{$oldSlug}");
         }
-        Cache::forget('area_directory_index_v3');
+        if ($provinceSlug) {
+            Cache::forget("area_region_v4_{$provinceSlug}");
+        }
+        if ($oldProvinceSlug && $oldProvinceSlug !== $provinceSlug) {
+            Cache::forget("area_region_v4_{$oldProvinceSlug}");
+        }
+        Cache::forget('area_directory_index_v4');
         Cache::forget('home_page_html_v5');
+        Cache::forget('navbar_lampung_cities_v2');
+        Cache::forget('navbar_sumsel_cities_v1');
         Cache::forget('sitemap_cities_xml_v5');
+        Cache::forget('sitemap_pages_xml_v5');
         Cache::forget('sitemap_index_xml_v5');
     }
 
@@ -132,8 +145,9 @@ class CityManageController extends Controller
      */
     protected function invalidateDistrictCache(string $citySlug, string $districtSlug): void
     {
-        Cache::forget("pseo_district_show_v3_{$citySlug}_{$districtSlug}");
-        Cache::forget("pseo_city_show_v6_{$citySlug}");
+        Cache::forget("pseo_district_show_v10_{$citySlug}_{$districtSlug}");
+        Cache::forget("pseo_city_show_v13_{$citySlug}");
+        Cache::forget('area_directory_index_v4');
         Cache::forget('sitemap_districts_xml_v5');
     }
 }

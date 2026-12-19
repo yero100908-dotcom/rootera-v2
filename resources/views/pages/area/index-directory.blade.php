@@ -25,7 +25,7 @@ $directorySchema = [
     [
       "@type" => "CollectionPage",
       "name" => "Pusat Wilayah Operasional Jasa Saluran Pipa Mampet - Rootera Plumbing",
-      "description" => "Direktori resmi wilayah operasional pelancaran pipa mampet di Jabodetabek, Semarang, dan seluruh Provinsi Lampung (15 Kota & Kabupaten).",
+      "description" => "Direktori resmi wilayah operasional pelancaran pipa mampet di Jabodetabek, Semarang, seluruh Provinsi Lampung (15 Kota & Kabupaten), dan Palembang Raya (Sumatera Selatan).",
       "url" => route('area-layanan'),
       "provider" => [
         "@type" => "Plumber",
@@ -101,19 +101,21 @@ $directorySchema = [
       $semarangCity = $allCities->firstWhere('slug', 'semarang');
       $lampungCities = $allCities->filter(fn($c) => $c->province && $c->province->slug === 'lampung')->values();
       $lampungSlugs = $lampungCities->pluck('slug')->all();
-      $otherCities = $allCities->reject(fn($c) => in_array($c->slug, $jabodetabekSlugs) || $c->slug === 'semarang' || in_array($c->slug, $lampungSlugs))->values();
+      $sumselCities = $allCities->filter(fn($c) => $c->province && $c->province->slug === 'sumatera-selatan')->values();
+      $sumselSlugs = $sumselCities->pluck('slug')->all();
+      $otherCities = $allCities->reject(fn($c) => in_array($c->slug, $jabodetabekSlugs) || $c->slug === 'semarang' || in_array($c->slug, $lampungSlugs) || in_array($c->slug, $sumselSlugs))->values();
     ?>
     <section class="py-10 sm:py-16 bg-slate-50 relative" aria-labelledby="network-heading">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             
             {{-- Section Title --}}
             <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">3 TARGET WILAYAH OPERASIONAL</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">4 TARGET WILAYAH OPERASIONAL</span>
                 <h2 id="network-heading" class="text-xl sm:text-3xl font-bold text-[#0B3B60] tracking-tight mt-1">
                     Jaringan Cabang &amp; Teknisi Terdekat
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                    Pilih kota atau kecamatan Anda di 3 Master Hub Operasional kami untuk respon kedatangan teknisi kilat 24 Jam:
+                    Pilih kota atau kecamatan Anda di 4 Master Hub Operasional kami untuk respon kedatangan teknisi kilat 24 Jam:
                 </p>
             </div>
 
@@ -376,6 +378,94 @@ $directorySchema = [
                 </div>
                 @endif
 
+                {{-- HUB 4: PALEMBANG RAYA & PROVINSI SUMATERA SELATAN --}}
+                @if($sumselCities->isNotEmpty())
+                <?php
+                    $sumselHeroImg = asset('assets/wilayah/sumatera-selatan/jasa-saluran-pipa-mampet-palembang-sumatera-selatan-rootera-plumbing.webp');
+                    $totalSumselDistricts = $sumselCities->sum(fn($c) => $c->districts->count());
+                ?>
+                <div class="province-card-block bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+                    
+                    <div class="relative min-h-[160px] sm:min-h-[180px] bg-[#0B3B60] overflow-hidden p-5 sm:p-8 flex flex-col justify-center">
+                        <img src="{{ $sumselHeroImg }}" alt="Jasa Saluran Pipa Mampet Palembang & Sumatera Selatan - Rootera Plumbing" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.35]" loading="lazy" decoding="async">
+                        
+                        <div class="relative z-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 w-full">
+                            <div class="space-y-1.5 max-w-2xl">
+                                <span class="inline-flex items-center gap-1 bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-[10px] sm:text-xs font-bold px-3 py-0.5 rounded-full uppercase">
+                                    📍 Master Hub 4: Palembang Raya &amp; Sumatera Selatan
+                                </span>
+                                <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-tight">
+                                    Jasa Saluran Pipa Mampet Palembang &amp; Sumatera Selatan
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-200 font-medium leading-relaxed">
+                                    Service Area Hub resmi melayani pelancaran saluran pipa &amp; drainase mampet tanpa bongkar di <strong>{{ $sumselCities->count() }} Wilayah ({{ $totalSumselDistricts }} Kecamatan)</strong>: Kota Palembang (18 Kecamatan), Kab. Banyuasin, &amp; Kab. Ogan Ilir.
+                                </p>
+                            </div>
+
+                            <div class="mt-2 md:mt-0 shrink-0">
+                                <a href="{{ route('area.region', 'sumatera-selatan') }}" class="w-full md:w-auto min-h-[48px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full inline-flex items-center justify-center gap-2 transition-colors shadow-md">
+                                    <span>Hub Sumatera Selatan</span>
+                                    <span>&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 bg-slate-50/50">
+                        @foreach($sumselCities as $dirCity)
+                        <div class="city-search-item bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs hover:shadow-md hover:border-emerald-300 transition-all flex flex-col justify-between"
+                             data-city-name="{{ strtolower($dirCity->name . ' ' . $dirCity->full_name) }}" 
+                             data-districts="{{ strtolower($dirCity->districts->pluck('name')->implode(' ')) }}">
+
+                            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">{{ $dirCity->type }}</span>
+                                        <h4 class="font-bold text-sm sm:text-base text-slate-900 leading-snug">
+                                            {{ $dirCity->full_name }}
+                                        </h4>
+                                    </div>
+                                    <span class="bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0">
+                                        {{ $dirCity->estimated_arrival ?? '45-60 Menit' }}
+                                    </span>
+                                </div>
+
+                                <p class="text-xs text-slate-500">
+                                    Service Area Hub 24 jam melayani pelancaran saluran &amp; drainase mampet di {{ $dirCity->districts->count() }} kecamatan prioritas.
+                                </p>
+
+                                <details class="group border-t border-slate-100 pt-2.5">
+                                    <summary class="text-xs font-bold text-emerald-600 hover:text-emerald-700 cursor-pointer flex items-center justify-between select-none py-1 min-h-[40px] break-words pr-1">
+                                        <span class="pr-2">Lihat {{ $dirCity->districts->count() }} Kecamatan di {{ $dirCity->name }}</span>
+                                        <span class="group-open:rotate-180 transition-transform text-emerald-600 font-bold text-sm shrink-0">↓</span>
+                                    </summary>
+
+                                    <div class="flex flex-wrap gap-1.5 mt-2 pt-2 border-t border-slate-100 max-h-44 overflow-y-auto pr-1 scrollbar-thin">
+                                        @forelse($dirCity->districts as $dist)
+                                            <a href="{{ url('/jasa-saluran-mampet/' . $dirCity->slug . '/' . $dist->slug) }}" 
+                                               class="bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all break-words max-w-full">
+                                                {{ $dist->name }}
+                                            </a>
+                                        @empty
+                                            <span class="text-[11px] text-slate-400 italic">Kecamatan Utama {{ $dirCity->name }}</span>
+                                        @endforelse
+                                    </div>
+                                </details>
+
+                                <a href="{{ route('area.city', $dirCity->slug) }}" 
+                                   class="w-full min-h-[44px] bg-[#0B3B60] hover:bg-emerald-600 active:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl text-center flex items-center justify-center gap-1.5 transition-colors shadow-xs mt-2">
+                                    <span>Landing Page {{ $dirCity->name }}</span>
+                                    <span>&rarr;</span>
+                                </a>
+                            </div>
+
+                        </div>
+                        @endforeach
+                    </div>
+
+                </div>
+                @endif
+
                 {{-- OTHER ACTIVE CITIES (FALLBACK IF ANY) --}}
                 @if($otherCities->isNotEmpty())
                 <div class="province-card-block bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
@@ -537,4 +627,5 @@ function filterDirectory() {
     }
 }
 </script>
+@php unset($city, $district); @endphp
 @endsection

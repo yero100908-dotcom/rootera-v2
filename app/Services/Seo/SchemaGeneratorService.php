@@ -74,24 +74,32 @@ class SchemaGeneratorService
             ? url("/jasa-saluran-mampet/{$city->slug}")
             : url('/');
 
-        // Resolve address from City model (physical branch) or fall back to HQ
+        // Resolve address from City model (physical branch) or HQ when no city passed
+        $hasRealPhysicalBranch = $city === null
+            || ((bool) ($city->has_physical_branch ?? false)
+                && !empty($city->street_address)
+                && !str_contains((string) $city->street_address, '(Pos Cabang'));
+
         $address = self::HQ_ADDRESS;
         $lat     = self::HQ_LAT;
         $lng     = self::HQ_LNG;
+        $phone   = self::TELEPHONE;
 
         if ($city) {
-            if ($city->street_address) {
-                $address['streetAddress'] = $city->street_address;
-            }
-            if ($city->district_locality) {
-                $address['addressLocality'] = $city->district_locality;
-            }
-            if ($city->postal_code) {
-                $address['postalCode'] = $city->postal_code;
+            if ($hasRealPhysicalBranch) {
+                $address['streetAddress']   = $city->street_address;
+                $address['addressLocality'] = $city->district_locality ?: $city->name;
+                $address['addressRegion']   = $city->province->name ?? self::HQ_ADDRESS['addressRegion'];
+                $address['postalCode']      = $city->postal_code ?: '10000';
             }
             if (!empty($city->latitude) && !empty($city->longitude)) {
                 $lat = (float) $city->latitude;
                 $lng = (float) $city->longitude;
+            }
+            $rawPhone = !empty($city->branch_phone) ? $city->branch_phone : ($city->whatsapp_number ?? '');
+            $cleanPhone = preg_replace('/[^0-9]/', '', (string) $rawPhone);
+            if ($cleanPhone !== '' && $cleanPhone !== '6281300000000') {
+                $phone = '+' . $cleanPhone;
             }
         }
 
@@ -126,10 +134,11 @@ class SchemaGeneratorService
                 ['@type' => 'State', 'name' => 'Jabodetabek'],
                 ['@type' => 'City',  'name' => 'Semarang'],
                 ['@type' => 'City',  'name' => 'Bandar Lampung'],
+                ['@type' => 'City',  'name' => 'Palembang'],
             ];
         }
 
-        return [
+        $schema = [
             '@context' => 'https://schema.org',
             '@type'    => ['Plumber', 'HomeAndConstructionBusiness'],
             '@id'      => $canonicalUrl . '#local-business',
@@ -137,12 +146,11 @@ class SchemaGeneratorService
             'url'      => $canonicalUrl,
             'image'    => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
             'logo'     => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
-            'telephone'   => self::TELEPHONE,
+            'telephone'   => $phone,
             'priceRange'  => '$$',
             'description' => $cityName
                 ? "Layanan jasa saluran pipa mampet profesional 24 jam di {$cityName} dan sekitarnya. Teknisi berpengalaman, tanpa bongkar lantai, bergaransi resmi 30 hari."
                 : 'Layanan jasa saluran pipa mampet profesional 24 jam. Teknisi berpengalaman, tanpa bongkar lantai, bergaransi resmi 30 hari.',
-            'address' => array_merge(['@type' => 'PostalAddress'], $address),
             'geo'     => [
                 '@type'     => 'GeoCoordinates',
                 'latitude'  => $lat,
@@ -172,6 +180,12 @@ class SchemaGeneratorService
                 'url'   => url('/'),
             ],
         ];
+
+        if ($hasRealPhysicalBranch) {
+            $schema['address'] = array_merge(['@type' => 'PostalAddress'], $address);
+        }
+
+        return $schema;
     }
 
     /**
@@ -260,9 +274,45 @@ class SchemaGeneratorService
             || str_contains($aliasSlug, 'cctv') || str_contains($aliasSlug, 'inspeksi') || str_contains($aliasSlug, 'deteksi')
             || str_contains($aliasSlug, 'kamera');
 
+        $isSumsel = $area && (
+            str_contains(strtolower((string) ($area->province->slug ?? '')), 'sumatera-selatan')
+            || in_array(strtolower((string) ($area->slug ?? '')), ['palembang', 'banyuasin', 'ogan-ilir'], true)
+        );
+
+        $defaultServiceDesc = $isSumsel
+            ? "Jasa {$serviceName} profesional di {$locationName}. Teknisi spesialis mesin spiral rotary & hydro-jetting, respon cepat 24 jam."
+            : "Jasa {$serviceName} profesional di {$locationName}. Teknisi spesialis mesin spiral & CCTV pipa, respon cepat 24 jam.";
+
         $serviceDesc = ($alias && $alias->intro_override)
             ? $alias->intro_override
-            : ($service->description ?? "Jasa {$serviceName} profesional di {$locationName}. Teknisi spesialis mesin spiral & CCTV pipa, respon cepat 24 jam.");
+            : ($service->description ?? $defaultServiceDesc);
+
+        $offerCatalogItems = [
+            [
+                '@type'       => 'Offer',
+                'itemOffered' => [
+                    '@type' => 'Service',
+                    'name'  => 'Pelancaran Mekanis Rotary Spiral (Tanpa Bongkar Lantai)',
+                ],
+            ],
+            [
+                '@type'       => 'Offer',
+                'itemOffered' => [
+                    '@type' => 'Service',
+                    'name'  => 'Hydro Jetting Tekanan Tinggi',
+                ],
+            ],
+        ];
+
+        if (! $isSumsel) {
+            $offerCatalogItems[] = [
+                '@type'       => 'Offer',
+                'itemOffered' => [
+                    '@type' => 'Service',
+                    'name'  => 'Inspeksi CCTV Kamera Endoskopi Pipa',
+                ],
+            ];
+        }
 
         $schema = [
             '@context'    => 'https://schema.org',
@@ -294,29 +344,7 @@ class SchemaGeneratorService
             'hasOfferCatalog' => [
                 '@type' => 'OfferCatalog',
                 'name'  => "Katalog Layanan {$service->name}",
-                'itemListElement' => [
-                    [
-                        '@type'       => 'Offer',
-                        'itemOffered' => [
-                            '@type' => 'Service',
-                            'name'  => 'Pelancaran Mekanis Rotary Spiral (Tanpa Bongkar Lantai)',
-                        ],
-                    ],
-                    [
-                        '@type'       => 'Offer',
-                        'itemOffered' => [
-                            '@type' => 'Service',
-                            'name'  => 'Hydro Jetting Tekanan Tinggi',
-                        ],
-                    ],
-                    [
-                        '@type'       => 'Offer',
-                        'itemOffered' => [
-                            '@type' => 'Service',
-                            'name'  => 'Inspeksi CCTV Kamera Endoskopi Pipa',
-                        ],
-                    ],
-                ],
+                'itemListElement' => $offerCatalogItems,
             ],
         ];
 

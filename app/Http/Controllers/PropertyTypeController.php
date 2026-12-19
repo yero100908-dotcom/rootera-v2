@@ -25,7 +25,7 @@ class PropertyTypeController extends Controller
                 ->get();
 
             $allCategories = ServiceCategory::where('is_active', true)->orderBy('sort_order')->get();
-            $cities = City::where('is_active', true)->orderBy('sort_order')->take(16)->get();
+            $cities = City::where('is_active', true)->orderBy('sort_order')->take(35)->get();
 
             $seo = [
                 'title'       => 'Jasa Pipa Mampet Berdasarkan Kategori Properti - Rootera',
@@ -59,7 +59,7 @@ class PropertyTypeController extends Controller
                 ->with('province')
                 ->orderBy('sort_order')
                 ->orderBy('name')
-                ->take(16)
+                ->take(35)
                 ->get();
 
             $allCategories = ServiceCategory::where('is_active', true)->orderBy('sort_order')->get();

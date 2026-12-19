@@ -63,32 +63,48 @@
         $geoPlaceName = "Jakarta Timur";
         $geoRegion = "ID-JK";
 
-        if (isset($district) && !empty($district->latitude) && !empty($district->longitude)) {
+        $geoProvince = null;
+        if (isset($district) && is_object($district) && !empty($district->latitude) && !empty($district->longitude)) {
             $geoLat = (float) $district->latitude;
             $geoLng = (float) $district->longitude;
-            $geoPlaceName = $district->name . ", " . ($city->name ?? 'Jabodetabek');
-        } elseif (isset($city) && !empty($city->latitude) && !empty($city->longitude)) {
+            $geoPlaceName = $district->name . ", " . (isset($city) && is_object($city) ? ($city->name ?? 'Indonesia') : 'Jabodetabek');
+            $geoProvince = (isset($city) && is_object($city) && isset($city->province)) ? $city->province : ($district->city->province ?? null);
+        } elseif (isset($city) && is_object($city) && !empty($city->latitude) && !empty($city->longitude)) {
             $geoLat = (float) $city->latitude;
             $geoLng = (float) $city->longitude;
             $geoPlaceName = $city->full_name ?? $city->name;
-            if (isset($city->province)) {
-                $provName = strtolower($city->province->name ?? '');
-                $provSlug = strtolower($city->province->slug ?? '');
-                if (str_contains($provName, 'jakarta') || str_contains($provName, 'dki') || str_contains($provSlug, 'jakarta')) {
-                    $geoRegion = "ID-JK";
-                } elseif (str_contains($provName, 'jawa barat') || str_contains($provSlug, 'jawa-barat')) {
-                    $geoRegion = "ID-JB";
-                } elseif (str_contains($provName, 'banten') || str_contains($provSlug, 'banten')) {
-                    $geoRegion = "ID-BT";
-                } elseif (str_contains($provName, 'jawa tengah') || str_contains($provSlug, 'jawa-tengah')) {
-                    $geoRegion = "ID-JT";
-                } elseif (str_contains($provName, 'jawa timur') || str_contains($provSlug, 'jawa-timur')) {
-                    $geoRegion = "ID-JI";
-                } elseif (str_contains($provName, 'yogyakarta') || str_contains($provName, 'diy') || str_contains($provSlug, 'yogyakarta')) {
-                    $geoRegion = "ID-YO";
-                } elseif (str_contains($provName, 'lampung') || str_contains($provSlug, 'lampung')) {
-                    $geoRegion = "ID-LA";
-                }
+            $geoProvince = $city->province ?? null;
+        } elseif (isset($province) && is_object($province)) {
+            $geoPlaceName = "Provinsi " . $province->name;
+            $geoProvince = $province;
+            if (str_contains(strtolower($province->slug ?? ''), 'sumatera-selatan')) {
+                $geoLat = -2.976074;
+                $geoLng = 104.775431;
+            } elseif (str_contains(strtolower($province->slug ?? ''), 'lampung')) {
+                $geoLat = -5.388639;
+                $geoLng = 105.265417;
+            }
+        }
+
+        if ($geoProvince && is_object($geoProvince)) {
+            $provName = strtolower($geoProvince->name ?? '');
+            $provSlug = strtolower($geoProvince->slug ?? '');
+            if (str_contains($provName, 'jakarta') || str_contains($provName, 'dki') || str_contains($provSlug, 'jakarta')) {
+                $geoRegion = "ID-JK";
+            } elseif (str_contains($provName, 'jawa barat') || str_contains($provSlug, 'jawa-barat')) {
+                $geoRegion = "ID-JB";
+            } elseif (str_contains($provName, 'banten') || str_contains($provSlug, 'banten')) {
+                $geoRegion = "ID-BT";
+            } elseif (str_contains($provName, 'jawa tengah') || str_contains($provSlug, 'jawa-tengah')) {
+                $geoRegion = "ID-JT";
+            } elseif (str_contains($provName, 'jawa timur') || str_contains($provSlug, 'jawa-timur')) {
+                $geoRegion = "ID-JI";
+            } elseif (str_contains($provName, 'yogyakarta') || str_contains($provName, 'diy') || str_contains($provSlug, 'yogyakarta')) {
+                $geoRegion = "ID-YO";
+            } elseif (str_contains($provName, 'lampung') || str_contains($provSlug, 'lampung')) {
+                $geoRegion = "ID-LA";
+            } elseif (str_contains($provName, 'sumatera selatan') || str_contains($provSlug, 'sumatera-selatan')) {
+                $geoRegion = "ID-SS";
             }
         }
     ?>

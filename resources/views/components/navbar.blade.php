@@ -320,12 +320,21 @@
                             ->map(fn($c) => ['name' => $c->name, 'type' => $c->type, 'slug' => $c->slug])
                             ->all();
                     });
+                    $navSumselCities = \Illuminate\Support\Facades\Cache::remember('navbar_sumsel_cities_v1', 3600, function () {
+                        return \App\Models\City::where('is_active', true)
+                            ->whereHas('province', fn($q) => $q->where('slug', 'sumatera-selatan'))
+                            ->orderBy('sort_order')
+                            ->orderBy('name')
+                            ->get(['name', 'type', 'slug'])
+                            ->map(fn($c) => ['name' => $c->name, 'type' => $c->type, 'slug' => $c->slug])
+                            ->all();
+                    });
                 @endphp
                 <div class="dropdown-menu-box dropdown-menu-area text-slate-800">
                     <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
                         <div>
                             <div class="text-sm font-bold text-slate-900">Jangkauan Wilayah Operasional Rootera</div>
-                            <div class="text-xs text-slate-500">Teknisi siaga 24 jam di Jabodetabek, Semarang &amp; Seluruh Provinsi Lampung</div>
+                            <div class="text-xs text-slate-500">Teknisi siaga 24 jam di Jabodetabek, Semarang, Seluruh Lampung &amp; Palembang (Sumsel)</div>
                         </div>
                         <a href="{{ route('area-layanan') }}" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 hover:underline flex items-center gap-1">Lihat Wilayah Layanan Kami &rarr;</a>
                     </div>
@@ -345,7 +354,7 @@
                             </ul>
                         </div>
 
-                        {{-- Bodetabek & Jateng --}}
+                        {{-- Bodetabek, Jateng & Sumatera Selatan --}}
                         <div class="col-span-4">
                             <div class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2 flex items-center gap-1">
                                 <span class="text-emerald-600">📍</span> Bodetabek &amp; Jateng
@@ -357,6 +366,26 @@
                                 <li><a href="{{ url('/jasa-saluran-mampet/tangerang-selatan') }}" class="hover:text-emerald-600 hover:translate-x-0.5 transition-all text-slate-600 block py-0.5 font-medium">Tangerang Selatan / BSD</a></li>
                                 <li><a href="{{ url('/jasa-saluran-mampet/bekasi') }}" class="hover:text-emerald-600 hover:translate-x-0.5 transition-all text-slate-600 block py-0.5 font-medium">Bekasi &amp; Cikarang</a></li>
                                 <li><a href="{{ url('/jasa-saluran-mampet/semarang') }}" class="hover:text-emerald-600 hover:translate-x-0.5 transition-all text-slate-600 block py-0.5 font-medium">Kota Semarang (Jateng)</a></li>
+                            </ul>
+
+                            <div class="text-xs font-bold text-slate-900 uppercase tracking-wider mt-3 mb-1.5 flex items-center gap-1">
+                                <span class="text-emerald-600">📍</span> Sumatera Selatan
+                            </div>
+                            <ul class="space-y-1 text-xs">
+                                @forelse($navSumselCities as $sCity)
+                                    <li>
+                                        <a href="{{ url('/jasa-saluran-mampet/' . $sCity['slug']) }}" class="hover:text-emerald-600 hover:translate-x-0.5 transition-all text-slate-600 block py-0.5 font-medium">
+                                            {{ $sCity['type'] === 'Kabupaten' ? 'Kab. ' . $sCity['name'] : 'Kota ' . $sCity['name'] }}
+                                        </a>
+                                    </li>
+                                @empty
+                                    <li><a href="{{ url('/jasa-saluran-mampet/palembang') }}" class="hover:text-emerald-600 hover:translate-x-0.5 transition-all text-slate-600 block py-0.5 font-medium">Kota Palembang</a></li>
+                                @endforelse
+                                <li>
+                                    <a href="{{ route('area.region', 'sumatera-selatan') }}" class="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1 pt-0.5">
+                                        <span>Hub Sumatera Selatan</span><span>→</span>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
 
@@ -559,6 +588,18 @@
 
                     <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mt-3 mb-1">Jawa Tengah</div>
                     <a href="{{ url('/jasa-saluran-mampet/semarang') }}" class="block py-1.5 px-3 text-slate-700 hover:text-emerald-600 font-medium">Kota Semarang</a>
+
+                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mt-3 mb-1 flex items-center justify-between">
+                        <span>Sumatera Selatan</span>
+                        <a href="{{ route('area.region', 'sumatera-selatan') }}" class="text-emerald-600 font-bold">Semua &rarr;</a>
+                    </div>
+                    @forelse($navSumselCities as $sCity)
+                        <a href="{{ url('/jasa-saluran-mampet/' . $sCity['slug']) }}" class="block py-1.5 px-3 text-slate-700 hover:text-emerald-600 font-medium">
+                            {{ $sCity['type'] === 'Kabupaten' ? 'Kab. ' . $sCity['name'] : 'Kota ' . $sCity['name'] }}
+                        </a>
+                    @empty
+                        <a href="{{ url('/jasa-saluran-mampet/palembang') }}" class="block py-1.5 px-3 text-slate-700 hover:text-emerald-600 font-medium">Kota Palembang</a>
+                    @endforelse
 
                     <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mt-3 mb-1 flex items-center justify-between">
                         <span>Provinsi Lampung ({{ count($navLampungCities) }} Kota/Kab)</span>

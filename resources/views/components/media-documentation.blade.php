@@ -9,6 +9,7 @@
     'locationShort' => null,
     'galleryShowcaseItems' => null,
     'articlesToDisplay' => null,
+    'excludeCctv' => false,
 ])
 
 <?php
@@ -16,6 +17,9 @@ $locName = $locationName ?? $locationShort ?? 'Wilayah Layanan';
 $locShort = $locationShort ?? $locationName ?? 'Area Layanan';
 $mediaService = app(\App\Services\MediaService::class);
 $toolkitImages = $mediaService->getToolkitImages();
+if ($excludeCctv) {
+    unset($toolkitImages['cctv_camera']);
+}
 
 // Dynamic Proof Injection: Use passed $projectShowcases if available
 if (!empty($projectShowcases) && (is_countable($projectShowcases) && count($projectShowcases) > 0)) {
@@ -122,6 +126,13 @@ if (!empty($projectShowcases) && (is_countable($projectShowcases) && count($proj
     ];
 }
 
+if ($excludeCctv) {
+    $fourPortfolioItems = array_values(array_filter($fourPortfolioItems, function ($item) {
+        $haystack = strtolower(($item['title'] ?? '') . ' ' . ($item['category'] ?? '') . ' ' . ($item['tool_used'] ?? '') . ' ' . ($item['description'] ?? ''));
+        return !str_contains($haystack, 'cctv') && !str_contains($haystack, 'kamera') && !str_contains($haystack, 'endoskop');
+    }));
+}
+
 // Resolve articles to display from props or query DB directly
 if (empty($articlesToDisplay) || (is_countable($articlesToDisplay) && count($articlesToDisplay) === 0)) {
     if (!empty($relatedArticles) && (is_countable($relatedArticles) && count($relatedArticles) > 0)) {
@@ -130,10 +141,22 @@ if (empty($articlesToDisplay) || (is_countable($articlesToDisplay) && count($art
         $articlesToDisplay = $articles;
     } else {
         $articlesToDisplay = \App\Models\Article::published()
+            ->when($excludeCctv, function ($q) {
+                $q->whereRaw("LOWER(title) NOT LIKE '%cctv%' AND LOWER(title) NOT LIKE '%kamera%' AND LOWER(COALESCE(excerpt, '')) NOT LIKE '%cctv%' AND LOWER(COALESCE(excerpt, '')) NOT LIKE '%kamera%'");
+            })
             ->latest('published_at')
             ->take(3)
             ->get();
     }
+}
+
+if ($excludeCctv && is_iterable($articlesToDisplay)) {
+    $articlesToDisplay = collect($articlesToDisplay)->reject(function ($art) {
+        $title = is_object($art) ? ($art->title ?? '') : ($art['title'] ?? '');
+        $excerpt = is_object($art) ? ($art->excerpt ?? '') : ($art['excerpt'] ?? '');
+        $haystack = strtolower($title . ' ' . $excerpt);
+        return str_contains($haystack, 'cctv') || str_contains($haystack, 'kamera');
+    })->values();
 }
 ?>
 

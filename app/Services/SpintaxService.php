@@ -157,15 +157,18 @@ class SpintaxService
     /**
      * Generate dynamic Area Technical Intro paragraph with Landmark Mesh integration.
      */
-    public function generateAreaTechnicalIntro(string $categoryName, string $locationName, string $seedKey, array $landmarks = [], ?int $categoryId = null): string
+    public function generateAreaTechnicalIntro(string $categoryName, string $locationName, string $seedKey, array $landmarks = [], ?int $categoryId = null, bool $excludeCctv = false): string
     {
         $landmarkText = !empty($landmarks) ? "meliputi kawasan " . implode(', ', array_slice($landmarks, 0, 4)) : "sekitar area " . $locationName;
         $targetCategory = $categoryId ? $this->getCategoryKeywordSpintax($categoryId, $categoryName) : $categoryName;
 
-        if (str_contains(strtolower($categoryName), 'cctv') || str_contains(strtolower($categoryName), 'inspeksi')) {
+        if (! $excludeCctv && (str_contains(strtolower($categoryName), 'cctv') || str_contains(strtolower($categoryName), 'inspeksi'))) {
             $pattern = "{Kawasan <strong>{locationName}</strong> ({landmarkText}) memiliki tantangan infrastruktur instalasi pipa bawah lantai yang kompleks. {Layanan jasa cctv pipa <strong>{locationName}</strong>|Deteksi letak septic tank hilang & bak kontrol <strong>{locationName}</strong>|Pemetaan denah saluran paralon tanpa bongkar <strong>{locationName}</strong>} dari Rootera hadir menggunakan kamera endoscope visual HD IP68 &amp; Sonde Locator 512Hz untuk melacak titik kebocoran pipa dalam dinding serta retakan paralon secara presisi tanpa merusak struktur ubin.|Sebagai wilayah hunian &amp; gedung komersial di <strong>{locationName}</strong> ({landmarkText}), kebutuhan layanan inspeksi kamera CCTV pipa saluran air sangat krusial untuk menemukan titik amblas, penembusan akar pohon, dan sumber bau misterius tanpa membobol semen secara tebak-tebakan.}";
         } else {
-            $pattern = "{Kawasan <strong>{locationName}</strong> ({landmarkText}) memiliki tingkat kepadatan hunian dan aktivitas bisnis yang tinggi.|Sebagai kawasan padat hunian dan komersial di <strong>{locationName}</strong> ({landmarkText}), kebutuhan sistem sanitasi lancar sangat krusial.} Masalah {categoryName} umumnya disebabkan oleh {penumpukan gumpalan lemak minyak beku|endapan sisa sabun dan rontokan rambut|sedimen pasir dan lumpur di bak kontrol|masuknya benda asing ke dalam saringan drain}. Tim teknisi Rootera menyiagakan peralatan {rigid spiral drain cleaner|hydro jetting tekanan tinggi|kamera inspeksi CCTV} untuk mengatasi mampet secara tuntas di area <strong>{locationName}</strong>.";
+            $equipmentChoice = $excludeCctv
+                ? '{rigid spiral drain cleaner|hydro jetting tekanan tinggi|mesin rotary rooter modern}'
+                : '{rigid spiral drain cleaner|hydro jetting tekanan tinggi|kamera inspeksi CCTV}';
+            $pattern = "{Kawasan <strong>{locationName}</strong> ({landmarkText}) memiliki tingkat kepadatan hunian dan aktivitas bisnis yang tinggi.|Sebagai kawasan padat hunian dan komersial di <strong>{locationName}</strong> ({landmarkText}), kebutuhan sistem sanitasi lancar sangat krusial.} Masalah {categoryName} umumnya disebabkan oleh {penumpukan gumpalan lemak minyak beku|endapan sisa sabun dan rontokan rambut|sedimen pasir dan lumpur di bak kontrol|masuknya benda asing ke dalam saringan drain}. Tim teknisi Rootera menyiagakan peralatan {$equipmentChoice} untuk mengatasi mampet secara tuntas di area <strong>{locationName}</strong>.";
         }
 
         $text = str_replace(

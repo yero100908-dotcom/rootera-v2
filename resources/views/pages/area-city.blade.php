@@ -23,6 +23,8 @@ $cityProvName = (isset($city) && is_object($city) && isset($city->province) && i
 
 $isLampungArea = ($citySlug === 'bandar-lampung' || (isset($city->province) && str_contains(strtolower($city->province->slug ?? ''), 'lampung')));
 $isSemarangArea = ($citySlug === 'semarang' || (isset($city->province) && str_contains(strtolower($city->province->slug ?? ''), 'jawa-tengah')));
+$isSumselArea = in_array($citySlug, ['palembang', 'banyuasin', 'ogan-ilir'], true)
+    || (isset($city->province) && str_contains(strtolower($city->province->slug ?? ''), 'sumatera-selatan'));
 
 // City-specific fallback coordinate & address matrix for regional precision
 $knownCityFallbacks = [
@@ -117,49 +119,7 @@ if (isset($city) && is_object($city) && isset($city->districts) && count($city->
   }
 }
 
-$cityBusinessSchema = [
-  "@type" => ["Plumber", "LocalBusiness", "EmergencyService"],
-  "@id" => $cityCanonical . "#organization",
-  "name" => "Rootera Plumbing - Jasa Perbaikan & Tukang Pipa Mampet " . $cityNameClean,
-  "alternateName" => ["Rootera " . $cityNameClean, "Jasa Perbaikan Pipa Mampet " . $cityNameClean, "Tukang Pipa Mampet " . $cityNameClean],
-  "description" => $seo['description'] ?? "Pusat layanan perbaikan saluran pipa mampet 24 jam di {$cityNameClean} bergaransi resmi tanpa bongkar.",
-  "url" => $cityCanonical,
-  "hasMap" => "https://maps.google.com/?cid=16012437648585635749",
-  "sameAs" => [
-    "https://maps.google.com/?cid=16012437648585635749",
-    "https://www.instagram.com/rootera_plumbing/"
-  ],
-  "telephone" => "+" . $cityBranchPhone,
-  "logo" => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
-  "image" => $seo['og_image'] ?? asset('images/JnJ.webp'),
-  "priceRange" => "$$",
-  "currenciesAccepted" => "IDR",
-  "paymentAccepted" => "Cash, Transfer Bank, QRIS",
-  "parentOrganization" => [
-    "@type" => "Organization",
-    "name" => "J&J GROUP",
-    "url" => url('/')
-  ],
-  "areaServed" => $areaServedList,
-  "aggregateRating" => [
-    "@type" => "AggregateRating",
-    "ratingValue" => (string) ($city->rating_value ?? 4.9),
-    "reviewCount" => (string) ($city->review_count ?? 85),
-    "bestRating" => "5",
-    "worstRating" => "1"
-  ],
-  "openingHoursSpecification" => [
-    [
-      "@type" => "OpeningHoursSpecification",
-      "dayOfWeek" => ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens" => "00:00",
-      "closes" => "23:59"
-    ]
-  ],
-  "hasOfferCatalog" => [
-    "@type" => "OfferCatalog",
-    "name" => "Katalog Layanan Pipa Mampet " . $cityNameClean,
-    "itemListElement" => [
+$cityCatalogItems = [
       [
         "@type" => "Offer",
         "price" => "400000",
@@ -220,7 +180,10 @@ $cityBusinessSchema = [
           "description" => "Pembersihan pipa pembuangan utama, saluran got luar, serta talang air atap tanpa bongkar saluran."
         ]
       ],
-      [
+];
+
+if (! $isSumselArea) {
+    $cityCatalogItems[] = [
         "@type" => "Offer",
         "price" => "750000",
         "priceCurrency" => "IDR",
@@ -231,8 +194,52 @@ $cityBusinessSchema = [
           "name" => "Jasa Inspeksi Kamera CCTV Pipa " . $cityNameClean,
           "description" => "Pemeriksaan visual internal pipa dengan kamera endoskopi waterproof 1080p."
         ]
-      ]
+    ];
+}
+
+$cityBusinessSchema = [
+  "@type" => ["Plumber", "LocalBusiness", "EmergencyService"],
+  "@id" => $cityCanonical . "#organization",
+  "name" => "Rootera Plumbing - Jasa Perbaikan & Tukang Pipa Mampet " . $cityNameClean,
+  "alternateName" => ["Rootera " . $cityNameClean, "Jasa Perbaikan Pipa Mampet " . $cityNameClean, "Tukang Pipa Mampet " . $cityNameClean],
+  "description" => $seo['description'] ?? "Pusat layanan perbaikan saluran pipa mampet 24 jam di {$cityNameClean} bergaransi resmi tanpa bongkar.",
+  "url" => $cityCanonical,
+  "hasMap" => "https://maps.google.com/?cid=16012437648585635749",
+  "sameAs" => [
+    "https://maps.google.com/?cid=16012437648585635749",
+    "https://www.instagram.com/rootera_plumbing/"
+  ],
+  "telephone" => "+" . $cityBranchPhone,
+  "logo" => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
+  "image" => $seo['og_image'] ?? asset('images/JnJ.webp'),
+  "priceRange" => "$$",
+  "currenciesAccepted" => "IDR",
+  "paymentAccepted" => "Cash, Transfer Bank, QRIS",
+  "parentOrganization" => [
+    "@type" => "Organization",
+    "name" => "J&J GROUP",
+    "url" => url('/')
+  ],
+  "areaServed" => $areaServedList,
+  "aggregateRating" => [
+    "@type" => "AggregateRating",
+    "ratingValue" => (string) ($city->rating_value ?? 4.9),
+    "reviewCount" => (string) ($city->review_count ?? 85),
+    "bestRating" => "5",
+    "worstRating" => "1"
+  ],
+  "openingHoursSpecification" => [
+    [
+      "@type" => "OpeningHoursSpecification",
+      "dayOfWeek" => ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens" => "00:00",
+      "closes" => "23:59"
     ]
+  ],
+  "hasOfferCatalog" => [
+    "@type" => "OfferCatalog",
+    "name" => "Katalog Layanan Pipa Mampet " . $cityNameClean,
+    "itemListElement" => $cityCatalogItems
   ]
 ];
 
@@ -786,6 +793,7 @@ $graphSchema = [
             </div>
 
             {{-- Bento 3: Kamera CCTV Endoskopi --}}
+            @if(!$isSumselArea)
             <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-3xl flex flex-col justify-between hover:border-[#169F81]/50 transition-all">
                 <div>
                     <div class="flex items-center justify-between mb-4">
@@ -801,9 +809,10 @@ $graphSchema = [
                     ✓ Visual Deteksi Presisi 99.9%
                 </div>
             </div>
+            @endif
 
-            {{-- Bento 4: Floor Protection Kit (Span 2 Kolom) --}}
-            <div class="lg:col-span-2 bg-slate-900/90 border border-slate-800 p-6 rounded-3xl flex flex-col justify-between hover:border-[#169F81]/50 transition-all">
+            {{-- Bento 4: Floor Protection Kit --}}
+            <div class="{{ $isSumselArea ? 'lg:col-span-3' : 'lg:col-span-2' }} bg-slate-900/90 border border-slate-800 p-6 rounded-3xl flex flex-col justify-between hover:border-[#169F81]/50 transition-all">
                 <div class="flex items-center justify-between mb-4">
                     <div class="flex items-center gap-3">
                         <span class="text-2xl">🛡️</span>
@@ -990,7 +999,7 @@ $graphSchema = [
 {{-- 5.5. DOKUMENTASI PROYEK & BLOG EDUKASI LOKAL                              --}}
 {{-- ========================================================================= --}}
 <div class="bg-slate-100 py-16 border-b border-slate-200">
-    <x-media-documentation :relatedArticles="$relatedArticles ?? $articles ?? collect()" :projectShowcases="$projectShowcases ?? collect()" :locationName="$cityNameClean" />
+    <x-media-documentation :relatedArticles="$relatedArticles ?? $articles ?? collect()" :projectShowcases="$projectShowcases ?? collect()" :locationName="$cityNameClean" :excludeCctv="$isSumselArea" />
 </div>
 
 {{-- ========================================================================= --}}
@@ -1170,10 +1179,10 @@ $graphSchema = [
         {{-- Interactive Chips --}}
         @if(isset($city->districts) && $city->districts->isNotEmpty())
         <div class="flex flex-wrap justify-center gap-2.5 max-w-5xl mx-auto mb-4">
-            @foreach($city->districts as $district)
-                <a href="{{ url('/jasa-saluran-mampet/' . $city->slug . '/' . $district->slug) }}" 
+            @foreach($city->districts as $distItem)
+                <a href="{{ url('/jasa-saluran-mampet/' . $city->slug . '/' . $distItem->slug) }}" 
                    class="bg-white border border-slate-200 hover:border-[#169F81] hover:bg-emerald-50/50 text-slate-800 hover:text-emerald-700 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl transition-all shadow-sm flex items-center gap-1.5 text-decoration-none hover:scale-105">
-                    <span>📍 Kecamatan {{ $district->name }}</span>
+                    <span>📍 Kecamatan {{ $distItem->name }}</span>
                     <span class="text-emerald-600">→</span>
                 </a>
             @endforeach
@@ -1193,7 +1202,7 @@ $graphSchema = [
 <section class="py-12 bg-slate-50 border-b border-slate-200" id="area-sekitar">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-base font-extrabold text-slate-900 mb-2 font-['Plus_Jakarta_Sans',sans-serif]">📍 Layanan Pipa Mampet di Kota Sekitar {{ $cityNameClean }}</h2>
-        <p class="text-xs text-slate-500 mb-4">Teknisi Rootera juga melayani wilayah tetangga di provinsi {{ $city->province->name ?? 'Jabodetabek & Java' }}:</p>
+        <p class="text-xs text-slate-500 mb-4">Teknisi Rootera juga melayani wilayah tetangga di provinsi {{ $city->province->name ?? 'Indonesia' }}:</p>
 
         <div class="flex flex-wrap gap-2">
             @foreach($uniqueSiblingCities as $sib)

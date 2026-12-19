@@ -24,6 +24,10 @@
                 <a href="{{ url('/jasa-saluran-mampet/kabupaten-pringsewu') }}" class="spoke-link">📍 Kab. Pringsewu</a>
                 <a href="{{ url('/jasa-saluran-mampet/kabupaten-lampung-tengah') }}" class="spoke-link">📍 Lampung Tengah</a>
                 <a href="{{ route('area.region', 'lampung') }}" class="spoke-link">🗺️ Provinsi Lampung (15 Kota/Kab)</a>
+                <a href="{{ url('/jasa-saluran-mampet/palembang') }}" class="spoke-link">📍 Kota Palembang (18 Kec)</a>
+                <a href="{{ url('/jasa-saluran-mampet/banyuasin') }}" class="spoke-link">📍 Kab. Banyuasin (Sumsel)</a>
+                <a href="{{ url('/jasa-saluran-mampet/ogan-ilir') }}" class="spoke-link">📍 Kab. Ogan Ilir (Sumsel)</a>
+                <a href="{{ route('area.region', 'sumatera-selatan') }}" class="spoke-link">🗺️ Sumatera Selatan (Palembang Raya)</a>
             @endif
         </div>
     </div>

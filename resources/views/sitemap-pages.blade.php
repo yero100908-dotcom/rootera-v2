@@ -115,6 +115,15 @@
     </url>
     @endforeach
     @endif
+    @if(isset($provinces))
+    @foreach ($provinces as $prov)
+    <url>
+        <loc>{{ route('area.region', $prov->slug) }}</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.85</priority>
+    </url>
+    @endforeach
+    @endif
     <url>
         <loc>{{ url('/kontak') }}</loc>
         <changefreq>monthly</changefreq>

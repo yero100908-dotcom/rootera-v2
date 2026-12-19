@@ -63,6 +63,10 @@ class LocalSchemaService
             }
         }
 
+        $hasRealPhysicalBranch = (bool) ($city->has_physical_branch ?? false)
+            && !empty($city->street_address)
+            && !str_contains((string) $city->street_address, '(Pos Cabang');
+
         // 1. Plumber / LocalBusiness Schema
         $plumbingSchema = [
             '@context' => 'https://schema.org',
@@ -87,14 +91,6 @@ class LocalSchemaService
             'currenciesAccepted' => 'IDR',
             'paymentAccepted' => 'Cash, Transfer Bank, QRIS',
             'description' => "Layanan jasa perbaikan saluran pipa mampet 24 jam tanpa bongkar di {$locationName}. Panggil tukang pipa mampet profesional bergaransi resmi 30 hari.",
-            'address' => [
-                '@type' => 'PostalAddress',
-                'streetAddress' => $hub['street_address'] ?? "Pos Hub Armada {$locationName}",
-                'addressLocality' => $district ? "{$district->name}, {$cityName}" : $cityName,
-                'addressRegion' => $hub['province_name'] ?? ($city->province->name ?? 'Indonesia'),
-                'postalCode' => $district->postal_code ?? ($hub['postal_code'] ?? ($city->postal_code ?? '10000')),
-                'addressCountry' => 'ID',
-            ],
             'geo' => [
                 '@type' => 'GeoCoordinates',
                 'latitude' => $district->latitude ?? ($hub['latitude'] ?? ($city->latitude ?? -6.3275975)),
@@ -108,6 +104,17 @@ class LocalSchemaService
                 'closes' => '23:59',
             ],
         ];
+
+        if ($hasRealPhysicalBranch) {
+            $plumbingSchema['address'] = [
+                '@type' => 'PostalAddress',
+                'streetAddress' => $hub['street_address'] ?? $city->street_address,
+                'addressLocality' => $district ? "{$district->name}, {$cityName}" : ($hub['locality'] ?? $cityName),
+                'addressRegion' => $hub['province_name'] ?? ($city->province->name ?? 'Indonesia'),
+                'postalCode' => $district->postal_code ?? ($hub['postal_code'] ?? ($city->postal_code ?? '10000')),
+                'addressCountry' => 'ID',
+            ];
+        }
 
         // 2. Service Schema
         $serviceSchema = [

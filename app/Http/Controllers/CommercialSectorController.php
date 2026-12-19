@@ -66,7 +66,7 @@ class CommercialSectorController extends Controller
                 ->with('province')
                 ->orderBy('sort_order')
                 ->orderBy('name')
-                ->take(16)
+                ->take(35)
                 ->get();
 
             $allCategories = ServiceCategory::where('is_active', true)->orderBy('sort_order')->get();

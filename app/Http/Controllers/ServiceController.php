@@ -82,11 +82,21 @@ class ServiceController extends Controller
             ->orderBy('sort_order')
             ->get();
 
+        $catSlug = strtolower($category->slug ?? '');
+        $aliasSlug = strtolower((string) ($alias->slug ?? ''));
+        $isCctv = str_contains($catSlug, 'cctv') || str_contains($catSlug, 'inspeksi') || str_contains($catSlug, 'deteksi')
+            || str_contains($catSlug, 'kamera')
+            || str_contains($aliasSlug, 'cctv') || str_contains($aliasSlug, 'inspeksi') || str_contains($aliasSlug, 'deteksi')
+            || str_contains($aliasSlug, 'kamera');
+
         $cities = \App\Models\City::where('is_active', true)
             ->with('province')
+            ->when($isCctv, function ($q) {
+                $q->whereHas('province', fn ($pq) => $pq->where('slug', '!=', 'sumatera-selatan'));
+            })
             ->orderBy('sort_order')
             ->orderBy('name')
-            ->take(12)
+            ->take(35)
             ->get();
 
         $relatedArticles = \App\Models\Article::published()
@@ -98,13 +108,6 @@ class ServiceController extends Controller
             ->with(['district', 'city'])
             ->take(6)
             ->get();
-
-        $catSlug = strtolower($category->slug ?? '');
-        $aliasSlug = strtolower((string) ($alias->slug ?? ''));
-        $isCctv = str_contains($catSlug, 'cctv') || str_contains($catSlug, 'inspeksi') || str_contains($catSlug, 'deteksi')
-            || str_contains($catSlug, 'kamera')
-            || str_contains($aliasSlug, 'cctv') || str_contains($aliasSlug, 'inspeksi') || str_contains($aliasSlug, 'deteksi')
-            || str_contains($aliasSlug, 'kamera');
 
         if ($alias) {
             $keywordTitle = ucwords($alias->keyword);
@@ -118,7 +121,7 @@ class ServiceController extends Controller
             } elseif ($isCctv) {
                 $description = Str::limit("Layanan {$alias->keyword} dengan kamera endoskopi HD & Sonde 512Hz di Jabodetabek, Bandung, Semarang, Lampung, Jogja, Solo. Tanpa bongkar lantai.", 150, '');
             } else {
-                $description = Str::limit("Layanan {$alias->keyword} profesional, cepat, tanpa bongkar dari Rootera. Teknisi bergaransi 30 hari di Jabodetabek, Bandung, Semarang, Lampung, Jogja, Solo.", 150, '');
+                $description = Str::limit("Layanan {$alias->keyword} profesional, cepat, tanpa bongkar dari Rootera. Teknisi bergaransi 30 hari di Jabodetabek, Semarang, Lampung, & Palembang.", 150, '');
             }
             $ogImage = $category->image ? secure_url('storage/' . $category->image) : secure_url('images/og/pipamampet.jpg');
             $canonical = url('/layanan/' . $alias->slug);
@@ -131,37 +134,37 @@ class ServiceController extends Controller
             $aliasFaqs = null;
         } elseif (str_contains($catSlug, 'wastafel') || str_contains($catSlug, 'sink')) {
             $title = Str::limit($category->meta_title ?? "Jasa {$category->name} Pelancar Pipa Mampet - Rootera", 60, '');
-            $description = Str::limit($category->meta_description ?? "Layanan {$category->name} profesional, cepat, tanpa bongkar. Atasi sumbatan pipa air & wastafel di Jabodetabek, Bandung, Semarang, Lampung, Jogja, Solo.", 150, '');
+            $description = Str::limit($category->meta_description ?? "Layanan {$category->name} profesional, cepat, tanpa bongkar. Atasi sumbatan pipa air & wastafel di Jabodetabek, Semarang, Lampung, & Palembang.", 150, '');
             $ogImage = secure_url('images/og/wastafel.jpg');
             $canonical = url('/layanan/' . $category->slug);
             $aliasFaqs = null;
         } elseif (str_contains($catSlug, 'wc') || str_contains($catSlug, 'kloset') || str_contains($catSlug, 'toilet')) {
             $title = Str::limit($category->meta_title ?? "Jasa {$category->name} Pelancar Pipa Mampet - Rootera", 60, '');
-            $description = Str::limit($category->meta_description ?? "Layanan {$category->name} profesional, cepat, tanpa bongkar. Atasi sumbatan pipa air & WC di Jabodetabek, Bandung, Semarang, Lampung, Jogja, Solo.", 150, '');
+            $description = Str::limit($category->meta_description ?? "Layanan {$category->name} profesional, cepat, tanpa bongkar. Atasi sumbatan pipa air & WC di Jabodetabek, Semarang, Lampung, & Palembang.", 150, '');
             $ogImage = secure_url('images/og/kloset.jpeg');
             $canonical = url('/layanan/' . $category->slug);
             $aliasFaqs = null;
         } elseif (str_contains($catSlug, 'kamar-mandi') || str_contains($catSlug, 'floor-drain')) {
             $title = Str::limit($category->meta_title ?? "Jasa {$category->name} Pelancar Pipa Mampet - Rootera", 60, '');
-            $description = Str::limit($category->meta_description ?? "Layanan {$category->name} profesional, cepat, tanpa bongkar. Atasi sumbatan floor drain kamar mandi di Jabodetabek, Bandung, Semarang, Lampung, Jogja, Solo.", 150, '');
+            $description = Str::limit($category->meta_description ?? "Layanan {$category->name} profesional, cepat, tanpa bongkar. Atasi sumbatan floor drain kamar mandi di Jabodetabek, Semarang, Lampung, & Palembang.", 150, '');
             $ogImage = secure_url('images/og/floor-drain.jpeg');
             $canonical = url('/layanan/' . $category->slug);
             $aliasFaqs = null;
         } elseif (str_contains($catSlug, 'got') || str_contains($catSlug, 'saluran-pembuangan') || str_contains($catSlug, 'bak-kontrol')) {
             $title = Str::limit($category->meta_title ?? "Jasa {$category->name} Pelancar Pipa Mampet - Rootera", 60, '');
-            $description = Str::limit($category->meta_description ?? "Layanan {$category->name} profesional, cepat, tanpa bongkar. Atasi sumbatan got & bak kontrol di Jabodetabek, Bandung, Semarang, Lampung, Jogja, Solo.", 150, '');
+            $description = Str::limit($category->meta_description ?? "Layanan {$category->name} profesional, cepat, tanpa bongkar. Atasi sumbatan got & bak kontrol di Jabodetabek, Semarang, Lampung, & Palembang.", 150, '');
             $ogImage = secure_url('images/og/gutter.jpg');
             $canonical = url('/layanan/' . $category->slug);
             $aliasFaqs = null;
         } elseif (str_contains($catSlug, 'industri') || str_contains($catSlug, 'b2b') || str_contains($catSlug, 'pabrik')) {
             $title = Str::limit($category->meta_title ?? "Jasa {$category->name} Pelancar Pipa Mampet - Rootera", 60, '');
-            $description = Str::limit($category->meta_description ?? "Layanan {$category->name} profesional, cepat, tanpa bongkar. Atasi sumbatan pipa industri & gedung di Jabodetabek, Bandung, Semarang, Lampung, Jogja, Solo.", 150, '');
+            $description = Str::limit($category->meta_description ?? "Layanan {$category->name} profesional, cepat, tanpa bongkar. Atasi sumbatan pipa industri & gedung di Jabodetabek, Semarang, Lampung, & Palembang.", 150, '');
             $ogImage = secure_url('images/og/industri.jpeg');
             $canonical = url('/layanan/' . $category->slug);
             $aliasFaqs = null;
         } else {
             $title = Str::limit($category->meta_title ?? "Jasa {$category->name} Pelancar Pipa Mampet - Rootera", 60, '');
-            $description = Str::limit($category->meta_description ?? "Layanan {$category->name} profesional, cepat, tanpa bongkar. Atasi sumbatan pipa air & wastafel di Jabodetabek, Bandung, Semarang, Lampung, Jogja, Solo.", 150, '');
+            $description = Str::limit($category->meta_description ?? "Layanan {$category->name} profesional, cepat, tanpa bongkar. Atasi sumbatan pipa air & wastafel di Jabodetabek, Semarang, Lampung, & Palembang.", 150, '');
             $ogImage = $category->image ? secure_url('storage/' . $category->image) : secure_url('images/og/pipamampet.jpg');
             $canonical = url('/layanan/' . $category->slug);
             $aliasFaqs = null;

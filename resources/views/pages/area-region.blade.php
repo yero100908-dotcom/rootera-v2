@@ -141,16 +141,27 @@ $regionSchema = [
 </section>
 
 <!-- Main Service Categories Grid -->
-@if(isset($allCategories) && $allCategories->isNotEmpty())
+@php
+    $isSumselRegion = str_contains(strtolower((string) ($province->slug ?? '')), 'sumatera-selatan');
+    $visibleCategories = isset($allCategories)
+        ? $allCategories->when($isSumselRegion, function ($col) {
+            return $col->reject(function ($cat) {
+                $haystack = strtolower(($cat->slug ?? '') . ' ' . ($cat->name ?? ''));
+                return str_contains($haystack, 'cctv') || str_contains($haystack, 'kamera') || str_contains($haystack, 'inspeksi');
+            });
+        })->values()
+        : collect();
+@endphp
+@if($visibleCategories->isNotEmpty())
 <section style="padding: 4.5rem 1.5rem; background: #ffffff; border-top: 1px solid #E2E8F0;">
     <div style="max-width: 1200px; margin: 0 auto;">
         <div style="margin-bottom: 2rem; text-align: center;">
             <span style="color: #169F81; font-weight: 700; text-transform: uppercase; font-size: 0.85rem;">Spesialisasi Pengerjaan</span>
-            <h2 style="color: #0A2E78; font-size: 2rem; font-weight: 800; margin-top: 0.3rem;">7 Kategori Layanan Pipa di {{ $province->name }}</h2>
+            <h2 style="color: #0A2E78; font-size: 2rem; font-weight: 800; margin-top: 0.3rem;">{{ $visibleCategories->count() }} Kategori Layanan Pipa di {{ $province->name }}</h2>
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem;">
-            @foreach($allCategories as $cat)
+            @foreach($visibleCategories as $cat)
                 <a href="{{ route('layanan.show', $cat->slug) }}" style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.25rem; color: #0A2E78; text-decoration: none; display: flex; align-items: center; gap: 0.85rem;" class="hover:border-[#169F81] hover:shadow-md">
                     <span style="font-size: 2rem;">🛠️</span>
                     <div>

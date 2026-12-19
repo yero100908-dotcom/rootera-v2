@@ -28,6 +28,8 @@ class RegionalAssetResolver
             $folder = 'jawa-tengah';
         } elseif (str_contains($provSlug, 'lampung') || str_contains($citySlug, 'lampung') || $citySlug === 'metro') {
             $folder = 'lampung';
+        } elseif (str_contains($provSlug, 'sumatera-selatan') || str_contains($citySlug, 'palembang') || str_contains($citySlug, 'banyuasin') || str_contains($citySlug, 'ogan-ilir')) {
+            $folder = 'sumatera-selatan';
         } else {
             // Default region fallback
             $folder = 'jakarta';

@@ -7,6 +7,7 @@ namespace App\Console\Commands;
 use Illuminate\Console\Command;
 use App\Models\City;
 use App\Models\District;
+use App\Models\Province;
 use App\Models\ServiceSector;
 use App\Models\PropertyType;
 use App\Models\FaqCategory;
@@ -308,8 +309,16 @@ class PushGoogleIndexing extends Command
         }
 
         // -------------------------------------------------------------
-        // PRIORITAS 2 & 3: Halaman pSEO Kota & Kecamatan (Filter is_indexable)
+        // PRIORITAS 2 & 3: Halaman pSEO Provinsi, Kota & Kecamatan (Filter is_indexable)
         // -------------------------------------------------------------
+        if (!$filterType || str_contains($filterType, 'pseo') || $filterType === 'region') {
+            $provinces = Province::where('is_active', true)->get();
+            foreach ($provinces as $prov) {
+                $regUrl = "{$baseUrl}/area-jasa-pipa-mampet/{$prov->slug}";
+                $this->categorizePseoUrl($regUrl, 'pseo_region', $allPushed, $priority2, $priority3, $priority4);
+            }
+        }
+
         if (!$filterType || str_contains($filterType, 'pseo') || $filterType === 'city' || $filterType === 'district') {
             $cities = City::where('is_active', true)
                 ->whereNotIn('slug', $aliasSlugs)

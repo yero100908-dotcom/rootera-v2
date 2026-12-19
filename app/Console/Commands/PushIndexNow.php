@@ -13,6 +13,7 @@ use App\Models\Gallery;
 use App\Models\IndexingLog;
 use App\Models\ProjectGallery;
 use App\Models\PropertyType;
+use App\Models\Province;
 use App\Models\ResidentialCluster;
 use App\Models\ServiceAlias;
 use App\Models\ServiceCategory;
@@ -287,7 +288,20 @@ class PushIndexNow extends Command
             }
         }
 
-        // 4. pSEO Cities & Districts (Filter is_indexable)
+        // 4. pSEO Provinces, Cities & Districts (Filter is_indexable)
+        if (!$filterType || str_contains($filterType, 'pseo') || $filterType === 'region') {
+            $provinces = Province::where('is_active', true)->get();
+            foreach ($provinces as $prov) {
+                $regUrl = "{$baseUrl}/area-jasa-pipa-mampet/{$prov->slug}";
+                $priority3[] = [
+                    'url'         => $regUrl,
+                    'type'        => 'pseo_region',
+                    'priority'    => 'P3 (pSEO Region)',
+                    'last_pushed' => isset($allPushed[$regUrl]) ? $allPushed[$regUrl]->format('Y-m-d') : null,
+                ];
+            }
+        }
+
         if (!$filterType || str_contains($filterType, 'pseo') || $filterType === 'city' || $filterType === 'district') {
             $cities = City::where('is_active', true)
                 ->whereNotIn('slug', $aliasSlugs)

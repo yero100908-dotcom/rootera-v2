@@ -19,16 +19,16 @@
             </h2>
 
             <p class="text-xs sm:text-sm md:text-[1.05rem] text-slate-600 leading-relaxed max-w-2xl mx-auto mb-4 md:mb-8">
-                Teknisi profesional kami disiagakan di <strong>3 Target Wilayah Operasional Utama</strong> (Jabodetabek, Semarang, &amp; Seluruh Provinsi Lampung — 15 Kota/Kabupaten) siap datang cepat tanpa membongkar keramik.
+                Teknisi profesional kami disiagakan di <strong>4 Target Wilayah Operasional Utama</strong> (Jabodetabek, Semarang, Provinsi Lampung, &amp; Palembang Raya — Sumatera Selatan) siap datang cepat tanpa membongkar keramik.
             </p>
 
             {{-- Quick Stats Summary Pills (Light Theme 2-Column Grid on Mobile, Flex on Desktop) --}}
             <div class="grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-2 sm:gap-3.5 mt-3 md:mt-8 max-w-lg sm:max-w-none mx-auto">
                 <div class="bg-white border border-slate-200 shadow-2xs py-1.5 px-2.5 sm:py-2 sm:px-4 rounded-xl text-[11px] sm:text-xs md:text-[0.82rem] font-bold text-slate-700 flex items-center justify-center sm:justify-start gap-1.5">
-                    <span>🏛️</span> 3 Hub Utama
+                    <span>🏛️</span> 4 Hub Utama
                 </div>
                 <div class="bg-white border border-slate-200 shadow-2xs py-1.5 px-2.5 sm:py-2 sm:px-4 rounded-xl text-[11px] sm:text-xs md:text-[0.82rem] font-bold text-slate-700 flex items-center justify-center sm:justify-start gap-1.5">
-                    <span>📍</span> 25+ Kota &amp; Kabupaten
+                    <span>📍</span> 30+ Kota &amp; Kabupaten
                 </div>
                 <div class="bg-emerald-50 border border-emerald-200 shadow-2xs py-1.5 px-2.5 sm:py-2 sm:px-4 rounded-xl text-[11px] sm:text-xs md:text-[0.82rem] font-bold text-emerald-700 flex items-center justify-center sm:justify-start gap-1.5">
                     <span>⏱️</span> Standby 24 Jam
@@ -76,6 +76,18 @@
                     'url'         => route('area.region', 'lampung'),
                     'cta'         => 'Hub Provinsi Lampung'
                 ],
+                [
+                    'province'    => 'Palembang Raya (Sumsel)',
+                    'cities'      => 'Kota Palembang (18 Kec), Banyuasin & Ogan Ilir',
+                    'status'      => 'Service Area Hub 24 Jam',
+                    'badge_theme' => 'emerald',
+                    'image'       => asset('assets/wilayah/sumatera-selatan/jasa-saluran-pipa-mampet-palembang-sumatera-selatan-rootera-plumbing.webp'),
+                    'highlights'  => ['Palembang (18 Kec)', 'Talang Kelapa', 'Jakabaring', 'Sukarami', 'Indralaya'],
+                    'service'     => 'Layanan panggilan darurat pelancaran saluran & drainase pipa mampet tanpa bongkar untuk wilayah Palembang, Banyuasin, & Ogan Ilir.',
+                    'slug'        => 'palembang',
+                    'url'         => route('area.region', 'sumatera-selatan'),
+                    'cta'         => 'Hub Palembang Raya'
+                ],
             ];
         @endphp
 
@@ -83,14 +95,14 @@
         <div class="flex items-center justify-between sm:hidden mb-2 px-1">
             <span class="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
                 <svg class="w-3.5 h-3.5 animate-bounce text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                Geser kesamping untuk wilayah lain (3 Hub Target)
+                Geser kesamping untuk wilayah lain (4 Hub Target)
             </span>
             <span class="text-[10px] text-slate-500 font-semibold">Swipe ➔</span>
         </div>
 
         {{-- MAIN CARDS CONTAINER: GRID ON DESKTOP/TABLET, HORIZONTAL SNAP CAROUSEL ON MOBILE --}}
         <div id="areas-slider-container"
-             class="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory mobile-scrollbar touch-pan-x touch-pan-y pb-3 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0"
+             class="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory mobile-scrollbar touch-pan-x touch-pan-y pb-3 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0"
              style="touch-action: pan-x pan-y; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;">
             
             @foreach($coverageHubs as $index => $hub)

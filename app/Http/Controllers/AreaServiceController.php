@@ -53,7 +53,7 @@ class AreaServiceController extends Controller
 
             $seo = [
                 'title'       => 'Jasa Saluran Pipa Mampet 24 Jam | Rootera Plumbing',
-                'description' => 'Direktori resmi wilayah operasional Rootera Plumbing. Jasa pipa mampet tanpa bongkar di Jabodetabek, Jabar, Jateng, DIY, Jatim, & Lampung. CS 24 Jam!',
+                'description' => 'Direktori resmi wilayah operasional Rootera Plumbing. Jasa pipa mampet tanpa bongkar di Jabodetabek, Jabar, Jateng, DIY, Jatim, Lampung, & Palembang (Sumsel). CS 24 Jam!',
                 'canonical'   => route('area-layanan'),
                 'og_image'    => asset('images/JnJ.webp'),
             ];
@@ -81,6 +81,10 @@ class AreaServiceController extends Controller
 
         if ($citySlug === 'lampung') {
             return redirect(route('area.region', 'lampung'), 301);
+        }
+
+        if ($citySlug === 'sumatera-selatan' || $citySlug === 'sumsel') {
+            return redirect(route('area.region', 'sumatera-selatan'), 301);
         }
 
         if (isset($aliasMap[$citySlug])) {
@@ -111,21 +115,40 @@ class AreaServiceController extends Controller
                 ->take(8)
                 ->get();
 
+            $isSumselArea = $city->province && str_contains(strtolower((string) ($city->province->slug ?? '')), 'sumatera-selatan');
+
             $allCategories = ServiceCategory::where('is_active', true)
+                ->when($isSumselArea, function ($q) {
+                    $q->where('slug', 'not like', '%cctv%')
+                      ->where('slug', 'not like', '%kamera%')
+                      ->where('slug', 'not like', '%inspeksi%');
+                })
                 ->orderBy('sort_order')
                 ->get();
 
             // TUGAS 1: Dynamic Proof Injection with Hierarchical Fallback (B-tree Indexed & Eager Loaded)
-            $localProjects = ProjectGallery::getLocalShowcases($city->id, null, 3);
+            $localProjects = ProjectGallery::getLocalShowcases($city->id, null, $isSumselArea ? 8 : 3);
+            if ($isSumselArea) {
+                $localProjects = $localProjects->reject(function ($item) {
+                    $haystack = strtolower(($item->title ?? '') . ' ' . ($item->category ?? '') . ' ' . ($item->tool_used ?? '') . ' ' . ($item->description ?? ''));
+                    return str_contains($haystack, 'cctv') || str_contains($haystack, 'kamera') || str_contains($haystack, 'endoskop');
+                })->take(3)->values();
+            }
             $projectShowcases = $localProjects;
 
             $relatedArticles = Article::published()
                 ->select('id', 'title', 'slug', 'thumbnail', 'published_at', 'read_time', 'excerpt')
+                ->when($isSumselArea, function ($q) {
+                    $q->whereRaw("LOWER(title) NOT LIKE '%cctv%' AND LOWER(title) NOT LIKE '%kamera%' AND LOWER(COALESCE(excerpt, '')) NOT LIKE '%cctv%' AND LOWER(COALESCE(excerpt, '')) NOT LIKE '%kamera%'");
+                })
                 ->latest('published_at')
                 ->take(3)
                 ->get();
 
             $faqs = Faq::where('is_active', true)
+                ->when($isSumselArea, function ($q) {
+                    $q->whereRaw("LOWER(question) NOT LIKE '%cctv%' AND LOWER(question) NOT LIKE '%kamera%' AND LOWER(answer) NOT LIKE '%cctv%' AND LOWER(answer) NOT LIKE '%kamera%'");
+                })
                 ->orderBy('sort_order')
                 ->take(4)
                 ->get();
@@ -163,7 +186,7 @@ class AreaServiceController extends Controller
             );
             $heroSubtitle = $this->spintaxService->generateHeroSubtitle("Saluran Pipa Mampet", $city->full_name, $physicalHub['estimated_arrival'], $seedKey);
             $valueProps = $this->spintaxService->generateValueProps($city->name, $seedKey);
-            $areaTechnicalIntro = $this->spintaxService->generateAreaTechnicalIntro("pipa mampet", $city->full_name, $seedKey);
+            $areaTechnicalIntro = $this->spintaxService->generateAreaTechnicalIntro("pipa mampet", $city->full_name, $seedKey, [], null, $isSumselArea);
 
             return view('pages.area-city', compact(
                 'city',
@@ -276,25 +299,48 @@ class AreaServiceController extends Controller
                 ->take(8)
                 ->get();
 
+            $isSumselArea = $city->province && str_contains(strtolower((string) ($city->province->slug ?? '')), 'sumatera-selatan');
+
             $allCategories = ServiceCategory::where('is_active', true)
+                ->when($isSumselArea, function ($q) {
+                    $q->where('slug', 'not like', '%cctv%')
+                      ->where('slug', 'not like', '%kamera%')
+                      ->where('slug', 'not like', '%inspeksi%');
+                })
                 ->orderBy('sort_order')
                 ->get();
 
             $technologies = Technology::where('is_active', true)
+                ->when($isSumselArea, function ($q) {
+                    $q->where('slug', 'not like', '%cctv%')
+                      ->where('slug', 'not like', '%kamera%');
+                })
                 ->orderBy('sort_order')
                 ->get();
 
             // TUGAS 1: Dynamic Proof Injection with Hierarchical Fallback (B-tree Indexed & Eager Loaded)
-            $localProjects = ProjectGallery::getLocalShowcases($city->id, $district->id, 3);
+            $localProjects = ProjectGallery::getLocalShowcases($city->id, $district->id, $isSumselArea ? 8 : 3);
+            if ($isSumselArea) {
+                $localProjects = $localProjects->reject(function ($item) {
+                    $haystack = strtolower(($item->title ?? '') . ' ' . ($item->category ?? '') . ' ' . ($item->tool_used ?? '') . ' ' . ($item->description ?? ''));
+                    return str_contains($haystack, 'cctv') || str_contains($haystack, 'kamera') || str_contains($haystack, 'endoskop');
+                })->take(3)->values();
+            }
             $projectShowcases = $localProjects;
 
             $relatedArticles = Article::published()
                 ->select('id', 'title', 'slug', 'thumbnail', 'published_at', 'read_time', 'excerpt')
+                ->when($isSumselArea, function ($q) {
+                    $q->whereRaw("LOWER(title) NOT LIKE '%cctv%' AND LOWER(title) NOT LIKE '%kamera%' AND LOWER(COALESCE(excerpt, '')) NOT LIKE '%cctv%' AND LOWER(COALESCE(excerpt, '')) NOT LIKE '%kamera%'");
+                })
                 ->latest('published_at')
                 ->take(3)
                 ->get();
 
             $faqs = Faq::where('is_active', true)
+                ->when($isSumselArea, function ($q) {
+                    $q->whereRaw("LOWER(question) NOT LIKE '%cctv%' AND LOWER(question) NOT LIKE '%kamera%' AND LOWER(answer) NOT LIKE '%cctv%' AND LOWER(answer) NOT LIKE '%kamera%'");
+                })
                 ->orderBy('sort_order')
                 ->take(5)
                 ->get();
@@ -337,7 +383,7 @@ class AreaServiceController extends Controller
             );
             $heroSubtitle = $this->spintaxService->generateHeroSubtitle("Saluran Pipa Mampet", $district->name . ", " . $city->name, $estimatedArrival, $seedKey);
             $valueProps = $this->spintaxService->generateValueProps($district->name, $seedKey);
-            $areaTechnicalIntro = $this->spintaxService->generateAreaTechnicalIntro("pipa mampet", $district->name, $seedKey);
+            $areaTechnicalIntro = $this->spintaxService->generateAreaTechnicalIntro("pipa mampet", $district->name, $seedKey, [], null, $isSumselArea);
 
             return view('pages.area-district', compact(
                 'city',

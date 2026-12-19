@@ -119,7 +119,7 @@
                     <li><a href="{{ url('/layanan/kamar-mandi-mampet') }}" class="hover:text-white transition duration-150 inline-block">Floor Drain Kamar Mandi</a></li>
                     <li><a href="{{ url('/layanan/got-saluran-pembuangan') }}" class="hover:text-white transition duration-150 inline-block">Talang Hujan &amp; Pipa Rooftop</a></li>
                     <li><a href="{{ route('diagnostic.index') }}" class="text-emerald-400 font-semibold hover:text-emerald-300 transition duration-150 inline-block">Cek Pipa Mandiri (Diagnosa) →</a></li>
-                    <li><a href="{{ url('/sektor-plumbing/restoran-cafe') }}" class="hover:text-white transition duration-150 inline-block">Sedot Lemak (Grease Trap)</a></li>
+                    <li><a href="{{ url('/sektor-plumbing/restoran-cafe') }}" class="hover:text-white transition duration-150 inline-block">Pembersihan Lemak (Grease Trap)</a></li>
                     <li><a href="{{ route('property.index') }}" class="text-amber-300 font-semibold hover:text-amber-200 transition duration-150 inline-block">Hub Solusi Properti →</a></li>
                 </ul>
             </div>
@@ -161,16 +161,16 @@
             {{-- KOLOM 5: CABANG UTAMA LAIN --}}
             <div class="space-y-3">
                 <h4 class="font-bold text-white text-xs uppercase tracking-wider border-b border-blue-500/30 pb-2">
-                    CABANG JATENG &amp; LAMPUNG
+                    JATENG, LAMPUNG &amp; SUMSEL
                 </h4>
                 <ul class="space-y-2 text-xs text-slate-300">
                     <li><a href="{{ url('/jasa-saluran-mampet/semarang') }}" class="hover:text-white transition duration-150 inline-block font-medium">Kota Semarang (Jateng)</a></li>
                     <li><a href="{{ route('area.region', 'lampung') }}" class="text-emerald-400 hover:text-emerald-300 transition duration-150 inline-block font-semibold">Provinsi Lampung (15 Kota/Kab)</a></li>
-                    <li><a href="{{ url('/jasa-saluran-mampet/bandar-lampung') }}" class="hover:text-white transition duration-150 inline-block">Kota Bandar Lampung</a></li>
-                    <li><a href="{{ url('/jasa-saluran-mampet/metro') }}" class="hover:text-white transition duration-150 inline-block">Kota Metro</a></li>
-                    <li><a href="{{ url('/jasa-saluran-mampet/kabupaten-lampung-selatan') }}" class="hover:text-white transition duration-150 inline-block">Lampung Selatan (Natar, Kalianda)</a></li>
-                    <li><a href="{{ url('/jasa-saluran-mampet/kabupaten-lampung-tengah') }}" class="hover:text-white transition duration-150 inline-block">Lampung Tengah &amp; Pringsewu</a></li>
-                    <li><a href="{{ url('/jasa-saluran-mampet/kabupaten-lampung-timur') }}" class="hover:text-white transition duration-150 inline-block">Lampung Timur &amp; Utara</a></li>
+                    <li><a href="{{ url('/jasa-saluran-mampet/bandar-lampung') }}" class="hover:text-white transition duration-150 inline-block">Kota Bandar Lampung &amp; Metro</a></li>
+                    <li><a href="{{ url('/jasa-saluran-mampet/kabupaten-lampung-selatan') }}" class="hover:text-white transition duration-150 inline-block">Lampung Selatan &amp; Pringsewu</a></li>
+                    <li><a href="{{ route('area.region', 'sumatera-selatan') }}" class="text-emerald-400 hover:text-emerald-300 transition duration-150 inline-block font-semibold">Sumatera Selatan (Palembang Raya)</a></li>
+                    <li><a href="{{ url('/jasa-saluran-mampet/palembang') }}" class="hover:text-white transition duration-150 inline-block">Kota Palembang (18 Kecamatan)</a></li>
+                    <li><a href="{{ url('/jasa-saluran-mampet/banyuasin') }}" class="hover:text-white transition duration-150 inline-block">Banyuasin &amp; Ogan Ilir</a></li>
                     <li><a href="{{ route('area-layanan') }}" class="text-emerald-400 font-semibold hover:text-emerald-300 transition duration-150 inline-block">Direktori Seluruh Wilayah →</a></li>
                 </ul>
             </div>

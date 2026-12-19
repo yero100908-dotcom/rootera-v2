@@ -408,15 +408,17 @@ $b2bGraph = [
                 </div>
             </div>
 
+            @if(!isset($city) || !($city->province && str_contains(strtolower($city->province->slug ?? ''), 'sumatera-selatan')))
             <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
                 <div class="h-48 overflow-hidden bg-slate-950">
                     <img src="{{ $toolkitImages['cctv_camera']['url'] }}" alt="Kamera CCTV Pipa Sektor {{ $sectorName }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async">
                 </div>
                 <div class="p-5">
                     <h3 class="font-extrabold text-lg text-slate-900 mb-1">Inspeksi Kamera Endoskop CCTV Pipa</h3>
-                    <p class="text-slate-600 text-xs leading-relaxed">Investigasi visual kondisi dalam pipa riser vertikal & jaringan drainase sebelum perawatan.</p>
+                    <p class="text-slate-600 text-xs leading-relaxed">Investigasi visual kondisi dalam pipa riser vertikal &amp; jaringan drainase sebelum perawatan.</p>
                 </div>
             </div>
+            @endif
         </div>
     </div>
 </section>

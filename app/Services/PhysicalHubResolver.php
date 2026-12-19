@@ -255,6 +255,57 @@ class PhysicalHubResolver
                     ];
                 }
             } 
+            // Palembang Raya & Provinsi Sumatera Selatan (Service Area Hub / Non-Physical Fallback Safe)
+            elseif (
+                str_contains($cityNameLower, 'palembang') ||
+                str_contains($cityNameLower, 'banyuasin') ||
+                str_contains($cityNameLower, 'ogan ilir') ||
+                str_contains($provinceName, 'sumatera selatan') ||
+                str_contains($citySlug, 'palembang') ||
+                str_contains($citySlug, 'banyuasin') ||
+                str_contains($citySlug, 'ogan-ilir')
+            ) {
+                $defaultActiveWa = '6281385404000';
+                $rawCandidate = ($city && !empty($city->branch_phone))
+                    ? $city->branch_phone
+                    : (($city && !empty($city->whatsapp_number)) ? $city->whatsapp_number : '');
+                $candidateWa = preg_replace('/[^0-9]/', '', (string) $rawCandidate);
+                $rawWa = ($candidateWa !== '' && $candidateWa !== '6281300000000') ? $candidateWa : $defaultActiveWa;
+                $telFormatted = '+' . $rawWa;
+                $displayPhone = str_starts_with($rawWa, '62') ? ('0' . substr($rawWa, 2)) : $rawWa;
+                $displayPhoneFormatted = $displayPhone === '081385404000' ? '0813-8540-4000' : $displayPhone;
+
+                $hasRealBranch = $city && (bool) ($city->has_physical_branch ?? false)
+                    && !empty($city->street_address)
+                    && !str_contains((string) $city->street_address, '(Pos Cabang');
+                $locality = ($city && !empty($city->district_locality)) ? $city->district_locality : $cityName;
+                $postal = ($city && !empty($city->postal_code)) ? $city->postal_code : '30000';
+                $street = $hasRealBranch
+                    ? $city->street_address
+                    : "Armada Layanan Mobile Area {$cityName}";
+
+                $hub = [
+                    'name'             => $hasRealBranch ? "Pool Armada Cabang {$cityName}" : "Service Area Hub {$cityName}",
+                    'code'             => 'HUB-PLG-' . strtoupper(substr(preg_replace('/[^a-z]/', '', str_replace('kabupaten-', '', $citySlug)) ?: 'PLG', 0, 3)),
+                    'street_address'   => $street,
+                    'locality'         => $locality,
+                    'city_name'        => $cityName,
+                    'province_name'    => 'Sumatera Selatan',
+                    'postal_code'      => $postal,
+                    'full_address'     => $hasRealBranch
+                        ? "{$street}, {$locality}, Provinsi Sumatera Selatan {$postal}"
+                        : "Layanan Armada Panggilan 24 Jam — Cakupan {$locality}, Provinsi Sumatera Selatan",
+                    'telephone'        => $telFormatted,
+                    'display_phone'    => $displayPhoneFormatted,
+                    'radius_km'        => 40,
+                    'latitude'         => ($city && $city->latitude) ? (float) $city->latitude : -2.976074,
+                    'longitude'        => ($city && $city->longitude) ? (float) $city->longitude : 104.775431,
+                    'coverage_region'  => "Seluruh Kecamatan di " . ($city->full_name ?? $cityName) . " & Sekitarnya",
+                    'is_jabodetabek'   => false,
+                    'is_headquarters'  => false,
+                    'headquarters'     => null,
+                ];
+            }
             // Semarang & Jawa Tengah (Semarang, Surakarta, Salatiga, Kudus, dll)
             elseif (
                 str_contains($cityNameLower, 'semarang') || 
@@ -369,20 +420,29 @@ class PhysicalHubResolver
             }
             // Kota Cabang / Luar Jabodetabek Lainnya
             else {
-                $hasBranch = $city && $city->has_physical_branch && !empty($city->street_address);
+                $hasBranch = $city && (bool) ($city->has_physical_branch ?? false) && !empty($city->street_address);
+                $rawCandidate = ($city && !empty($city->branch_phone))
+                    ? $city->branch_phone
+                    : (($city && !empty($city->whatsapp_number)) ? $city->whatsapp_number : '');
+                $candidateWa = preg_replace('/[^0-9]/', '', (string) $rawCandidate);
+                $rawWa = ($candidateWa !== '' && $candidateWa !== '6281300000000') ? $candidateWa : '6281385404000';
+                $telFormatted = '+' . $rawWa;
+                $displayPhone = str_starts_with($rawWa, '62') ? ('0' . substr($rawWa, 2)) : $rawWa;
+                $displayPhoneFormatted = $displayPhone === '081385404000' ? '0813-8540-4000' : $displayPhone;
+
                 $hub = [
-                    'name'             => $hasBranch ? "Pool Armada Cabang {$cityName}" : "Pool Armada Siaga {$cityName}",
+                    'name'             => $hasBranch ? "Pool Armada Cabang {$cityName}" : "Service Area Hub {$cityName}",
                     'code'             => 'HUB-LOK-09',
-                    'street_address'   => $hasBranch ? $city->street_address : "Pos Siaga Armada Reaksi Cepat {$cityName}",
+                    'street_address'   => $hasBranch ? $city->street_address : "Armada Layanan Mobile Area {$cityName}",
                     'locality'         => $city->district_locality ?? $cityName,
                     'city_name'        => $cityName,
                     'province_name'    => $city->province->name ?? 'Indonesia',
                     'postal_code'      => $city->postal_code ?? '50000',
-                    'full_address'     => $hasBranch 
-                        ? "{$city->street_address}, {$city->district_locality}, {$cityName}" 
-                        : "Pos Siaga Armada Reaksi Cepat {$cityName} (Layanan Siaga Wilayah {$cityName} & Sekitarnya)",
-                    'telephone'        => '+6281385404000',
-                    'display_phone'    => '0813-8540-4000',
+                    'full_address'     => $hasBranch
+                        ? "{$city->street_address}, {$city->district_locality}, {$cityName}"
+                        : "Layanan Armada Panggilan 24 Jam — Cakupan Wilayah {$cityName} & Sekitarnya",
+                    'telephone'        => $telFormatted,
+                    'display_phone'    => $displayPhoneFormatted,
                     'radius_km'        => 40,
                     'latitude'         => $city->latitude ? (float) $city->latitude : -7.0,
                     'longitude'        => $city->longitude ? (float) $city->longitude : 110.0,

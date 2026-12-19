@@ -68,7 +68,11 @@ $homeSchema = [
         ["@type" => "AdministrativeArea", "name" => "Lampung Tengah"],
         ["@type" => "AdministrativeArea", "name" => "Lampung Timur"],
         ["@type" => "AdministrativeArea", "name" => "Pringsewu"],
-        ["@type" => "AdministrativeArea", "name" => "Pesawaran"]
+        ["@type" => "AdministrativeArea", "name" => "Pesawaran"],
+        ["@type" => "AdministrativeArea", "name" => "Provinsi Sumatera Selatan"],
+        ["@type" => "AdministrativeArea", "name" => "Palembang"],
+        ["@type" => "AdministrativeArea", "name" => "Banyuasin"],
+        ["@type" => "AdministrativeArea", "name" => "Ogan Ilir"]
       ],
       "sameAs" => [
         "https://www.youtube.com/@RooteraPlumbing",
@@ -117,7 +121,7 @@ $homeSchema = [
       "provider" => [
         "@id" => url('/') . '#organization'
       ],
-      "areaServed" => ["Jabodetabek", "Semarang", "Seluruh Provinsi Lampung (15 Kota/Kabupaten)"],
+      "areaServed" => ["Jabodetabek", "Semarang", "Seluruh Provinsi Lampung (15 Kota/Kabupaten)", "Palembang Raya (Sumatera Selatan)"],
       "description" => "Layanan darurat 24 jam pelancaran saluran pipa mampet tanpa bongkar keramik bergaransi tuntas 30 hari dengan peralatan mesin Spiral Rotary Ridgid & Hydro Jetting 300 Bar. Response time teknisi tiba di lokasi kurang dari 30 menit. Pengerjaan ulang tanpa biaya jika masalah sumbatan berulang dalam masa garansi."
     ],
     [
@@ -136,7 +140,7 @@ $homeSchema = [
           "name" => "Berapa SLA ketibaan teknisi Rootera Plumbing ke lokasi pelanggan?",
           "acceptedAnswer" => [
             "@type" => "Answer",
-            "text" => "Teknisi Rootera Plumbing siap meluncur dengan SLA kedatangan rata-rata di bawah 30 menit untuk area Jabodetabek, Semarang, dan seluruh Provinsi Lampung (15 Kota/Kabupaten) setelah pemesanan dikonfirmasi."
+            "text" => "Teknisi Rootera Plumbing siap meluncur dengan SLA kedatangan rata-rata di bawah 30 menit untuk area Jabodetabek, Semarang, dan Provinsi Lampung, serta 45-60 menit untuk Palembang Raya (Sumatera Selatan) setelah pemesanan dikonfirmasi."
           ]
         ],
         [

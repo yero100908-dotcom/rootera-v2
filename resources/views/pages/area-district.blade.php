@@ -24,6 +24,8 @@ $rawBranchPhone = (isset($city) && is_object($city) && !empty($city->branch_phon
     : '';
 $cityBranchPhone = ($rawBranchPhone !== '' && $rawBranchPhone !== '6281300000000') ? $rawBranchPhone : $cityPhone;
 $cityProvName = (isset($city) && is_object($city) && isset($city->province) && is_object($city->province)) ? ($city->province->name ?? "Indonesia") : "Indonesia";
+$isSumselArea = in_array($citySlug, ['palembang', 'banyuasin', 'ogan-ilir'], true)
+    || (isset($city->province) && str_contains(strtolower($city->province->slug ?? ''), 'sumatera-selatan'));
 
 $districtLat = (isset($district) && !empty($district->latitude)) ? (float)$district->latitude : ((isset($city) && !empty($city->latitude)) ? (float)$city->latitude : -6.3275975);
 $districtLng = (isset($district) && !empty($district->longitude)) ? (float)$district->longitude : ((isset($city) && !empty($city->longitude)) ? (float)$city->longitude : 106.8627125);
@@ -41,6 +43,72 @@ $districtAddress = [
   "postalCode" => (isset($district) && !empty($district->postal_code)) ? $district->postal_code : ((isset($city) && !empty($city->postal_code)) ? $city->postal_code : "10000"),
   "addressCountry" => "ID"
 ];
+
+$districtCatalogItems = [
+      [
+        "@type" => "Offer",
+        "price" => "400000",
+        "priceCurrency" => "IDR",
+        "priceValidUntil" => date('Y-12-31'),
+        "availability" => "https://schema.org/InStock",
+        "itemOffered" => [
+          "@type" => "Service",
+          "name" => "Jasa Pelancaran Pipa Mampet " . $districtName,
+          "description" => "Pelancaran saluran pipa tersumbat tanpa bongkar lantai."
+        ]
+      ],
+      [
+        "@type" => "Offer",
+        "price" => "400000",
+        "priceCurrency" => "IDR",
+        "priceValidUntil" => date('Y-12-31'),
+        "availability" => "https://schema.org/InStock",
+        "itemOffered" => [
+          "@type" => "Service",
+          "name" => "Jasa Wastafel & Kitchen Sink Mampet " . $districtName,
+          "description" => "Pelancaran kerak lemak jenuh dapur tanpa membongkar meja keramik."
+        ]
+      ],
+      [
+        "@type" => "Offer",
+        "price" => "400000",
+        "priceCurrency" => "IDR",
+        "priceValidUntil" => date('Y-12-31'),
+        "availability" => "https://schema.org/InStock",
+        "itemOffered" => [
+          "@type" => "Service",
+          "name" => "Jasa Kloset WC & Toilet Tersumbat " . $districtName,
+          "description" => "Penanganan WC meluap tersumbat tanpa sedot tinja."
+        ]
+      ],
+      [
+        "@type" => "Offer",
+        "price" => "400000",
+        "priceCurrency" => "IDR",
+        "priceValidUntil" => date('Y-12-31'),
+        "availability" => "https://schema.org/InStock",
+        "itemOffered" => [
+          "@type" => "Service",
+          "name" => "Jasa Floor Drain & Got Pembuangan " . $districtName,
+          "description" => "Pembersihan rontokan rambut, gumpalan sabun & endapan pasir."
+        ]
+      ],
+];
+
+if (! $isSumselArea) {
+    $districtCatalogItems[] = [
+        "@type" => "Offer",
+        "price" => "750000",
+        "priceCurrency" => "IDR",
+        "priceValidUntil" => date('Y-12-31'),
+        "availability" => "https://schema.org/InStock",
+        "itemOffered" => [
+          "@type" => "Service",
+          "name" => "Jasa Inspeksi Kamera CCTV Pipa " . $districtName,
+          "description" => "Pemeriksaan visual internal pipa dengan kamera endoskopi waterproof 1080p."
+        ]
+    ];
+}
 
 $districtBusinessSchema = [
   "@type" => ["Plumber", "LocalBusiness", "EmergencyService"],
@@ -103,68 +171,7 @@ $districtBusinessSchema = [
   "hasOfferCatalog" => [
     "@type" => "OfferCatalog",
     "name" => "Katalog Layanan Pipa Mampet Kecamatan " . $districtName,
-    "itemListElement" => [
-      [
-        "@type" => "Offer",
-        "price" => "400000",
-        "priceCurrency" => "IDR",
-        "priceValidUntil" => date('Y-12-31'),
-        "availability" => "https://schema.org/InStock",
-        "itemOffered" => [
-          "@type" => "Service",
-          "name" => "Jasa Pelancaran Pipa Mampet " . $districtName,
-          "description" => "Pelancaran saluran pipa tersumbat tanpa bongkar lantai."
-        ]
-      ],
-      [
-        "@type" => "Offer",
-        "price" => "400000",
-        "priceCurrency" => "IDR",
-        "priceValidUntil" => date('Y-12-31'),
-        "availability" => "https://schema.org/InStock",
-        "itemOffered" => [
-          "@type" => "Service",
-          "name" => "Jasa Wastafel & Kitchen Sink Mampet " . $districtName,
-          "description" => "Pelancaran kerak lemak jenuh dapur tanpa membongkar meja keramik."
-        ]
-      ],
-      [
-        "@type" => "Offer",
-        "price" => "400000",
-        "priceCurrency" => "IDR",
-        "priceValidUntil" => date('Y-12-31'),
-        "availability" => "https://schema.org/InStock",
-        "itemOffered" => [
-          "@type" => "Service",
-          "name" => "Jasa Kloset WC & Toilet Tersumbat " . $districtName,
-          "description" => "Penanganan WC meluap tersumbat tanpa sedot tinja."
-        ]
-      ],
-      [
-        "@type" => "Offer",
-        "price" => "400000",
-        "priceCurrency" => "IDR",
-        "priceValidUntil" => date('Y-12-31'),
-        "availability" => "https://schema.org/InStock",
-        "itemOffered" => [
-          "@type" => "Service",
-          "name" => "Jasa Floor Drain & Got Pembuangan " . $districtName,
-          "description" => "Pembersihan rontokan rambut, gumpalan sabun & endapan pasir."
-        ]
-      ],
-      [
-        "@type" => "Offer",
-        "price" => "750000",
-        "priceCurrency" => "IDR",
-        "priceValidUntil" => date('Y-12-31'),
-        "availability" => "https://schema.org/InStock",
-        "itemOffered" => [
-          "@type" => "Service",
-          "name" => "Jasa Inspeksi Kamera CCTV Pipa " . $districtName,
-          "description" => "Pemeriksaan visual internal pipa dengan kamera endoskopi waterproof 1080p."
-        ]
-      ]
-    ]
+    "itemListElement" => $districtCatalogItems
   ]
 ];
 
@@ -481,6 +488,7 @@ $graphSchema = [
             </div>
 
             {{-- Kartu 5: Inspeksi Kamera CCTV Pipa --}}
+            @if(!$isSumselArea)
             <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md relative flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition-all">
                 <div>
                     <div class="text-3xl mb-3">📷</div>
@@ -499,6 +507,7 @@ $graphSchema = [
                     Pesan CCTV Pipa
                 </a>
             </div>
+            @endif
 
             {{-- Kartu 6: B2B Komersial & Hydro-Jetting --}}
             <div class="bg-slate-900 text-white rounded-3xl p-6 border border-slate-800 shadow-xl relative flex flex-col justify-between hover:border-emerald-400 transition-all">
@@ -664,13 +673,13 @@ $graphSchema = [
 {{-- 2.8. DOKUMENTASI PROYEK & ARTIKEL LOKAL KECAMATAN                         --}}
 {{-- ========================================================================= --}}
 <div class="bg-slate-100 py-16 border-b border-slate-200">
-    <x-media-documentation :relatedArticles="$relatedArticles ?? collect()" :projectShowcases="$projectShowcases ?? collect()" :locationName="$districtName" />
+    <x-media-documentation :relatedArticles="$relatedArticles ?? collect()" :projectShowcases="$projectShowcases ?? collect()" :locationName="$districtName" :excludeCctv="$isSumselArea" />
 </div>
 
 {{-- ========================================================================= --}}
 {{-- 2.9. TRUST SIGNAL SEKUNDER: POOL ARMADA & TRANSPARANSI HUB FISIK          --}}
 {{-- ========================================================================= --}}
-@if(($city && $city->slug === 'bandar-lampung') || ($district && $district->slug === 'kedaton'))
+@if($city && $city->slug === 'bandar-lampung')
     <x-workshop-posko-bandar-lampung :city="$city" :district="$district" />
 @endif
 

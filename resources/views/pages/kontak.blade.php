@@ -100,7 +100,7 @@ $contactSchema = [
             </h1>
             
             <p class="text-slate-300 text-xs sm:text-base leading-relaxed max-w-2xl mx-auto mb-8">
-                Armada teknisi senior Rootera siap meluncur 24 jam nonstop menangani saluran mampet di Jabodetabek, Jawa Barat, Jawa Tengah, DIY, Jawa Timur, hingga Lampung.
+                Armada teknisi senior Rootera siap meluncur 24 jam nonstop menangani saluran mampet di Jabodetabek, Jawa Barat, Jawa Tengah, DIY, Jawa Timur, Lampung, hingga Palembang (Sumatera Selatan).
             </p>
 
             {{-- 3 Quick Info Badges --}}
@@ -308,6 +308,7 @@ $contactSchema = [
                                     <option value="Semarang" {{ old('area') == 'Semarang' ? 'selected' : '' }}>Semarang &amp; Solo</option>
                                     <option value="Yogyakarta" {{ old('area') == 'Yogyakarta' ? 'selected' : '' }}>Yogyakarta &amp; Sleman</option>
                                     <option value="Lampung" {{ old('area') == 'Lampung' ? 'selected' : '' }}>Bandar Lampung</option>
+                                    <option value="Palembang" {{ old('area') == 'Palembang' ? 'selected' : '' }}>Palembang &amp; Sumatera Selatan</option>
                                 @endif
                             </select>
                         </div>
@@ -378,6 +379,7 @@ $contactSchema = [
                     <span class="px-3 py-1 bg-white text-slate-700 border border-slate-200 rounded-full text-xs font-bold">📍 Yogyakarta &amp; Sleman</span>
                     <span class="px-3 py-1 bg-white text-slate-700 border border-slate-200 rounded-full text-xs font-bold">📍 Surabaya &amp; Sidoarjo</span>
                     <span class="px-3 py-1 bg-white text-slate-700 border border-slate-200 rounded-full text-xs font-bold">📍 Bandar Lampung</span>
+                    <span class="px-3 py-1 bg-white text-slate-700 border border-slate-200 rounded-full text-xs font-bold">📍 Palembang &amp; Sumsel</span>
                 </div>
             </div>
         </div>

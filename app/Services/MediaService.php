@@ -14,8 +14,9 @@ class MediaService
         'jawa-timur'     => 'jawa-timur',
         'banten'         => 'banten',
         'di-yogyakarta'  => 'yogyakarta',
-        'yogyakarta'     => 'yogyakarta',
-        'lampung'        => 'lampung',
+        'yogyakarta'       => 'yogyakarta',
+        'lampung'          => 'lampung',
+        'sumatera-selatan' => 'sumatera-selatan',
     ];
 
     /**
