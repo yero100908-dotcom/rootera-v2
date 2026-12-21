@@ -389,6 +389,14 @@ class SchemaGeneratorService
         $schemas = [];
 
         $localBusiness = $this->getLocalBusinessSchema($city);
+        if ($service !== null) {
+            $svcHaystack = strtolower(($service->slug ?? '') . ' ' . ($service->name ?? ''));
+            if (str_contains($svcHaystack, 'cctv') || str_contains($svcHaystack, 'kamera') || str_contains($svcHaystack, 'inspeksi')) {
+                $localBusiness['description'] = $city
+                    ? "Layanan {$service->name} di {$city->name} dan sekitarnya. Pemeriksaan visual kondisi internal pipa menggunakan kamera HD tanpa bongkar."
+                    : "Layanan {$service->name} profesional menggunakan kamera endoskopi HD tanpa bongkar lantai.";
+            }
+        }
         if ($encoded = $this->toJsonLd($localBusiness)) {
             $schemas[] = $encoded;
         }

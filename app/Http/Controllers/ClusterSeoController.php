@@ -56,9 +56,21 @@ class ClusterSeoController extends Controller
             $canonicalUrl = url("/area-perumahan/{$clusterSlug}");
 
             // ── Service categories for cross-sell grid ───────────────
+            $isSumselCluster = $cluster->city && (
+                in_array($cluster->city->slug ?? '', ['palembang', 'banyuasin', 'ogan-ilir'], true)
+                || ($cluster->city->province && str_contains(strtolower($cluster->city->province->slug ?? ''), 'sumatera-selatan'))
+            );
+
             $categories = ServiceCategory::where('is_active', true)
                 ->orderBy('sort_order')
                 ->get(['id', 'name', 'slug', 'icon', 'description']);
+
+            if ($isSumselCluster) {
+                $categories = $categories->reject(function ($cat) {
+                    $h = strtolower(($cat->slug ?? '') . ' ' . ($cat->name ?? ''));
+                    return str_contains($h, 'cctv') || str_contains($h, 'kamera') || str_contains($h, 'inspeksi');
+                })->values();
+            }
 
             // ── Localised FAQs: cluster-specific + generic fallback ──
             $faqs = Faq::where('is_active', true)
@@ -131,6 +143,17 @@ class ClusterSeoController extends Controller
                 ->where('is_active', true)
                 ->firstOrFail();
 
+            $catHaystack     = strtolower(($category->slug ?? '') . ' ' . ($category->name ?? ''));
+            $isCctv          = str_contains($catHaystack, 'cctv') || str_contains($catHaystack, 'kamera') || str_contains($catHaystack, 'inspeksi');
+            $isSumselCluster = $cluster->city && (
+                in_array($cluster->city->slug ?? '', ['palembang', 'banyuasin', 'ogan-ilir'], true)
+                || ($cluster->city->province && str_contains(strtolower($cluster->city->province->slug ?? ''), 'sumatera-selatan'))
+            );
+
+            if ($isSumselCluster && $isCctv) {
+                abort(404);
+            }
+
             $canonicalUrl = url("/area-perumahan/{$clusterSlug}/{$categorySlug}");
 
             // ── Project galleries for this category+city combo ────────
@@ -152,12 +175,20 @@ class ClusterSeoController extends Controller
                 ->orderBy('sort_order')
                 ->get(['id', 'name', 'slug', 'icon']);
 
+            if ($isSumselCluster) {
+                $allCategories = $allCategories->reject(function ($cat) {
+                    $h = strtolower(($cat->slug ?? '') . ' ' . ($cat->name ?? ''));
+                    return str_contains($h, 'cctv') || str_contains($h, 'kamera') || str_contains($h, 'inspeksi');
+                })->values();
+            }
+
             // ── FAQs (with fallback if LIKE yields < 3 results) ───────
             $faqs = Faq::where('is_active', true)
                 ->where(function ($q) use ($cluster, $category) {
                     $q->whereRaw("LOWER(question) LIKE ?", ['%' . strtolower($category->name) . '%'])
                       ->orWhereRaw("LOWER(question) LIKE ?", ['%' . strtolower($cluster->short_name ?? $cluster->name) . '%']);
                 })
+                ->when($isCctv, fn ($q) => $q->whereRaw('LOWER(question) NOT LIKE ?', ['%garansi%'])->whereRaw('LOWER(answer) NOT LIKE ?', ['%garansi%']))
                 ->orderByDesc('is_featured_home')
                 ->take(5)
                 ->get(['id', 'question', 'answer']);
@@ -165,6 +196,7 @@ class ClusterSeoController extends Controller
             if ($faqs->count() < 3) {
                 $extra = Faq::where('is_active', true)
                     ->whereNotIn('id', $faqs->pluck('id'))
+                    ->when($isCctv, fn ($q) => $q->whereRaw('LOWER(question) NOT LIKE ?', ['%garansi%'])->whereRaw('LOWER(answer) NOT LIKE ?', ['%garansi%']))
                     ->orderByDesc('is_featured_home')
                     ->take(3 - $faqs->count())
                     ->get(['id', 'question', 'answer']);
@@ -177,8 +209,13 @@ class ClusterSeoController extends Controller
                 'answer'   => strip_tags($f->answer),
             ])->toArray();
 
+            $localBusinessSchema = $this->schemaGenerator->getLocalBusinessSchema($cluster->city);
+            if ($isCctv && isset($localBusinessSchema['description'])) {
+                $localBusinessSchema['description'] = 'Layanan inspeksi kamera CCTV pipa dan diagnostik saluran tanpa bongkar di ' . ($cluster->city->name ?? 'Indonesia') . ' dan sekitarnya.';
+            }
+
             $schemas = [
-                $this->schemaGenerator->getLocalBusinessSchema($cluster->city),
+                $localBusinessSchema,
                 $this->schemaGenerator->getServiceSchema($category, $cluster->city),
                 $this->schemaGenerator->getFaqSchema($faqArr),
             ];
@@ -197,8 +234,9 @@ class ClusterSeoController extends Controller
             $heroSubtitle = $this->spintaxService->generateHeroSubtitle($category->name, $cluster->name, $cluster->estimated_arrival ?? '20–40 menit', $seedKey, $category->id);
 
             $metaTitle       = "{$category->name} di {$cluster->name} | Rootera Plumbing";
-            $metaDescription = "Jasa {$category->name} profesional di kawasan {$cluster->name}. "
-                . "Teknisi berpengalaman, harga transparan, garansi pekerjaan. ☎ 0813-8540-4000.";
+            $metaDescription = $isCctv
+                ? "Layanan {$category->name} di kawasan {$cluster->name}. Pemeriksaan visual pipa kamera HD tanpa bongkar, harga transparan. +6281385404000."
+                : "Jasa {$category->name} profesional di kawasan {$cluster->name}. Teknisi berpengalaman, harga transparan, garansi pekerjaan. +6281385404000.";
 
             return view('pages.cluster-service', compact(
                 'cluster',

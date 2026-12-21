@@ -80,6 +80,15 @@ class ProgrammaticSeoController extends Controller
             $locationName  = $city->full_name;
             $locationShort = $city->name;
 
+            $catHaystack  = strtolower(($category->slug ?? '') . ' ' . ($category->name ?? ''));
+            $isCctv       = str_contains($catHaystack, 'cctv') || str_contains($catHaystack, 'kamera') || str_contains($catHaystack, 'inspeksi');
+            $isSumselArea = in_array($city->slug ?? '', ['palembang', 'banyuasin', 'ogan-ilir'], true)
+                || ($city->province && str_contains(strtolower($city->province->slug ?? ''), 'sumatera-selatan'));
+
+            if ($isSumselArea && $isCctv) {
+                abort(404);
+            }
+
             // ── Eager-load ProjectGallery filtered by city + service category ──
             $projectShowcases = ProjectGallery::with(['city', 'district', 'serviceCategory'])
                 ->where('is_active', true)
@@ -94,6 +103,13 @@ class ProgrammaticSeoController extends Controller
                 $projectShowcases = ProjectGallery::getLocalShowcases($city->id, null, 3);
             }
 
+            if ($isSumselArea) {
+                $projectShowcases = $projectShowcases->reject(function ($item) {
+                    $h = strtolower(($item->title ?? '') . ' ' . ($item->slug ?? '') . ' ' . ($item->category_label ?? ''));
+                    return str_contains($h, 'cctv') || str_contains($h, 'kamera') || str_contains($h, 'inspeksi');
+                })->values();
+            }
+
             // ── Localised FAQs ───────────────────────────────────────────────
             $localFaqs = [
                 [
@@ -102,18 +118,33 @@ class ProgrammaticSeoController extends Controller
                 ],
                 [
                     'question' => "Apakah layanan {$category->name} di {$locationShort} membutuhkan pembongkaran lantai?",
-                    'answer'   => "Tidak. Kami menggunakan teknologi spiral rotary cable & Hydro Jetting tekanan tinggi yang melancarkan {$category->name} 100% tanpa merusak keramik atau tembok di {$locationShort}.",
-                ],
-                [
-                    'question' => "Apakah ada garansi untuk pengerjaan {$category->name} di {$locationShort}?",
-                    'answer'   => "Ya. Seluruh pengerjaan di {$locationShort} dilengkapi garansi resmi 30 hari pasca pengerjaan (Tuntas Baru Bayar). Jika berulang dalam 30 hari, kami kerjakan ulang tanpa biaya tambahan.",
+                    'answer'   => "Tidak. Kami menggunakan teknologi spiral rotary cable & Hydro Jetting tekanan tinggi yang menangani {$category->name} 100% tanpa merusak keramik atau tembok di {$locationShort}.",
                 ],
             ];
 
+            if ($isCctv) {
+                $localFaqs[] = [
+                    'question' => "Apa hasil yang didapatkan dari {$category->name} di {$locationShort}?",
+                    'answer'   => "Pelanggan memperoleh rekaman video HD hasil inspeksi lorong pipa beserta laporan audit titik sumbatan atau kerusakan pipa secara presisi tanpa membongkar lantai.",
+                ];
+            } else {
+                $localFaqs[] = [
+                    'question' => "Apakah ada garansi untuk pengerjaan {$category->name} di {$locationShort}?",
+                    'answer'   => "Ya. Seluruh pengerjaan pelancaran saluran di {$locationShort} dilengkapi garansi resmi 30 hari pasca pengerjaan (Tuntas Baru Bayar). Jika berulang dalam 30 hari, kami kerjakan ulang tanpa biaya tambahan.",
+                ];
+            }
+
             // Pull active FAQs from DB as additional structured data
-            $dbFaqs = Faq::where('is_active', true)
-                ->orderBy('sort_order')
-                ->take(5)
+            $dbFaqQuery = Faq::where('is_active', true)->orderBy('sort_order');
+            if ($isCctv) {
+                $dbFaqQuery->whereRaw('LOWER(question) NOT LIKE ?', ['%garansi%'])
+                    ->whereRaw('LOWER(answer) NOT LIKE ?', ['%garansi%']);
+            }
+            if ($isSumselArea) {
+                $dbFaqQuery->whereRaw('LOWER(question) NOT LIKE ?', ['%cctv%'])
+                    ->whereRaw('LOWER(answer) NOT LIKE ?', ['%cctv%']);
+            }
+            $dbFaqs = $dbFaqQuery->take(5)
                 ->get()
                 ->map(fn ($f) => ['question' => $f->question, 'answer' => $f->answer])
                 ->toArray();
@@ -121,7 +152,9 @@ class ProgrammaticSeoController extends Controller
             $allFaqs = array_merge($localFaqs, $dbFaqs);
 
             // ── Dynamic meta title & description (per spec) ──────────────────
-            $metaTitle = "Jasa {$category->name} {$city->name} - Tanpa Bongkar & Bergaransi | Rootera";
+            $metaTitle = $isCctv
+                ? "Jasa {$category->name} {$city->name} - Deteksi Pipa HD | Rootera"
+                : "Jasa {$category->name} {$city->name} - Tanpa Bongkar & Bergaransi | Rootera";
             if (mb_strlen($metaTitle) > 60) {
                 $metaTitle = "Jasa {$category->name} {$city->name} | Rootera";
             }
@@ -129,8 +162,16 @@ class ProgrammaticSeoController extends Controller
                 $metaTitle = mb_strimwidth($metaTitle, 0, 58, '..');
             }
 
-            $metaDescription = "Layanan {$category->name} profesional di {$city->name} dan sekitarnya. "
-                . "Teknisi spesialis mesin spiral & CCTV pipa, respon cepat 24 jam, garansi 30 hari.";
+            if ($isCctv) {
+                $metaDescription = "Layanan {$category->name} di {$city->name} dan sekitarnya. "
+                    . "Deteksi visual titik sumbatan & keretakan pipa dengan kamera HD waterproof tanpa bongkar lantai.";
+            } elseif ($isSumselArea) {
+                $metaDescription = "Layanan {$category->name} profesional di {$city->name} dan sekitarnya. "
+                    . "Teknisi spesialis mesin spiral & hydro-jetting, respon cepat 24 jam, garansi 30 hari.";
+            } else {
+                $metaDescription = "Layanan {$category->name} profesional di {$city->name} dan sekitarnya. "
+                    . "Teknisi spesialis mesin spiral & CCTV pipa, respon cepat 24 jam, garansi 30 hari.";
+            }
             if (mb_strlen($metaDescription) > 155) {
                 $metaDescription = mb_strimwidth($metaDescription, 0, 152, '...');
             }
@@ -163,6 +204,13 @@ class ProgrammaticSeoController extends Controller
                 ->where('id', '!=', $category->id)
                 ->orderBy('sort_order')
                 ->get();
+
+            if ($isSumselArea) {
+                $allCategories = $allCategories->reject(function ($cat) {
+                    $h = strtolower(($cat->slug ?? '') . ' ' . ($cat->name ?? ''));
+                    return str_contains($h, 'cctv') || str_contains($h, 'kamera') || str_contains($h, 'inspeksi');
+                })->values();
+            }
 
             return view('pages.programmatic-service-city', compact(
                 'category',

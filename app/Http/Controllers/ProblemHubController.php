@@ -148,8 +148,27 @@ class ProblemHubController extends Controller
                 }
             }
 
+            $isSumselArea = $city && (
+                in_array($city->slug ?? '', ['palembang', 'banyuasin', 'ogan-ilir'], true)
+                || ($city->province && str_contains(strtolower($city->province->slug ?? ''), 'sumatera-selatan'))
+            );
+            $problemHaystack = strtolower($problemSlug . ' ' . $sanitizedTitle . ' ' . ($problemInfo['category_slug'] ?? ''));
+            $isCctvProblem  = str_contains($problemHaystack, 'cctv') || str_contains($problemHaystack, 'kamera') || str_contains($problemHaystack, 'inspeksi');
+
+            if ($isSumselArea && $isCctvProblem) {
+                abort(404);
+            }
+
             // Data Enrichment: 8 Gallery Items, 3 Articles, Toolkit Images
-            $galleries = Gallery::where('is_active', true)->latest()->take(8)->get();
+            $galleries = Gallery::where('is_active', true)->latest()->take(12)->get();
+            if ($isSumselArea) {
+                $galleries = $galleries->reject(function ($g) {
+                    $h = strtolower(($g->title ?? '') . ' ' . ($g->category_label ?? '') . ' ' . ($g->slug ?? ''));
+                    return str_contains($h, 'cctv') || str_contains($h, 'kamera') || str_contains($h, 'inspeksi');
+                });
+            }
+            $galleries = $galleries->take(8)->values();
+
             $relatedArticles = Article::published()->latest('published_at')->take(3)->get();
             
             $mediaService = app(MediaService::class);
@@ -164,12 +183,21 @@ class ProblemHubController extends Controller
                 ->orderBy('sort_order')
                 ->get();
 
+            if ($isSumselArea) {
+                $allCategories = $allCategories->reject(function ($cat) {
+                    $h = strtolower(($cat->slug ?? '') . ' ' . ($cat->name ?? ''));
+                    return str_contains($h, 'cctv') || str_contains($h, 'kamera') || str_contains($h, 'inspeksi');
+                })->values();
+            }
+
             $locationLabel = $matchedDistrict 
                 ? "{$matchedDistrict->name}, {$city->full_name}" 
                 : ($city ? $city->full_name : 'Jabodetabek & Indonesia');
 
             $title = "Solusi {$sanitizedTitle} Terdekat di {$locationLabel} - Rootera";
-            $metaDescription = "Solusi {$sanitizedTitle} di {$locationLabel}. Garansi tuntas 100% tanpa bongkar ubin oleh teknisi bersertifikat Rootera (J&J Group). Hubungi 24 Jam!";
+            $metaDescription = $isCctvProblem
+                ? "Solusi {$sanitizedTitle} di {$locationLabel}. Pemeriksaan visual lorong pipa HD tanpa bongkar ubin oleh teknisi bersertifikat Rootera (PT Jawa Jaya Group). Hubungi 24 Jam!"
+                : "Solusi {$sanitizedTitle} di {$locationLabel}. Garansi tuntas 100% tanpa bongkar ubin oleh teknisi bersertifikat Rootera (PT Jawa Jaya Group). Hubungi 24 Jam!";
             $canonical = $city 
                 ? url('/jasa-saluran-mampet/' . $city->slug)
                 : url('/solusi/' . $problemSlug);
