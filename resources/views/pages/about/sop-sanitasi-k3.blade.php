@@ -1,226 +1,160 @@
 @extends('layouts.app')
 
-@section('meta_title', 'Standar SOP & Protokol K3 Pengerjaan Pipa Tanpa Bongkar | Rootera')
-@section('meta_description', 'Standar operasional prosedur teknisi Rootera Plumbing: APD lengkap, sterilisasi mesin hydro jetting, tanpa zat kimia berbahaya, dan kebersihan pasca kerja.')
-@section('meta_keywords', 'sop pelancaran pipa mampet, k3 teknisi plumbing, keselamatan kerja sanitasi, hydro jetting ramah lingkungan')
-@section('canonical', url('/tentang-kami/sop-sanitasi-k3'))
+@section('meta_title', $seo['title'])
+@section('meta_description', $seo['description'])
+@section('canonical', $seo['canonical'])
+@section('og_image', $seo['og_image'])
 
 @section('schema-markup')
-<?php
-$schemaData = [
+@php
+$sopSchema = [
     '@context' => 'https://schema.org',
-    '@graph' => [
-        [
-            '@type' => ['Article', 'WebPage'],
-            '@id' => url('/tentang-kami/sop-sanitasi-k3#article'),
-            'headline' => 'Standar SOP & Protokol K3 Pengerjaan Pipa Tanpa Bongkar',
-            'name' => 'Standar SOP & Protokol K3 Pengerjaan Pipa Tanpa Bongkar | Rootera',
-            'description' => 'Standar operasional prosedur teknisi Rootera Plumbing: APD lengkap, sterilisasi mesin hydro jetting, tanpa zat kimia berbahaya, dan kebersihan pasca kerja.',
-            'url' => url('/tentang-kami/sop-sanitasi-k3'),
-            'publisher' => [
-                '@type' => 'Organization',
-                'name' => 'Rootera Plumbing (J&J Group)',
-                'logo' => [
-                    '@type' => 'ImageObject',
-                    'url' => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp')
-                ]
-            ],
-            'author' => [
-                '@type' => 'Organization',
-                'name' => 'Rootera Plumbing (J&J Group)'
-            ]
+    '@type' => ['Article', 'WebPage'],
+    '@id' => url('/tentang-kami/sop-sanitasi-k3') . '#webpage',
+    'url' => url('/tentang-kami/sop-sanitasi-k3'),
+    'headline' => $seo['title'],
+    'description' => $seo['description'],
+    'author' => [
+        '@type' => 'Organization',
+        'name' => 'Rootera Plumbing (PT Jawa Jaya Group)',
+        'url' => url('/'),
+    ],
+    'publisher' => [
+        '@type' => 'Organization',
+        'name' => 'Rootera Plumbing (PT Jawa Jaya Group)',
+        'logo' => [
+            '@type' => 'ImageObject',
+            'url' => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
         ],
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => url('/')],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Tentang Kami', 'item' => url('/tentang-kami')],
-                ['@type' => 'ListItem', 'position' => 3, 'name' => 'SOP & Protokol Sanitasi K3', 'item' => url('/tentang-kami/sop-sanitasi-k3')]
-            ]
-        ]
-    ]
+    ],
 ];
-?>
-<script type="application/ld+json">
-{!! json_encode($schemaData, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
-</script>
+
+$sopBreadcrumbs = [
+    '@context' => 'https://schema.org',
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => url('/')],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Tentang Kami', 'item' => url('/tentang-kami')],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => 'SOP & Protokol K3', 'item' => url('/tentang-kami/sop-sanitasi-k3')],
+    ],
+];
+@endphp
+<script type="application/ld+json">{!! json_encode($sopSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($sopBreadcrumbs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('content')
-{{-- 1. HERO SECTION (DYNAMIC & CREDIBILITY-DRIVEN) --}}
-<section class="relative bg-gradient-to-b from-[#0A2E78] via-[#0B2545] to-slate-900 text-white pt-24 pb-20 overflow-hidden">
-    {{-- Glowing background accents --}}
-    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#169F81]/20 blur-[120px] rounded-full pointer-events-none"></div>
-    <div class="absolute bottom-0 right-0 w-[400px] h-[300px] bg-blue-600/10 blur-[100px] rounded-full pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <nav class="flex justify-center items-center gap-2 text-xs sm:text-sm text-slate-300 mb-6 font-medium" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}" class="hover:text-emerald-400 transition-colors">Beranda</a>
-            <span class="text-slate-500">/</span>
-            <a href="{{ route('tentang-kami') }}" class="hover:text-emerald-400 transition-colors">Tentang Kami</a>
-            <span class="text-slate-500">/</span>
-            <span class="text-emerald-400 font-semibold">SOP &amp; Protokol Sanitasi K3</span>
+{{-- 1. HERO HEADER --}}
+<section class="bg-[#FFFFFF] border-b border-[#E2E8F0] pt-10 pb-12 sm:pt-14 sm:pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex items-center gap-2 text-xs text-[#475569] mb-5 font-medium" aria-label="Breadcrumb">
+            <a href="{{ route('home') }}" class="hover:text-[#059669] transition-colors">Beranda</a>
+            <span class="text-[#94A3B8]">/</span>
+            <a href="{{ route('tentang-kami') }}" class="hover:text-[#059669] transition-colors">Tentang Kami</a>
+            <span class="text-[#94A3B8]">/</span>
+            <span class="text-[#0F172A] font-semibold">SOP Sanitasi &amp; K3</span>
         </nav>
 
-        <div class="text-center max-w-4xl mx-auto mb-12">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#169F81]/20 text-emerald-300 border border-[#169F81]/40 mb-5 backdrop-blur-md shadow-lg shadow-emerald-950/40">
-                🦺 Standard Operating Procedure &amp; Safety First
-            </span>
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 font-['Plus_Jakarta_Sans',sans-serif] leading-tight">
-                Standar SOP &amp; Protokol <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-200">Sanitasi K3 Rootera</span>
-            </h1>
-            <p class="text-slate-300 text-base sm:text-xl leading-relaxed max-w-3xl mx-auto font-normal">
-                Komitmen keselamatan teknisi, kebersihan properti hunian &amp; komersial, sterilisasi mesin Ridgid &amp; Hydro-jetting, serta penanganan limbah ramah lingkungan tanpa merusak lingkungan.
+        <div class="max-w-4xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#059669] mb-3">
+                Keselamatan Kerja &amp; Higiene Properti
             </p>
-        </div>
+            <h1 class="font-['Plus_Jakarta_Sans',sans-serif] text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-[1.15] mb-4">
+                SOP Sanitasi &amp; Protokol K3 Pengerjaan Pipa Tanpa Bongkar
+            </h1>
+            <p class="text-base sm:text-lg text-[#475569] leading-relaxed mb-8">
+                Standar operasional prosedur Rootera Plumbing (PT Jawa Jaya Group) memastikan seluruh proses pelancaran saluran dilakukan higienis, aman bagi instalasi pipa PVC, tanpa soda api korosif, dan bebas merusak lantai properti.
+            </p>
 
-        {{-- Quick Stat Cards --}}
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto pt-4">
-            <div class="bg-white/5 backdrop-blur-md border border-white/10 p-5 rounded-2xl flex items-center gap-4 hover:border-[#169F81]/50 hover:bg-white/10 transition-all group">
-                <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-extrabold text-2xl shrink-0 group-hover:scale-110 transition-transform">
-                    🛡️
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4">
+                    <div class="font-bold text-[#0F172A] text-sm">Zero Chemical Hazard</div>
+                    <p class="text-xs text-[#475569] mt-1">Tanpa bahan kimia soda api atau asam keras yang merusak sambungan pipa.</p>
                 </div>
-                <div>
-                    <div class="text-white font-extrabold text-base font-['Plus_Jakarta_Sans',sans-serif]">100% APD Compliance</div>
-                    <div class="text-slate-300 text-xs mt-0.5">Teknisi bersertifikasi &amp; wajib mengenakan APD K3 lengkap</div>
+                <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4">
+                    <div class="font-bold text-[#0F172A] text-sm">Sanitized Gear &amp; APD</div>
+                    <p class="text-xs text-[#475569] mt-1">Sterilisasi kabel spiral baja dan penggunaan APD standar lapangan.</p>
                 </div>
-            </div>
-
-            <div class="bg-white/5 backdrop-blur-md border border-white/10 p-5 rounded-2xl flex items-center gap-4 hover:border-[#169F81]/50 hover:bg-white/10 transition-all group">
-                <div class="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-400 border border-teal-500/30 flex items-center justify-center font-extrabold text-2xl shrink-0 group-hover:scale-110 transition-transform">
-                    🌱
-                </div>
-                <div>
-                    <div class="text-white font-extrabold text-base font-['Plus_Jakarta_Sans',sans-serif]">Zero Harsh Chemicals</div>
-                    <div class="text-slate-300 text-xs mt-0.5">Bebas Soda Api &amp; Asam Sulfat. Aman untuk PVC &amp; tanah</div>
-                </div>
-            </div>
-
-            <div class="bg-white/5 backdrop-blur-md border border-white/10 p-5 rounded-2xl flex items-center gap-4 hover:border-[#169F81]/50 hover:bg-white/10 transition-all group">
-                <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/30 flex items-center justify-center font-extrabold text-2xl shrink-0 group-hover:scale-110 transition-transform">
-                    💎
-                </div>
-                <div>
-                    <div class="text-white font-extrabold text-base font-['Plus_Jakarta_Sans',sans-serif]">30-Day Flow Warranty</div>
-                    <div class="text-slate-300 text-xs mt-0.5">Jaminan kebersihan &amp; pelancaran tuntas bergaransi resmi</div>
+                <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4">
+                    <div class="font-bold text-[#0F172A] text-sm">Garansi Flow 30 Hari</div>
+                    <p class="text-xs text-[#475569] mt-1">Uji alir debit air maksimal dengan proteksi tertulis pasca pelancaran.</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-{{-- 2. INTERACTIVE APD & TECHNICIAN SHOWCASE (SPLIT 2-KOLOM) --}}
-<section class="py-16 sm:py-24 bg-white">
+{{-- 2. APD & TECHNICIAN SHOWCASE --}}
+<section class="py-12 sm:py-16 bg-[#F8FAFC] border-b border-[#E2E8F0]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="text-[#169F81] font-bold text-xs tracking-widest uppercase bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200/80">Standardisasi Proteksi Diri</span>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3 font-['Plus_Jakarta_Sans',sans-serif]">
+        <div class="max-w-3xl mb-10">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#059669]">Standardisasi Proteksi Diri</p>
+            <h2 class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1 tracking-tight">
                 Perlengkapan APD K3 Teknisi Lapangan Rootera
             </h2>
-            <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
-                Sebelum menginjakkan kaki di lokasi pelanggan (hunian, restoran, hotel, atau pabrik), teknisi Rootera Plumbing diwajibkan menerapkan standar proteksi K3 lengkap.
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed">
+                Sebelum memulai pengerjaan di lokasi hunian, restoran, maupun gedung komersial, teknisi wajib menerapkan standar proteksi K3 lengkap.
             </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {{-- Left Column: 4 APD Components --}}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-7 space-y-4">
-                {{-- APD Item 1 --}}
-                <div class="p-5 bg-slate-50 hover:bg-emerald-50/40 rounded-2xl border border-slate-200/90 hover:border-[#169F81]/40 transition-all duration-300 flex items-start gap-4 group hover:shadow-md">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-[#169F81] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                        </svg>
+                <div class="p-5 bg-[#FFFFFF] rounded-xl border border-[#E2E8F0]">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <h3 class="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#0F172A] text-base">Sarung Tangan Heavy-Duty Anti-Slip</h3>
+                        <span class="text-[11px] font-semibold bg-[#F8FAFC] text-[#059669] px-2.5 py-0.5 rounded border border-[#E2E8F0]">Proteksi Mekanis</span>
                     </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h3 class="font-bold text-slate-900 text-base font-['Plus_Jakarta_Sans',sans-serif]">Sarung Tangan Heavy-Duty Anti-Slip</h3>
-                            <span class="text-[10px] font-semibold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Proteksi Mekanis</span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                            Melindungi tangan teknisi dari gesekan kabel spiral baja Ridgid Amerika saat rotasi kecepatan tinggi serta mencegah kontak langsung dengan mikroba saluran.
-                        </p>
-                    </div>
+                    <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        Melindungi tangan teknisi dari gesekan kabel spiral baja RIDGID saat rotasi kecepatan tinggi serta mencegah kontak langsung dengan mikroba saluran.
+                    </p>
                 </div>
 
-                {{-- APD Item 2 --}}
-                <div class="p-5 bg-slate-50 hover:bg-emerald-50/40 rounded-2xl border border-slate-200/90 hover:border-[#169F81]/40 transition-all duration-300 flex items-start gap-4 group hover:shadow-md">
-                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-                        </svg>
+                <div class="p-5 bg-[#FFFFFF] rounded-xl border border-[#E2E8F0]">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <h3 class="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#0F172A] text-base">Sepatu Boot Safety &amp; Pelindung Alas Footwear</h3>
+                        <span class="text-[11px] font-semibold bg-[#F8FAFC] text-[#0F172A] px-2.5 py-0.5 rounded border border-[#E2E8F0]">Higiene Lantai</span>
                     </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h3 class="font-bold text-slate-900 text-base font-['Plus_Jakarta_Sans',sans-serif]">Sepatu Boot Safety &amp; Pelindung Alas Footwear</h3>
-                            <span class="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">Higiene Lantai</span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                            Memastikan teknisi tidak membawa debu atau kotoran luar ke dalam area lantai bersih hunian, dapur restoran, maupun fasilitas steril.
-                        </p>
-                    </div>
+                    <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        Memastikan teknisi tidak membawa debu atau kotoran luar ke dalam area lantai bersih hunian, dapur restoran, maupun fasilitas steril.
+                    </p>
                 </div>
 
-                {{-- APD Item 3 --}}
-                <div class="p-5 bg-slate-50 hover:bg-emerald-50/40 rounded-2xl border border-slate-200/90 hover:border-[#169F81]/40 transition-all duration-300 flex items-start gap-4 group hover:shadow-md">
-                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                        </svg>
+                <div class="p-5 bg-[#FFFFFF] rounded-xl border border-[#E2E8F0]">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <h3 class="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#0F172A] text-base">Respirator Mask &amp; Safety Goggles</h3>
+                        <span class="text-[11px] font-semibold bg-[#F8FAFC] text-[#0F172A] px-2.5 py-0.5 rounded border border-[#E2E8F0]">Proteksi Pernapasan</span>
                     </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h3 class="font-bold text-slate-900 text-base font-['Plus_Jakarta_Sans',sans-serif]">Respirator Mask &amp; Safety Goggles</h3>
-                            <span class="text-[10px] font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Proteksi Pernapasan</span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                            Melindungi teknisi dari cipratan air limbah serta uap gas amonia/asam yang terperangkap dalam saluran saat penghembusan Hydro-jetting.
-                        </p>
-                    </div>
+                    <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        Melindungi teknisi dari cipratan air limbah serta uap gas amonia yang terperangkap dalam saluran saat pengerjaan hydro-jetting.
+                    </p>
                 </div>
 
-                {{-- APD Item 4 --}}
-                <div class="p-5 bg-slate-50 hover:bg-emerald-50/40 rounded-2xl border border-slate-200/90 hover:border-[#169F81]/40 transition-all duration-300 flex items-start gap-4 group hover:shadow-md">
-                    <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/>
-                        </svg>
+                <div class="p-5 bg-[#FFFFFF] rounded-xl border border-[#E2E8F0]">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <h3 class="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#0F172A] text-base">Seragam Kerja Resmi &amp; ID Card Terverifikasi</h3>
+                        <span class="text-[11px] font-semibold bg-[#F8FAFC] text-[#059669] px-2.5 py-0.5 rounded border border-[#E2E8F0]">Kredibilitas B2B</span>
                     </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h3 class="font-bold text-slate-900 text-base font-['Plus_Jakarta_Sans',sans-serif]">Seragam Kerja Khusus &amp; Identitas Resmi</h3>
-                            <span class="text-[10px] font-semibold bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full">Kredibilitas B2B</span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                            Setiap personel menggunakan seragam kerja resmi berlogo Rootera Plumbing dan dibekali ID Card terverifikasi untuk keamanan &amp; ketenangan pelanggan.
-                        </p>
-                    </div>
+                    <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        Setiap personel mengenakan seragam kerja berlogo Rootera Plumbing dan kartu identitas resmi untuk keamanan pelanggan hunian maupun gedung.
+                    </p>
                 </div>
             </div>
 
-            {{-- Right Column: Image Showcase Container --}}
             <div class="lg:col-span-5">
-                <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-100 group">
-                    <img src="{{ asset('images/dokumentasi/teknisi-apd-lengkap-sink-pabrik-makanan.webp') }}" 
-                         alt="Protokol APD Teknisi Rootera Plumbing Bekerja di Lapangan" 
+                <div class="rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#FFFFFF]">
+                    <img src="{{ asset('images/dokumentasi/teknisi-apd-lengkap-sink-pabrik-makanan.webp') }}"
+                         alt="Protokol APD Teknisi Rootera Plumbing Bekerja di Lapangan"
                          width="600"
                          height="460"
                          loading="lazy"
                          decoding="async"
-                         class="w-full h-[460px] object-cover group-hover:scale-105 transition-transform duration-700">
-
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
-
-                    <div class="absolute bottom-6 left-6 right-6 bg-slate-900/90 backdrop-blur-md p-4 rounded-2xl border border-white/20 text-white flex items-center justify-between shadow-xl">
-                        <div class="flex items-center gap-3">
-                            <div class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></div>
-                            <div>
-                                <div class="text-xs font-bold text-emerald-400">STATUS SEHAT &amp; STERIL</div>
-                                <div class="text-xs text-slate-300 font-medium">Pemeriksaan Suhu &amp; APD Berkala</div>
-                            </div>
+                         class="w-full h-[380px] sm:h-[420px] object-cover">
+                    <div class="p-4 border-t border-[#E2E8F0] flex items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-bold text-[#0F172A]">Protokol Lapangan K3 Aktif</div>
+                            <div class="text-xs text-[#475569]">Pemeriksaan kesiapan alat dan APD berkala</div>
                         </div>
-                        <span class="text-xs bg-[#169F81] text-white px-3 py-1 rounded-lg font-semibold">Verified K3</span>
+                        <span class="text-xs bg-[#059669] text-white px-3 py-1 rounded font-semibold shrink-0">Verified K3</span>
                     </div>
                 </div>
             </div>
@@ -229,191 +163,134 @@ $schemaData = [
 </section>
 
 {{-- 3. 3-STEP STERILIZATION TIMELINE --}}
-<section class="py-16 sm:py-24 bg-slate-50 border-y border-slate-200/80">
+<section class="py-12 sm:py-16 bg-[#FFFFFF] border-b border-[#E2E8F0]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="text-[#169F81] font-bold text-xs tracking-widest uppercase bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-sm">Higiene &amp; Sterilitas Alat</span>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3 font-['Plus_Jakarta_Sans',sans-serif]">
+        <div class="max-w-3xl mb-10">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#059669]">Higiene &amp; Sterilitas Alat</p>
+            <h2 class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1 tracking-tight">
                 Protokol Desinfeksi Mesin Ridgid &amp; Hydro-Jetting
             </h2>
-            <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
-                Kami menjamin unit mesin spiral baja Ridgid, selang hydro-jetting, dan head nozzle disterilkan secara disiplin sebelum dan sesudah masuk ke lokasi konsumen.
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed">
+                Kabel spiral baja, selang hydro-jetting, dan nozzle disterilkan sebelum dan sesudah masuk ke lokasi pelanggan.
             </p>
         </div>
 
-        {{-- Stepper Layout --}}
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-            {{-- Step 1 --}}
-            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-lg shadow-slate-200/50 hover:border-[#169F81]/40 transition-all duration-300 relative group">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#169F81] to-emerald-400 text-white font-extrabold text-xl flex items-center justify-center shadow-lg shadow-emerald-500/30 mb-6 group-hover:scale-110 transition-transform">
-                    01
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-[#F8FAFC] p-6 sm:p-7 rounded-xl border border-[#E2E8F0] flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-[#059669]">TAHAP 01</span>
+                    <h3 class="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#0F172A] text-lg mt-1 mb-2">Pre-Wash &amp; High Pressure Clean</h3>
+                    <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        Pembersihan sisa endapan lemak dan tanah pada kabel spiral baja Ridgid menggunakan semprotan jet air bertekanan pasca pengerjaan.
+                    </p>
                 </div>
-                <h3 class="font-bold text-slate-900 text-lg mb-2 font-['Plus_Jakarta_Sans',sans-serif]">Pre-Wash &amp; High Pressure Clean</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Pembersihan sisa endapan lemak dan tanah pada kabel spiral baja Ridgid menggunakan semprotan jet air bertekanan pasca pengerjaan di workshop pusat.
-                </p>
-                <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-emerald-600 flex items-center gap-1.5">
-                    <span>✓ Tahap 1 Workshop Clearance</span>
-                </div>
+                <div class="mt-5 pt-3 border-t border-[#E2E8F0] text-xs font-semibold text-[#059669]">Workshop Clearance</div>
             </div>
 
-            {{-- Step 2 --}}
-            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-lg shadow-slate-200/50 hover:border-[#169F81]/40 transition-all duration-300 relative group">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#0A2E78] to-blue-600 text-white font-extrabold text-xl flex items-center justify-center shadow-lg shadow-blue-500/30 mb-6 group-hover:scale-110 transition-transform">
-                    02
+            <div class="bg-[#F8FAFC] p-6 sm:p-7 rounded-xl border border-[#E2E8F0] flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-[#059669]">TAHAP 02</span>
+                    <h3 class="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#0F172A] text-lg mt-1 mb-2">Desinfeksi Cairan Antiseptik</h3>
+                    <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        Pembilasan kabel spiral dengan cairan antiseptik ramah lingkungan untuk membasmi bakteri dan bau tidak sedap sebelum masuk area bersih.
+                    </p>
                 </div>
-                <h3 class="font-bold text-slate-900 text-lg mb-2 font-['Plus_Jakarta_Sans',sans-serif]">Desinfeksi Cairan Antiseptik</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Perendaman dan pembilasan kabel spiral dengan cairan antiseptik ramah lingkungan untuk membasmi kuman, bakteri e-coli, dan bau tidak sedap secara tuntas.
-                </p>
-                <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-blue-600 flex items-center gap-1.5">
-                    <span>✓ Tahap 2 Sterilisasi Kuman</span>
-                </div>
+                <div class="mt-5 pt-3 border-t border-[#E2E8F0] text-xs font-semibold text-[#059669]">Sterilisasi Kuman</div>
             </div>
 
-            {{-- Step 3 --}}
-            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-lg shadow-slate-200/50 hover:border-[#169F81]/40 transition-all duration-300 relative group">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-400 text-white font-extrabold text-xl flex items-center justify-center shadow-lg shadow-amber-500/30 mb-6 group-hover:scale-110 transition-transform">
-                    03
+            <div class="bg-[#F8FAFC] p-6 sm:p-7 rounded-xl border border-[#E2E8F0] flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-[#059669]">TAHAP 03</span>
+                    <h3 class="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#0F172A] text-lg mt-1 mb-2">Storage &amp; Sealed Box Container</h3>
+                    <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        Penyimpanan mesin dan aksesori nozzle ke dalam wadah box tertutup agar tetap bersih hingga siap dipakai di lokasi berikutnya.
+                    </p>
                 </div>
-                <h3 class="font-bold text-slate-900 text-lg mb-2 font-['Plus_Jakarta_Sans',sans-serif]">Storage &amp; Sealed Box Container</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Penyimpanan mesin dan aksesori nozzle ke dalam wadah box tertutup rapat agar siap digunakan dengan kondisi 100% higienis di lokasi konsumen berikutnya.
-                </p>
-                <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-amber-600 flex items-center gap-1.5">
-                    <span>✓ Tahap 3 Ready for Site Dispatch</span>
-                </div>
+                <div class="mt-5 pt-3 border-t border-[#E2E8F0] text-xs font-semibold text-[#059669]">Ready for Site Dispatch</div>
             </div>
         </div>
     </div>
 </section>
 
-{{-- 4. SEKSI BARU: TABEL KOMPARASI (ROOTERA K3 vs TUKANG PIPA TRADISIONAL) --}}
-<section class="py-16 sm:py-24 bg-white">
+{{-- 4. TABEL KOMPARASI --}}
+<section class="py-12 sm:py-16 bg-[#F8FAFC] border-b border-[#E2E8F0]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="text-[#169F81] font-bold text-xs tracking-widest uppercase bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200/80">Standar Kerja Berbeda</span>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3 font-['Plus_Jakarta_Sans',sans-serif]">
+        <div class="max-w-3xl mb-8">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#059669]">Standar Kerja Berbeda</p>
+            <h2 class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1 tracking-tight">
                 Komparasi Standar K3 Rootera vs Jasa Konvensional
             </h2>
-            <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
-                Mengapa memilih Rootera Plumbing memberikan ketenangan pikiran total untuk properti hunian dan komersial Anda.
-            </p>
         </div>
 
-        {{-- Comparison Table Card --}}
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+        <div class="bg-[#FFFFFF] rounded-xl border border-[#E2E8F0] overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse min-w-[640px]">
                     <thead>
-                        <tr class="bg-slate-900 text-white">
-                            <th class="py-5 px-6 font-bold text-sm sm:text-base w-1/3 font-['Plus_Jakarta_Sans',sans-serif]">Aspek Penanganan</th>
-                            <th class="py-5 px-6 font-bold text-sm sm:text-base w-1/3 bg-[#169F81] text-white font-['Plus_Jakarta_Sans',sans-serif]">
-                                <div class="flex items-center gap-2">
-                                    <span>🛡️ Rootera Plumbing (SOP K3)</span>
-                                </div>
-                            </th>
-                            <th class="py-5 px-6 font-bold text-sm sm:text-base w-1/3 bg-slate-800 text-slate-300 font-['Plus_Jakarta_Sans',sans-serif]">Jasa Konvensional / Tradisional</th>
+                        <tr class="bg-[#0F172A] text-white text-xs sm:text-sm">
+                            <th class="py-4 px-5 font-bold w-1/3">Aspek Penanganan</th>
+                            <th class="py-4 px-5 font-bold w-1/3 bg-[#059669] text-white">Rootera Plumbing (SOP K3)</th>
+                            <th class="py-4 px-5 font-bold w-1/3 bg-slate-800 text-slate-300">Jasa Konvensional</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-200/80 text-xs sm:text-sm">
-                        {{-- Row 1 --}}
-                        <tr class="hover:bg-slate-50/80 transition-colors">
-                            <td class="py-4 px-6 font-bold text-slate-900">
+                    <tbody class="divide-y divide-[#E2E8F0] text-xs sm:text-sm">
+                        <tr>
+                            <td class="py-4 px-5 font-bold text-[#0F172A]">
                                 <div>Penggunaan Bahan Kimia</div>
-                                <div class="text-[11px] text-slate-500 font-normal mt-0.5">Keamanan struktur pipa PVC &amp; lingkungan</div>
+                                <div class="text-xs text-[#475569] font-normal mt-0.5">Keamanan pipa PVC &amp; lingkungan</div>
                             </td>
-                            <td class="py-4 px-6 bg-emerald-50/60 font-semibold text-emerald-900 border-x border-emerald-100">
-                                <div class="flex items-start gap-2">
-                                    <span class="text-emerald-600 font-bold shrink-0 text-base">✓</span>
-                                    <span><strong>100% Bebas Chemical Korosif</strong><br>Tanpa Soda Api / Asam Sulfat. Menggunakan metode mekanis fleksibel.</span>
-                                </div>
+                            <td class="py-4 px-5 bg-emerald-50/50 font-semibold text-[#0F172A] border-x border-[#E2E8F0]">
+                                <strong>100% Bebas Chemical Korosif</strong> &mdash; Tanpa soda api atau asam pekat, memakai metode mekanis fleksibel.
                             </td>
-                            <td class="py-4 px-6 text-slate-600 bg-slate-50/40">
-                                <div class="flex items-start gap-2">
-                                    <span class="text-rose-500 font-bold shrink-0 text-base">✕</span>
-                                    <span><strong>Sering Menggunakan Soda Api Pekat</strong><br>Berisiko melunakkan &amp; merusak sambungan pipa PVC.</span>
-                                </div>
+                            <td class="py-4 px-5 text-[#475569]">
+                                Sering memakai soda api pekat yang berisiko melunakkan pipa PVC dan melepas lem sambungan.
                             </td>
                         </tr>
-
-                        {{-- Row 2 --}}
-                        <tr class="hover:bg-slate-50/80 transition-colors">
-                            <td class="py-4 px-6 font-bold text-slate-900">
+                        <tr>
+                            <td class="py-4 px-5 font-bold text-[#0F172A]">
                                 <div>Proteksi Lantai &amp; Properti</div>
-                                <div class="text-[11px] text-slate-500 font-normal mt-0.5">Mencegah goresan keramik/marmer</div>
+                                <div class="text-xs text-[#475569] font-normal mt-0.5">Mencegah goresan keramik/marmer</div>
                             </td>
-                            <td class="py-4 px-6 bg-emerald-50/60 font-semibold text-emerald-900 border-x border-emerald-100">
-                                <div class="flex items-start gap-2">
-                                    <span class="text-emerald-600 font-bold shrink-0 text-base">✓</span>
-                                    <span><strong>Proteksi Alur Kerja Presisi</strong><br>Memasang pelindung footwear, matras kerja &amp; terpal pelindung areawas.</span>
-                                </div>
+                            <td class="py-4 px-5 bg-emerald-50/50 font-semibold text-[#0F172A] border-x border-[#E2E8F0]">
+                                <strong>Proteksi Area Kerja</strong> &mdash; Memakai pelindung footwear, matras kerja, dan alas pelindung area basah.
                             </td>
-                            <td class="py-4 px-6 text-slate-600 bg-slate-50/40">
-                                <div class="flex items-start gap-2">
-                                    <span class="text-rose-500 font-bold shrink-0 text-base">✕</span>
-                                    <span><strong>Tanpa Alas Pelindung</strong><br>Berisiko mengotori lantai &amp; menggores marmer/keramik.</span>
-                                </div>
+                            <td class="py-4 px-5 text-[#475569]">
+                                Umumnya tanpa alas pelindung sehingga berisiko mengotori atau menggores lantai.
                             </td>
                         </tr>
-
-                        {{-- Row 3 --}}
-                        <tr class="hover:bg-slate-50/80 transition-colors">
-                            <td class="py-4 px-6 font-bold text-slate-900">
+                        <tr>
+                            <td class="py-4 px-5 font-bold text-[#0F172A]">
                                 <div>Sterilisasi Mesin &amp; Alat</div>
-                                <div class="text-[11px] text-slate-500 font-normal mt-0.5">Pembersihan kabel spiral &amp; nozzle</div>
+                                <div class="text-xs text-[#475569] font-normal mt-0.5">Pembersihan kabel spiral &amp; nozzle</div>
                             </td>
-                            <td class="py-4 px-6 bg-emerald-50/60 font-semibold text-emerald-900 border-x border-emerald-100">
-                                <div class="flex items-start gap-2">
-                                    <span class="text-emerald-600 font-bold shrink-0 text-base">✓</span>
-                                    <span><strong>Desinfeksi 3-Step Berkala</strong><br>Kabel spiral &amp; selang hydro-jetting dicuci antiseptik pasca kerja.</span>
-                                </div>
+                            <td class="py-4 px-5 bg-emerald-50/50 font-semibold text-[#0F172A] border-x border-[#E2E8F0]">
+                                <strong>Desinfeksi 3-Step</strong> &mdash; Kabel spiral dan selang dicuci antiseptik setelah pengerjaan.
                             </td>
-                            <td class="py-4 px-6 text-slate-600 bg-slate-50/40">
-                                <div class="flex items-start gap-2">
-                                    <span class="text-rose-500 font-bold shrink-0 text-base">✕</span>
-                                    <span><strong>Alat Langsung Dipakai antar-Lokasi</strong><br>Berisiko membawa kuman &amp; sisa kotoran lokasi sebelumnya.</span>
-                                </div>
+                            <td class="py-4 px-5 text-[#475569]">
+                                Alat sering langsung dibawa antar lokasi tanpa pembersihan menyeluruh.
                             </td>
                         </tr>
-
-                        {{-- Row 4 --}}
-                        <tr class="hover:bg-slate-50/80 transition-colors">
-                            <td class="py-4 px-6 font-bold text-slate-900">
+                        <tr>
+                            <td class="py-4 px-5 font-bold text-[#0F172A]">
                                 <div>Manajemen Bau &amp; Residu</div>
-                                <div class="text-[11px] text-slate-500 font-normal mt-0.5">Penanganan kebersihan pasca kerja</div>
+                                <div class="text-xs text-[#475569] font-normal mt-0.5">Kebersihan pasca kerja</div>
                             </td>
-                            <td class="py-4 px-6 bg-emerald-50/60 font-semibold text-emerald-900 border-x border-emerald-100">
-                                <div class="flex items-start gap-2">
-                                    <span class="text-emerald-600 font-bold shrink-0 text-base">✓</span>
-                                    <span><strong>Mopping &amp; Sanitasi Karbol</strong><br>Lantai dikeringkan, mengelap cipratan &amp; menyemprotkan pengharum.</span>
-                                </div>
+                            <td class="py-4 px-5 bg-emerald-50/50 font-semibold text-[#0F172A] border-x border-[#E2E8F0]">
+                                <strong>Mopping &amp; Sanitasi</strong> &mdash; Area dikeringkan, sisa kotoran dikemas kantong rapat anti-bocor.
                             </td>
-                            <td class="py-4 px-6 text-slate-600 bg-slate-50/40">
-                                <div class="flex items-start gap-2">
-                                    <span class="text-rose-500 font-bold shrink-0 text-base">✕</span>
-                                    <span><strong>Aroma Bau Dibiarkan Menyengat</strong><br>Sisa genangan air &amp; residu lemak tidak dibersihkan tuntas.</span>
-                                </div>
+                            <td class="py-4 px-5 text-[#475569]">
+                                Residu lemak dan genangan sering tertinggal di sekitar lubang saluran.
                             </td>
                         </tr>
-
-                        {{-- Row 5 --}}
-                        <tr class="hover:bg-slate-50/80 transition-colors">
-                            <td class="py-4 px-6 font-bold text-slate-900">
+                        <tr>
+                            <td class="py-4 px-5 font-bold text-[#0F172A]">
                                 <div>Jaminan &amp; Legitimasi</div>
-                                <div class="text-[11px] text-slate-500 font-normal mt-0.5">Garansi resmi &amp; faktur legalitas</div>
+                                <div class="text-xs text-[#475569] font-normal mt-0.5">Garansi &amp; dokumen B2B</div>
                             </td>
-                            <td class="py-4 px-6 bg-emerald-50/60 font-semibold text-emerald-900 border-x border-emerald-100">
-                                <div class="flex items-start gap-2">
-                                    <span class="text-emerald-600 font-bold shrink-0 text-base">✓</span>
-                                    <span><strong>Garansi Resmi 30 Hari &amp; Invoice PPN</strong><br>Layanan klaim responsif &lt;24 jam via WhatsApp resmi.</span>
-                                </div>
+                            <td class="py-4 px-5 bg-emerald-50/50 font-semibold text-[#0F172A] border-x border-[#E2E8F0]">
+                                <strong>Garansi 30 Hari &amp; Faktur PPN</strong> &mdash; Digital invoice resmi dengan respon klaim &lt;24 jam.
                             </td>
-                            <td class="py-4 px-6 text-slate-600 bg-slate-50/40">
-                                <div class="flex items-start gap-2">
-                                    <span class="text-rose-500 font-bold shrink-0 text-base">✕</span>
-                                    <span><strong>Tanpa Garansi Resmi Written</strong><br>Bila mampet kembali dalam beberapa hari harus bayar ulang.</span>
-                                </div>
+                            <td class="py-4 px-5 text-[#475569]">
+                                Umumnya tanpa jaminan tertulis resmi dan tanpa faktur perusahaan.
                             </td>
                         </tr>
                     </tbody>
@@ -423,184 +300,119 @@ $schemaData = [
     </div>
 </section>
 
-{{-- 5. SEKSI BARU: PROTOKOL AREA HIGIENIS KHUSUS (RESTO, RUMAH SAKIT & PABRIK) --}}
-<section class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/80">
+{{-- 5. PROTOKOL SEKTOR SPESIFIK --}}
+<section class="py-12 sm:py-16 bg-[#FFFFFF] border-b border-[#E2E8F0]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="text-[#169F81] font-bold text-xs tracking-widest uppercase bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-sm">Sektor Spesifik</span>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3 font-['Plus_Jakarta_Sans',sans-serif]">
-                Protokol Sanitasi Khusus Berdasarkan Sektor Properti
+        <div class="max-w-3xl mb-10">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#059669]">Sektor Spesifik</p>
+            <h2 class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1 tracking-tight">
+                Protokol Sanitasi Berdasarkan Sektor Properti
             </h2>
-            <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
-                Setiap tipe bangunan memiliki karakteristik dan sensitivitas berbeda. Teknisi Rootera menerapkan penanganan K3 yang disesuaikan khusus:
-            </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {{-- Card 1: F&B & Restoran --}}
-            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-[#F8FAFC] p-6 sm:p-7 rounded-xl border border-[#E2E8F0] flex flex-col justify-between">
                 <div>
-                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        🍽️
-                    </div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 px-3 py-1 rounded-full border border-amber-200">F&amp;B &amp; Restoran</span>
-                    <h3 class="font-bold text-slate-900 text-xl mt-3 mb-3 font-['Plus_Jakarta_Sans',sans-serif]">Dapur Resto &amp; Grease Trap</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Prosedur pengurasan grease trap tanpa kontaminasi area penyajian makanan &amp; tanpa aroma residu minyak. Didukung opsi pengerjaan shift malam.
+                    <span class="text-[11px] font-bold uppercase tracking-wider bg-white text-[#0F172A] px-2.5 py-0.5 rounded border border-[#E2E8F0]">F&amp;B &amp; Restoran</span>
+                    <h3 class="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#0F172A] text-lg mt-3 mb-2">Dapur Resto &amp; Grease Trap</h3>
+                    <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        Pembersihan grease trap tanpa kontaminasi area penyajian makanan dan tanpa aroma minyak menyengat. Didukung opsi pengerjaan shift malam.
                     </p>
                 </div>
-                <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-slate-700">
-                    <span class="text-emerald-600">✓</span> Higienis Standar BPOM &amp; Food Grade
-                </div>
+                <div class="mt-5 pt-3 border-t border-[#E2E8F0] text-xs font-semibold text-[#059669]">Standar Food-Area Hygiene</div>
             </div>
 
-            {{-- Card 2: Hunian & Apartemen --}}
-            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+            <div class="bg-[#F8FAFC] p-6 sm:p-7 rounded-xl border border-[#E2E8F0] flex flex-col justify-between">
                 <div>
-                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-[#169F81] flex items-center justify-center font-bold text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        🏠
-                    </div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full border border-emerald-200">Hunian &amp; High-Rise</span>
-                    <h3 class="font-bold text-slate-900 text-xl mt-3 mb-3 font-['Plus_Jakarta_Sans',sans-serif]">Hunian &amp; Apartemen Eksklusif</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Penggunaan matras protective sheet di bawah wastafel/lantai agar tidak mencoreng keramik/marmer. Metode mesin spiral fleksibel tanpa bising.
+                    <span class="text-[11px] font-bold uppercase tracking-wider bg-white text-[#0F172A] px-2.5 py-0.5 rounded border border-[#E2E8F0]">Hunian &amp; High-Rise</span>
+                    <h3 class="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#0F172A] text-lg mt-3 mb-2">Rumah &amp; Apartemen</h3>
+                    <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        Pemakaian matras protective sheet di bawah wastafel dan lantai agar tidak menggores keramik atau marmer, menggunakan mesin spiral fleksibel.
                     </p>
                 </div>
-                <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-slate-700">
-                    <span class="text-emerald-600">✓</span> Proteksi Estetika Flooring 100%
-                </div>
+                <div class="mt-5 pt-3 border-t border-[#E2E8F0] text-xs font-semibold text-[#059669]">Proteksi Permukaan Lantai</div>
             </div>
 
-            {{-- Card 3: Fasilitas Medis & Industri --}}
-            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+            <div class="bg-[#F8FAFC] p-6 sm:p-7 rounded-xl border border-[#E2E8F0] flex flex-col justify-between">
                 <div>
-                    <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        🏥
-                    </div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider bg-blue-50 text-blue-800 px-3 py-1 rounded-full border border-blue-200">Medis &amp; Industri</span>
-                    <h3 class="font-bold text-slate-900 text-xl mt-3 mb-3 font-['Plus_Jakarta_Sans',sans-serif]">Rumah Sakit &amp; Kawasan Pabrik</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Penanganan limbah cair non-infeksius &amp; drainase medis dengan SOP higienis steril. Perlengkapan respirator APD &amp; kepatuhan regulasi lingkungan.
+                    <span class="text-[11px] font-bold uppercase tracking-wider bg-white text-[#0F172A] px-2.5 py-0.5 rounded border border-[#E2E8F0]">Medis &amp; Industri</span>
+                    <h3 class="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#0F172A] text-lg mt-3 mb-2">Fasilitas Kesehatan &amp; Pabrik</h3>
+                    <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        Penanganan drainase non-infeksius dan jalur limbah pabrik dengan SOP steril, respirator APD, serta kepatuhan aturan keselamatan kerja gedung.
                     </p>
                 </div>
-                <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-slate-700">
-                    <span class="text-emerald-600">✓</span> Kepatuhan Regulasi K3 Medis
-                </div>
+                <div class="mt-5 pt-3 border-t border-[#E2E8F0] text-xs font-semibold text-[#059669]">Kepatuhan Regulasi K3</div>
             </div>
         </div>
     </div>
 </section>
 
-{{-- 6. SEKSI BARU: POST-WORK QUALITY & HYGIENE CHECKLIST --}}
-<section class="py-16 sm:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl mx-auto bg-gradient-to-br from-slate-900 via-[#0B2545] to-slate-900 rounded-3xl p-8 sm:p-12 text-white shadow-2xl border border-slate-800 relative overflow-hidden">
-            <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-[#169F81]/10 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-700/80">
+{{-- 6. QUALITY CHECKLIST & CTA --}}
+<section class="py-12 sm:py-16 bg-[#F8FAFC]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="bg-[#FFFFFF] rounded-xl p-6 sm:p-10 border border-[#E2E8F0]">
+            <div class="mb-8 pb-5 border-b border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">Quality Assurance Sheet</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2 font-['Plus_Jakarta_Sans',sans-serif]">
+                    <p class="text-xs font-bold uppercase tracking-wider text-[#059669]">Quality Assurance Sheet</p>
+                    <h2 class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">
                         5-Point Checklist Verifikasi Pasca Kerja
                     </h2>
                 </div>
-                <div class="shrink-0 bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10 text-xs text-emerald-300 font-semibold flex items-center gap-2">
-                    <span>📋 Inspection Standard Rootera</span>
-                </div>
+                <span class="text-xs font-semibold bg-[#F8FAFC] text-[#0F172A] px-3 py-1.5 rounded border border-[#E2E8F0] self-start sm:self-center">Inspection Standard Rootera</span>
             </div>
 
             <div class="space-y-4">
-                {{-- Checklist Item 1 --}}
-                <div class="flex items-start gap-4 p-4 bg-white/5 rounded-2xl border border-white/10 hover:border-emerald-400/40 transition-colors">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-extrabold flex items-center justify-center shrink-0 text-sm">
-                        ✓
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-white text-base font-['Plus_Jakarta_Sans',sans-serif]">01. Tes Alir Debit Air Maksimal (Drain Flow Test)</h3>
-                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed">
-                            Pengujian alur pembuangan air secara berulang dengan volume tinggi untuk memastikan alur pipa lancar 100% tanpa adanya genangan tersisa.
-                        </p>
-                    </div>
+                <div class="p-4 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+                    <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">01. Tes Alir Debit Air Maksimal (Drain Flow Test)</h3>
+                    <p class="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
+                        Pengujian pembuangan air berulang dengan volume tinggi di hadapan pelanggan untuk memastikan aliran lancar tanpa genangan.
+                    </p>
                 </div>
-
-                {{-- Checklist Item 2 --}}
-                <div class="flex items-start gap-4 p-4 bg-white/5 rounded-2xl border border-white/10 hover:border-emerald-400/40 transition-colors">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-extrabold flex items-center justify-center shrink-0 text-sm">
-                        ✓
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-white text-base font-['Plus_Jakarta_Sans',sans-serif]">02. Pembersihan &amp; Sanitasi Area Kerja (Mopping &amp; Wiping)</h3>
-                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed">
-                            Teknisi mengelap cipratan air di sekitar area washbasin/floor drain dan mengepel lantai kerja agar kembali bersih &amp; kering.
-                        </p>
-                    </div>
+                <div class="p-4 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+                    <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">02. Pembersihan &amp; Sanitasi Area Kerja</h3>
+                    <p class="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
+                        Teknisi membersihkan cipratan air di sekitar washbasin atau floor drain dan mengepel area kerja agar kembali bersih dan kering.
+                    </p>
                 </div>
-
-                {{-- Checklist Item 3 --}}
-                <div class="flex items-start gap-4 p-4 bg-white/5 rounded-2xl border border-white/10 hover:border-emerald-400/40 transition-colors">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-extrabold flex items-center justify-center shrink-0 text-sm">
-                        ✓
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-white text-base font-['Plus_Jakarta_Sans',sans-serif]">03. Pembilasan Pipa &amp; Netralisir Bau Alami</h3>
-                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed">
-                            Pemberian cairan karbol antiseptik penghilang aroma tak sedap di sekitar saluran pembuangan agar ruangan beraroma segar.
-                        </p>
-                    </div>
+                <div class="p-4 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+                    <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">03. Pembilasan Pipa &amp; Netralisir Bau</h3>
+                    <p class="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
+                        Pembilasan saluran dengan cairan karbol antiseptik di sekitar mulut pipa agar bau limbah tidak tertinggal.
+                    </p>
                 </div>
-
-                {{-- Checklist Item 4 --}}
-                <div class="flex items-start gap-4 p-4 bg-white/5 rounded-2xl border border-white/10 hover:border-emerald-400/40 transition-colors">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-extrabold flex items-center justify-center shrink-0 text-sm">
-                        ✓
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-white text-base font-['Plus_Jakarta_Sans',sans-serif]">04. Pengemasan Limbah Kantong Anti-Bocor</h3>
-                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed">
-                            Seluruh sisa endapan kerak/lumpur yang terangkat dikemas rapat ke dalam wadah plastik khusus anti-bocor untuk dibuang dengan aman.
-                        </p>
-                    </div>
+                <div class="p-4 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+                    <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">04. Pengemasan Residu Kantong Anti-Bocor</h3>
+                    <p class="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
+                        Sisa endapan kerak atau lemak yang terangkat dikemas rapat dalam wadah plastik anti-bocor.
+                    </p>
                 </div>
-
-                {{-- Checklist Item 5 --}}
-                <div class="flex items-start gap-4 p-4 bg-white/5 rounded-2xl border border-white/10 hover:border-emerald-400/40 transition-colors">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-extrabold flex items-center justify-center shrink-0 text-sm">
-                        ✓
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-white text-base font-['Plus_Jakarta_Sans',sans-serif]">05. Serah Terima Garansi 30 Hari &amp; Digital Invoice</h3>
-                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed">
-                            Penyerahan bukti garansi pengerjaan 30 hari serta faktur digital invoice resmi yang terkonfirmasi ke WhatsApp pemesan.
-                        </p>
-                    </div>
+                <div class="p-4 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+                    <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">05. Serah Terima Digital Invoice &amp; Garansi 30 Hari</h3>
+                    <p class="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
+                        Penerbitan bukti faktur digital resmi yang terkirim ke WhatsApp pelanggan sebagai dasar garansi pelancaran 30 hari.
+                    </p>
                 </div>
             </div>
         </div>
-    </div>
-</section>
 
-{{-- 7. CALL TO ACTION (CTA) BANNER TERINTEGRASI --}}
-<section class="py-16 bg-gradient-to-r from-[#0A2E78] via-[#0B2545] to-[#0A2E78] text-white relative overflow-hidden">
-    <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
-        <h2 class="text-2xl sm:text-4xl font-extrabold mb-4 font-['Plus_Jakarta_Sans',sans-serif] leading-tight">
-            Percayakan Sanitasi Pipa Anda pada Teknisi Berstandar K3!
-        </h2>
-        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
-            Teknisi kami siap meluncur dengan perlengkapan APD lengkap, sterilisasi alat desinfeksi, tanpa pembongkaran &amp; jaminan garansi 30 hari.
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera, saya ingin order pelancaran pipa mampet berstandar K3 & higienis') }}" 
-               target="_blank" rel="noopener" 
-               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#169F81] text-white font-bold rounded-2xl shadow-xl shadow-emerald-900/40 hover:bg-emerald-600 transition-all text-sm sm:text-base group">
-                <span>💬 Hubungi Customer Care K3 (WA 24 Jam)</span>
-                <span class="group-hover:translate-x-1 transition-transform">→</span>
-            </a>
-
-            <a href="{{ route('garansi') }}" 
-               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 text-white font-semibold rounded-2xl border border-white/20 hover:bg-white/20 transition-all text-sm sm:text-base">
-                <span>🛡️ Pelajari Ketentuan Garansi 30 Hari</span>
-            </a>
+        <div class="bg-[#0F172A] text-white rounded-xl p-8 sm:p-10 text-center">
+            <h2 class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-bold mb-3">
+                Percayakan Sanitasi Pipa pada Teknisi Berstandar K3
+            </h2>
+            <p class="text-slate-300 text-sm max-w-2xl mx-auto mb-6 leading-relaxed">
+                Teknisi Rootera Plumbing (PT Jawa Jaya Group) siap bertugas dengan perlengkapan APD lengkap, alat tersanitasi, dan metode tanpa bongkar.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera, saya ingin order pelancaran pipa mampet berstandar K3 & higienis') }}"
+                   target="_blank" rel="noopener"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#059669] hover:bg-[#047857] text-white font-semibold rounded-lg transition-colors text-sm min-h-[44px]">
+                    <span>Hubungi Customer Care (WA 24 Jam)</span>
+                </a>
+                <a href="{{ route('garansi') }}"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-lg border border-slate-700 transition-colors text-sm min-h-[44px]">
+                    <span>Pelajari Ketentuan Garansi</span>
+                </a>
+            </div>
         </div>
     </div>
 </section>

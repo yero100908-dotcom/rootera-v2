@@ -1,194 +1,196 @@
 @extends('layouts.app')
 
-@section('schema-markup')
-<?php
-$techItemList = [];
-if (isset($technologies) && $technologies->isNotEmpty()) {
-    foreach ($technologies as $index => $tech) {
-        $techItemList[] = [
-            '@type' => 'ListItem',
-            'position' => $index + 1,
-            'url' => url('/peralatan-teknologi/' . $tech->slug),
-            'name' => $tech->tool_name,
-            'description' => $tech->main_advantage ?? $tech->description
-        ];
-    }
-}
+@section('meta_title', $seo['title'])
+@section('meta_description', $seo['description'])
+@section('canonical', $seo['canonical'])
+@section('og_image', $seo['og_image'])
 
-$schemaData = [
+@section('schema-markup')
+@php
+$equipmentSchema = [
     '@context' => 'https://schema.org',
-    '@graph' => [
-        [
-            '@type' => 'WebPage',
-            '@id' => url('/tentang-kami/peralatan-teknologi') . '#webpage',
-            'url' => url('/tentang-kami/peralatan-teknologi'),
-            'name' => $seo['title'] ?? 'Armada Mesin Rooter & Hydro Jetting Modern | Rootera',
-            'description' => $seo['description'] ?? '',
-            'breadcrumb' => [
-                '@type' => 'BreadcrumbList',
-                'itemListElement' => [
-                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => url('/')],
-                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Tentang Kami', 'item' => url('/tentang-kami')],
-                    ['@type' => 'ListItem', 'position' => 3, 'name' => 'Peralatan & Teknologi', 'item' => url('/tentang-kami/peralatan-teknologi')]
-                ]
-            ]
-        ],
-        [
-            '@type' => 'ItemList',
-            'name' => 'Daftar Armada Mesin & Alat Pelancar Pipa Rootera Plumbing',
-            'itemListElement' => $techItemList
-        ],
-        [
-            '@type' => 'FAQPage',
-            'mainEntity' => [
-                [
-                    '@type' => 'Question',
-                    'name' => 'Apakah Kabel Spiral Mesin Ridgid Berisiko Merusak Pipa PVC?',
-                    'acceptedAnswer' => [
-                        '@type' => 'Answer',
-                        'text' => 'Tidak. Kabel spiral baja fleksibel kami dirancang khusus meliuk mengikuti lekukan pipa tanpa merusak atau mengikis lapisan dinding pipa PVC rumah tangga maupun pipa industri.'
-                    ]
-                ],
-                [
-                    '@type' => 'Question',
-                    'name' => 'Kapan Hydro Jetting Diperlukan?',
-                    'acceptedAnswer' => [
-                        '@type' => 'Answer',
-                        'text' => 'Hydro Jetting (tekanan air hingga 300 Bar) digunakan pada kasus lemak jenuh mengeras di restoran, sedimen pasir/lumpur padat, serta pipa pembuangan diameter besar (4-12 inci) agar bersih 100% seperti pipa baru.'
-                    ]
-                ]
-            ]
-        ]
-    ]
+    '@type' => 'WebPage',
+    '@id' => url('/tentang-kami/peralatan-teknologi') . '#webpage',
+    'url' => url('/tentang-kami/peralatan-teknologi'),
+    'name' => $seo['title'],
+    'description' => $seo['description'],
+    'mainEntity' => [
+        '@type' => 'ItemList',
+        'name' => 'Armada Teknologi Pelancaran Saluran Rootera Plumbing',
+        'numberOfItems' => count($technologies ?? []),
+        'itemListElement' => collect($technologies ?? [])->values()->map(function($t, $idx) {
+            return [
+                '@type' => 'ListItem',
+                'position' => $idx + 1,
+                'name' => $t->tool_name,
+                'url' => route('technologies.show', $t->slug),
+            ];
+        })->all(),
+    ],
 ];
-?>
-<script type="application/ld+json">
-{!! json_encode($schemaData, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
-</script>
+
+$equipmentFaqs = [
+    '@context' => 'https://schema.org',
+    '@type' => 'FAQPage',
+    'mainEntity' => [
+        [
+            '@type' => 'Question',
+            'name' => 'Apakah kabel spiral mesin Ridgid merusak pipa PVC rumah?',
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => 'Tidak. Kabel spiral baja fleksibel mesin Ridgid dirancang mengikuti lekukan P-trap atau L-elbow pipa tanpa mengikis dinding pipa PVC maupun merusak sambungan lem.',
+            ],
+        ],
+        [
+            '@type' => 'Question',
+            'name' => 'Berapa kekuatan semprotan mesin Hydro Jetting Rootera Plumbing?',
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => 'Mesin Hydro Jetting kami memiliki tekanan air berdaya tinggi hingga 300 Bar (4.350 PSI) untuk menghancurkan gumpalan lemak mengeras dan kerak semen pada pipa komersial.',
+            ],
+        ],
+    ],
+];
+
+$equipmentBreadcrumbs = [
+    '@context' => 'https://schema.org',
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => url('/')],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Tentang Kami', 'item' => url('/tentang-kami')],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => 'Peralatan & Teknologi', 'item' => url('/tentang-kami/peralatan-teknologi')],
+    ],
+];
+@endphp
+<script type="application/ld+json">{!! json_encode($equipmentSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($equipmentFaqs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($equipmentBreadcrumbs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('content')
-{{-- Hero Section --}}
-<div class="relative bg-gradient-to-b from-slate-900 via-[#070F1E] to-slate-900 text-white pt-20 pb-16 sm:pt-24 sm:pb-20 overflow-hidden border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <nav class="flex justify-center items-center gap-2 text-xs sm:text-sm text-slate-300 mb-6 font-medium" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}" class="hover:text-emerald-400 transition-colors">Beranda</a>
-            <span class="text-slate-500">/</span>
-            <a href="{{ route('tentang-kami') }}" class="hover:text-emerald-400 transition-colors">Tentang Kami</a>
-            <span class="text-slate-500">/</span>
-            <span class="text-emerald-400 font-semibold">Peralatan &amp; Teknologi</span>
+{{-- 1. HERO HEADER --}}
+<section class="bg-[#FFFFFF] border-b border-[#E2E8F0] pt-10 pb-12 sm:pt-14 sm:pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex items-center gap-2 text-xs text-[#475569] mb-5 font-medium" aria-label="Breadcrumb">
+            <a href="{{ route('home') }}" class="hover:text-[#059669] transition-colors">Beranda</a>
+            <span class="text-[#94A3B8]">/</span>
+            <a href="{{ route('tentang-kami') }}" class="hover:text-[#059669] transition-colors">Tentang Kami</a>
+            <span class="text-[#94A3B8]">/</span>
+            <span class="text-[#0F172A] font-semibold">Peralatan &amp; Teknologi</span>
         </nav>
 
-        <div class="text-center max-w-3xl mx-auto">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 mb-4 backdrop-blur-md">
-                🛠️ STANDAR INTERNASIONAL TANPA BONGKAR
-            </span>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-5 font-['Plus_Jakarta_Sans',sans-serif] leading-tight">
-                Armada Mesin Rooter &amp; <span class="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">Hydro Jetting Modern</span>
+        <div class="max-w-3xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#059669] mb-3">
+                Armada Mesin Modern Standar Industri
+            </p>
+            <h1 class="font-['Plus_Jakarta_Sans',sans-serif] text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-[1.15] mb-4">
+                Teknologi &amp; Armada Pembersihan Saluran Tanpa Bongkar
             </h1>
-            <p class="text-slate-300 text-xs sm:text-base leading-relaxed max-w-2xl mx-auto">
-                Katalog spesifikasi resmi teknologi pelancaran pipa tersumbat berstandar internasional yang aman bagi saluran PVC, cast iron, dan struktur semen properti Anda.
+            <p class="text-base sm:text-lg text-[#475569] leading-relaxed">
+                Rootera Plumbing (PT Jawa Jaya Group) memadukan mesin spiral elektrik RIDGID, Hydro-Jetting 300 Bar, dan kamera inspeksi CCTV pipa untuk menangani sumbatan secara presisi tanpa membongkar lantai bangunan Anda.
             </p>
         </div>
     </div>
-</div>
+</section>
 
-<section class="py-12 sm:py-16 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {{-- Section 1: Technical Specs Comparison Table --}}
-        <div class="mb-14 sm:mb-20">
-            <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
-                <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">Tabel Komparasi Teknis</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans',sans-serif] mt-1">Spesifikasi Teknis Peralatan Rootera</h2>
+<section class="py-12 sm:py-16 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        {{-- 2. TABEL KOMPARASI --}}
+        <div>
+            <div class="mb-6">
+                <p class="text-xs font-bold uppercase tracking-wider text-[#059669]">Perbandingan Spesifikasi</p>
+                <h2 class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight mt-1">
+                    Matriks Kapasitas Armada Mesin Rootera
+                </h2>
+                <p class="text-sm text-[#475569] mt-1">Panduan teknis pemilihan alat berdasarkan diameter pipa dan tingkat sumbatan.</p>
             </div>
 
-            {{-- Mobile Swipe Indicator Banner --}}
-            <div class="block md:hidden mb-3 text-center">
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
-                    <span>←</span> Geser tabel untuk melihat spesifikasi lengkap <span>→</span>
-                </span>
-            </div>
-
-            {{-- Responsive Table Container with Horizontal Scroll --}}
-            <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs bg-white">
-                <table class="w-full text-left text-xs sm:text-sm text-slate-700 border-collapse min-w-[700px]">
-                    <thead class="bg-slate-900 text-white font-bold uppercase text-[11px] tracking-wider">
-                        <tr>
-                            <th class="p-4 sticky left-0 bg-slate-900 z-10 shadow-xs min-w-[180px]">Jenis Peralatan</th>
-                            <th class="p-4 min-w-[150px]">Tipe &amp; Brand</th>
-                            <th class="p-4 min-w-[200px]">Spesifikasi Utama</th>
-                            <th class="p-4 min-w-[180px]">Peruntukan Utama</th>
-                            <th class="p-4 min-w-[220px]">Keunggulan Utama</th>
-                            <th class="p-4 text-center min-w-[100px]">Detail</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200">
-                        @forelse($technologies as $tech)
-                        <tr class="hover:bg-slate-50/80 transition-colors">
-                            <td class="p-4 font-bold text-slate-900 sticky left-0 bg-white shadow-xs z-10">
-                                <a href="{{ route('technologies.show', $tech->slug) }}" class="hover:text-emerald-600 flex items-center gap-2">
-                                    <span>🛠️</span> {{ $tech->tool_name }}
-                                </a>
-                            </td>
-                            <td class="p-4 font-semibold text-emerald-700">{{ $tech->type_brand ?? '-' }}</td>
-                            <td class="p-4">{{ $tech->main_spec ?? '-' }}</td>
-                            <td class="p-4">{{ $tech->pipe_target ?? '-' }}</td>
-                            <td class="p-4 text-emerald-700 font-semibold">{{ $tech->main_advantage ?? '-' }}</td>
-                            <td class="p-4 text-center">
-                                <a href="{{ route('technologies.show', $tech->slug) }}" class="inline-flex items-center text-xs font-bold text-emerald-600 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-md transition-colors">
-                                    Lihat →
-                                </a>
-                            </td>
-                        </tr>
-                        @empty
-                        <tr>
-                            <td colspan="6" class="p-8 text-center text-slate-400 font-medium">Belum ada data spesifikasi peralatan terdaftar.</td>
-                        </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+            <div class="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[640px]">
+                        <thead>
+                            <tr class="bg-[#0F172A] text-white text-xs sm:text-sm">
+                                <th class="p-4 font-bold">Nama Unit / Mesin</th>
+                                <th class="p-4 font-bold">Tekanan / Kapasitas</th>
+                                <th class="p-4 font-bold">Peruntukan Pipa</th>
+                                <th class="p-4 font-bold">Fungsi Utama</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-[#E2E8F0] text-xs sm:text-sm text-[#475569]">
+                            @foreach($technologies as $tech)
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="p-4 font-bold text-[#0F172A]">
+                                    <a href="{{ route('technologies.show', $tech->slug) }}" class="hover:text-[#059669] transition-colors">
+                                        {{ $tech->tool_name }}
+                                    </a>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-2.5 py-1 rounded bg-[#F8FAFC] text-[#059669] font-semibold text-xs border border-[#E2E8F0]">
+                                        {{ $tech->power_rating ?? 'Standar Industri' }}
+                                    </span>
+                                </td>
+                                <td class="p-4">{{ $tech->pipe_target ?? '-' }}</td>
+                                <td class="p-4">{{ $tech->main_advantage ?? '-' }}</td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
-        {{-- Section 2: Equipment Showcase Grid Cards --}}
+        {{-- 3. KATALOG PERALATAN --}}
         <div>
-            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-                <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">Katalog Armada Mesin</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans',sans-serif] mt-1">Armada Alat Resmi Rootera Plumbing</h2>
+            <div class="mb-6">
+                <p class="text-xs font-bold uppercase tracking-wider text-[#059669]">Katalog Armada</p>
+                <h2 class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight mt-1">
+                    Daftar Mesin &amp; Alat Diagnostik Rootera
+                </h2>
+                <p class="text-sm text-[#475569] mt-1">Pilih unit untuk melihat rincian spesifikasi teknis dan peruntukan lokasi.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($technologies as $tech)
-                <div class="group bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
-                    {{-- Image Container --}}
-                    <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
-                        <img src="{{ $tech->image_url }}" alt="{{ $tech->tool_name }} - Rootera Plumbing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" width="400" height="300">
-                        <div class="absolute top-3 left-3 z-10">
-                            <span class="bg-emerald-600/95 backdrop-blur-md text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full shadow-xs uppercase">
-                                ✓ {{ $tech->badge_text ?? 'ALAT RESMI' }}
-                            </span>
-                        </div>
+                <div class="bg-[#FFFFFF] rounded-xl border border-[#E2E8F0] hover:border-[#059669] transition-colors flex flex-col justify-between overflow-hidden">
+                    <div class="aspect-[4/3] bg-slate-100 overflow-hidden border-b border-[#E2E8F0]">
+                        <img src="{{ $tech->image_url }}"
+                             alt="{{ $tech->tool_name }} - Rootera Plumbing"
+                             class="w-full h-full object-cover"
+                             loading="lazy"
+                             decoding="async"
+                             width="400"
+                             height="300">
                     </div>
 
-                    {{-- Content --}}
-                    <div class="p-5 sm:p-6 flex flex-col flex-grow justify-between">
+                    <div class="p-6 flex flex-col flex-grow justify-between">
                         <div>
-                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-emerald-600 transition-colors mb-2 font-['Plus_Jakarta_Sans',sans-serif] line-clamp-2">
-                                <a href="{{ route('technologies.show', $tech->slug) }}">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                @if($tech->power_rating)
+                                <span class="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-[#F8FAFC] text-[#059669] border border-[#E2E8F0]">
+                                    {{ $tech->power_rating }}
+                                </span>
+                                @endif
+                                @if($tech->pipe_target)
+                                <span class="px-2.5 py-0.5 rounded text-[11px] font-medium bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0]">
+                                    {{ $tech->pipe_target }}
+                                </span>
+                                @endif
+                            </div>
+
+                            <h3 class="font-['Plus_Jakarta_Sans',sans-serif] text-lg font-bold text-[#0F172A] mb-2">
+                                <a href="{{ route('technologies.show', $tech->slug) }}" class="hover:text-[#059669] transition-colors">
                                     {{ $tech->tool_name }}
                                 </a>
                             </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
+                            <p class="text-xs sm:text-sm text-[#475569] leading-relaxed mb-4 line-clamp-3">
                                 {{ $tech->description ?? ($tech->main_advantage ?? 'Peralatan modern pelancar saluran mampet presisi.') }}
                             </p>
                         </div>
 
-                        {{-- Action Link --}}
-                        <div class="pt-4 border-t border-slate-100 mt-auto">
-                            <a href="{{ route('technologies.show', $tech->slug) }}" class="inline-flex items-center justify-between w-full text-xs font-bold text-emerald-600 hover:text-emerald-800 transition-colors group-hover:translate-x-0.5">
-                                <span>Pelajari Spesifikasi &amp; Cara Kerja</span>
-                                <span class="text-sm">→</span>
+                        <div class="pt-4 border-t border-[#E2E8F0] mt-auto">
+                            <a href="{{ route('technologies.show', $tech->slug) }}" class="inline-flex items-center justify-between w-full text-xs sm:text-sm font-semibold text-[#059669] hover:text-[#047857]">
+                                <span>Spesifikasi &amp; Cara Kerja</span>
+                                <span>&rarr;</span>
                             </a>
                         </div>
                     </div>
@@ -196,26 +198,27 @@ $schemaData = [
                 @endforeach
             </div>
         </div>
-
     </div>
 </section>
 
-{{-- Section 3: FAQ Peralatan --}}
-<section class="py-12 sm:py-16 bg-slate-50 border-t border-slate-200">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-8 sm:mb-10">
-            <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">Informasi Teknis</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans',sans-serif] mt-1">Keunggulan Metode Mekanis Modern</h2>
-            <p class="text-slate-600 mt-2 text-xs sm:text-sm">Mengapa peralatan modern Rootera jauh lebih unggul dibandingkan metode manual atau cairan kimia korosif.</p>
+{{-- 4. FAQ PERALATAN --}}
+<section class="py-12 sm:py-16 bg-[#FFFFFF]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#059669]">Informasi Teknis</p>
+            <h2 class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight mt-1">
+                Keunggulan Metode Mekanis Modern
+            </h2>
+            <p class="text-sm text-[#475569] mt-1">Perbandingan keamanan peralatan mekanis terhadap bahan kimia korosif.</p>
         </div>
         <div class="space-y-4">
-            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
-                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Apakah Kabel Spiral Mesin Ridgid Berisiko Merusak Pipa PVC?</h3>
-                <p class="text-slate-600 mt-2 text-xs sm:text-sm leading-relaxed">Tidak. Kabel spiral baja fleksibel kami dirancang khusus meliuk mengikuti lekukan pipa tanpa merusak atau mengikis lapisan dinding pipa PVC rumah tangga maupun pipa industri.</p>
+            <div class="bg-[#F8FAFC] p-6 rounded-xl border border-[#E2E8F0]">
+                <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Apakah Kabel Spiral Mesin Ridgid Berisiko Merusak Pipa PVC?</h3>
+                <p class="text-[#475569] mt-2 text-xs sm:text-sm leading-relaxed">Tidak. Kabel spiral baja fleksibel kami dirancang mengikuti lekukan pipa tanpa merusak atau mengikis lapisan dinding pipa PVC rumah tangga maupun pipa industri.</p>
             </div>
-            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
-                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Kapan Hydro Jetting Diperlukan?</h3>
-                <p class="text-slate-600 mt-2 text-xs sm:text-sm leading-relaxed">Hydro Jetting (tekanan air hingga 300 Bar) digunakan pada kasus lemak jenuh mengeras di restoran, sedimen pasir/lumpur padat, serta pipa pembuangan diameter besar (4-12 inci) agar bersih 100% seperti pipa baru.</p>
+            <div class="bg-[#F8FAFC] p-6 rounded-xl border border-[#E2E8F0]">
+                <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Kapan Hydro Jetting Diperlukan?</h3>
+                <p class="text-[#475569] mt-2 text-xs sm:text-sm leading-relaxed">Hydro Jetting (tekanan air hingga 300 Bar) digunakan pada kasus lemak jenuh mengeras di restoran, sedimen pasir atau lumpur padat, serta pipa pembuangan diameter besar (4–12 inci).</p>
             </div>
         </div>
     </div>

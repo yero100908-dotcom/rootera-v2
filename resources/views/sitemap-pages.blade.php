@@ -78,7 +78,7 @@
         <priority>0.80</priority>
     </url>
     <url>
-        <loc>{{ url('/tentang-kami/profil') }}</loc>
+        <loc>{{ url('/profil') }}</loc>
         <changefreq>monthly</changefreq>
         <priority>0.80</priority>
     </url>

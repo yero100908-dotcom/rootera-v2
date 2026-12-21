@@ -1,205 +1,200 @@
 @extends('layouts.app')
 
+@section('meta_title', $seo['title'])
+@section('meta_description', $seo['description'])
+@section('canonical', $seo['canonical'])
+@section('og_image', $seo['og_image'])
+
+@php
+$isCctvTech = \Illuminate\Support\Str::contains(strtolower(($technology->slug ?? '') . ' ' . ($technology->tool_name ?? '')), ['cctv', 'kamera', 'seesnake', 'inspeksi']);
+@endphp
+
 @section('schema-markup')
-<?php
-$techSchema = [
+@php
+$techBreadcrumb = [
     '@context' => 'https://schema.org',
-    '@graph' => [
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => url('/')],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Tentang Kami', 'item' => url('/tentang-kami')],
-                ['@type' => 'ListItem', 'position' => 3, 'name' => 'Peralatan & Teknologi', 'item' => url('/tentang-kami/peralatan-teknologi')],
-                ['@type' => 'ListItem', 'position' => 4, 'name' => $technology->tool_name, 'item' => url('/peralatan-teknologi/' . $technology->slug)]
-            ]
-        ],
-        [
-            '@type' => 'Product',
-            '@id' => url('/peralatan-teknologi/' . $technology->slug) . '#product',
-            'name' => $technology->tool_name,
-            'image' => [$technology->image_url],
-            'description' => $technology->description ?? $technology->main_advantage,
-            'brand' => [
-                '@type' => 'Brand',
-                'name' => $technology->type_brand ?? 'Rootera Plumbing'
-            ],
-            'offers' => [
-                '@type' => 'AggregateOffer',
-                'priceCurrency' => 'IDR',
-                'lowPrice' => '400000',
-                'offerCount' => '1',
-                'priceValidUntil' => '2027-12-31',
-                'seller' => [
-                    '@type' => 'Organization',
-                    'name' => 'Rootera Plumbing'
-                ]
-            ]
-        ],
-        [
-            '@type' => 'FAQPage',
-            'mainEntity' => [
-                [
-                    '@type' => 'Question',
-                    'name' => 'Apakah ' . $technology->tool_name . ' berisiko merusak pipa PVC?',
-                    'acceptedAnswer' => [
-                        '@type' => 'Answer',
-                        'text' => 'Sama sekali tidak. ' . $technology->tool_name . ' bekerja dengan metode mekanis presisi yang dirancang khusus fleksibel meliuk di alur pipa tanpa merusak sambungan PVC atau struktur lantai.'
-                    ]
-                ],
-                [
-                    '@type' => 'Question',
-                    'name' => 'Berapa lama estimasi pengerjaan saluran mampet dengan ' . $technology->tool_name . '?',
-                    'acceptedAnswer' => [
-                        '@type' => 'Answer',
-                        'text' => 'Rata-rata pengerjaan membutuhkan waktu 30 hingga 60 menit tergantung pada tingkat keparahan sumbatan lemak, kerak, atau akar pohon di dalam pipa.'
-                    ]
-                ],
-                [
-                    '@type' => 'Question',
-                    'name' => 'Apakah pengerjaan menggunakan ' . $technology->tool_name . ' disertai garansi resmi?',
-                    'acceptedAnswer' => [
-                        '@type' => 'Answer',
-                        'text' => 'Ya, seluruh pengerjaan oleh teknisi Rootera dilindungi Garansi Tuntas 30 Hari tertulis resmi.'
-                    ]
-                ]
-            ]
-        ]
-    ]
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => url('/')],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Peralatan & Teknologi', 'item' => route('tentang-kami.peralatan-teknologi')],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => $technology->tool_name, 'item' => url()->current()],
+    ],
 ];
-?>
-<script type="application/ld+json">
-{!! json_encode($techSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
-</script>
+
+$techProduct = [
+    '@context' => 'https://schema.org',
+    '@type' => 'Product',
+    'name' => $technology->tool_name . ' - Rootera Plumbing',
+    'image' => [$technology->image_url],
+    'description' => $seo['description'],
+    'brand' => [
+        '@type' => 'Brand',
+        'name' => 'Rootera Plumbing (PT Jawa Jaya Group)',
+    ],
+    'offers' => [
+        '@type' => 'AggregateOffer',
+        'priceCurrency' => 'IDR',
+        'lowPrice' => '300000',
+        'highPrice' => '2500000',
+        'availability' => 'https://schema.org/InStock',
+    ],
+];
+
+$techFaqs = [];
+if (!empty($technology->faqs) && is_array($technology->faqs)) {
+    foreach ($technology->faqs as $f) {
+        if (!empty($f['question']) && !empty($f['answer'])) {
+            $techFaqs[] = [
+                '@type' => 'Question',
+                'name' => $f['question'],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['answer']],
+            ];
+        }
+    }
+}
+if (empty($techFaqs)) {
+    $techFaqs = [
+        [
+            '@type' => 'Question',
+            'name' => 'Apakah ' . $technology->tool_name . ' aman untuk pipa PVC rumah atau bangunan?',
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => 'Ya. ' . $technology->tool_name . ' dioperasikan dengan kontrol teknis tanpa merusak struktur pipa PVC maupun sambungan lantai.',
+            ],
+        ],
+        [
+            '@type' => 'Question',
+            'name' => 'Berapa lama waktu pengerjaan menggunakan ' . $technology->tool_name . '?',
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => 'Rata-rata pengerjaan selesai dalam 30 hingga 60 menit tergantung tingkat keparahan sumbatan atau panjang jalur pipa.',
+            ],
+        ],
+    ];
+}
+$faqSchema = [
+    '@context' => 'https://schema.org',
+    '@type' => 'FAQPage',
+    'mainEntity' => $techFaqs,
+];
+@endphp
+<script type="application/ld+json">{!! json_encode($techBreadcrumb, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($techProduct, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('content')
-{{-- 1. HERO SECTION --}}
-<div class="relative bg-gradient-to-b from-slate-900 via-[#070F1E] to-slate-900 text-white pt-20 pb-16 sm:pt-24 sm:pb-20 border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {{-- Breadcrumb --}}
-        <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-300 mb-6 font-medium" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}" class="hover:text-emerald-400 transition-colors">Beranda</a>
-            <span class="text-slate-500">/</span>
-            <a href="{{ route('tentang-kami') }}" class="hover:text-emerald-400 transition-colors">Tentang Kami</a>
-            <span class="text-slate-500">/</span>
-            <a href="{{ route('tentang-kami.peralatan-teknologi') }}" class="hover:text-emerald-400 transition-colors">Peralatan &amp; Teknologi</a>
-            <span class="text-slate-500">/</span>
-            <span class="text-emerald-400 font-semibold line-clamp-1">{{ $technology->tool_name }}</span>
+{{-- 1. HERO SPLIT VIEW --}}
+<section class="bg-[#FFFFFF] border-b border-[#E2E8F0] pt-10 pb-12 sm:pt-14 sm:pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex items-center gap-2 text-xs text-[#475569] mb-6 font-medium" aria-label="Breadcrumb">
+            <a href="{{ route('home') }}" class="hover:text-[#059669] transition-colors">Beranda</a>
+            <span class="text-[#94A3B8]">/</span>
+            <a href="{{ route('tentang-kami.peralatan-teknologi') }}" class="hover:text-[#059669] transition-colors">Peralatan &amp; Teknologi</a>
+            <span class="text-[#94A3B8]">/</span>
+            <span class="text-[#0F172A] font-semibold">{{ $technology->tool_name }}</span>
         </nav>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-            {{-- Left Content --}}
-            <div class="lg:col-span-7 space-y-4">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider backdrop-blur-md">
-                    ✓ {{ $technology->badge_text ?? 'ALAT RESMI ROOTERA' }}
-                </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6 space-y-5">
+                <span class="inline-block px-3 py-1 rounded text-xs font-bold uppercase tracking-wider bg-[#F8FAFC] text-[#059669] border border-[#E2E8F0]">
+                    Spesifikasi Armada Rootera
+                </span>
 
-                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
+                <h1 class="font-['Plus_Jakarta_Sans',sans-serif] text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-[1.15]">
                     {{ $technology->tool_name }}
                 </h1>
-                
-                <p class="text-emerald-400 font-bold text-sm sm:text-lg">
-                    Tipe &amp; Brand: <span class="text-white">{{ $technology->type_brand ?? 'Standar Internasional' }}</span>
+
+                <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+                    {{ $technology->description ?? $technology->main_advantage }}
                 </p>
 
-                <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
-                    {{ $technology->description ?? ($technology->tool_name . ' merupakan unit spesialis pelancar pipa mampet dengan ' . $technology->main_spec . ' yang bekerja presisi tanpa membongkar keramik.') }}
-                </p>
-
-                {{-- Quick Spec Badges --}}
-                <div class="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                    <div class="p-3 bg-slate-800/70 rounded-xl border border-slate-700/80">
-                        <span class="block text-[10px] text-slate-400 uppercase font-semibold">Target Pipa</span>
-                        <span class="text-xs sm:text-sm font-bold text-white line-clamp-1">{{ $technology->pipe_target ?? 'Wastafel & Floor Drain' }}</span>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+                    @if($technology->power_rating)
+                    <div class="bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 rounded-xl">
+                        <div class="text-[11px] text-[#475569] uppercase font-bold tracking-wider">Daya / Tekanan</div>
+                        <div class="font-bold text-[#0F172A] text-sm mt-0.5">{{ $technology->power_rating }}</div>
                     </div>
-                    <div class="p-3 bg-slate-800/70 rounded-xl border border-slate-700/80">
-                        <span class="block text-[10px] text-slate-400 uppercase font-semibold">Spesifikasi Utm.</span>
-                        <span class="text-xs sm:text-sm font-bold text-emerald-400 line-clamp-1">{{ $technology->main_spec ?? 'Unit Mekanis' }}</span>
+                    @endif
+                    @if($technology->pipe_target)
+                    <div class="bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 rounded-xl">
+                        <div class="text-[11px] text-[#475569] uppercase font-bold tracking-wider">Target Pipa</div>
+                        <div class="font-bold text-[#0F172A] text-sm mt-0.5">{{ $technology->pipe_target }}</div>
                     </div>
-                    <div class="p-3 bg-slate-800/70 rounded-xl border border-slate-700/80 col-span-2 sm:col-span-1">
-                        <span class="block text-[10px] text-slate-400 uppercase font-semibold">Jaminan Keamanan</span>
-                        <span class="text-xs sm:text-sm font-bold text-cyan-400 line-clamp-1">100% Tanpa Bongkar</span>
+                    @endif
+                    <div class="bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 rounded-xl col-span-2 sm:col-span-1">
+                        <div class="text-[11px] text-[#475569] uppercase font-bold tracking-wider">{{ $isCctvTech ? 'Output' : 'Keamanan' }}</div>
+                        <div class="font-bold text-[#059669] text-sm mt-0.5">{{ $isCctvTech ? 'Rekaman HD' : 'Non-Bongkar' }}</div>
                     </div>
                 </div>
 
-                {{-- Action Buttons --}}
-                <div class="pt-4 flex flex-col sm:flex-row gap-3">
-                    <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi penanganan pipa mampet menggunakan ' . $technology->tool_name) }}" target="_blank" class="bg-[#25D366] hover:bg-[#1EBE5A] text-white font-bold text-xs sm:text-sm py-3.5 px-7 rounded-full flex items-center justify-center gap-2 transition-all shadow-md hover:-translate-y-0.5">
-                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                        <span>Konsultasi Penanganan Alat Ini</span>
-                    </a>
-                    <a href="tel:+6281385404000" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm py-3.5 px-6 rounded-full border border-slate-700 transition-all flex items-center justify-center gap-2">
-                        📞 Telepon Langsung 24 Jam
+                <div class="pt-2">
+                    <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera Plumbing, saya ingin memesan layanan menggunakan alat ' . $technology->tool_name) }}"
+                       target="_blank" rel="noopener"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#059669] hover:bg-[#047857] text-white font-semibold rounded-lg transition-colors text-sm min-h-[44px]">
+                        <span>Pesan Layanan Unit {{ $technology->tool_name }} via WA</span>
                     </a>
                 </div>
             </div>
 
-            {{-- Right Photo Frame --}}
-            <div class="lg:col-span-5">
-                <div class="relative rounded-3xl overflow-hidden border-2 border-slate-700/80 shadow-2xl bg-slate-900 group">
-                    <img src="{{ $technology->image_url }}" alt="{{ $technology->tool_name }} - Rootera Plumbing" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500" loading="eager" width="600" height="450">
-                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent p-4 sm:p-5 flex items-center justify-between">
-                        <span class="text-xs font-bold text-white flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                            Unit Siap Meluncur 24 Jam
-                        </span>
-                        <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
-                            Garansi 30 Hari
-                        </span>
-                    </div>
+            <div class="lg:col-span-6">
+                <div class="rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC]">
+                    <img src="{{ $technology->image_url }}"
+                         alt="{{ $technology->tool_name }} - Rootera Plumbing"
+                         class="w-full h-auto aspect-[4/3] object-cover"
+                         loading="eager"
+                         width="600"
+                         height="450">
                 </div>
             </div>
         </div>
     </div>
-</div>
+</section>
 
-{{-- 2. SECTION 1: DATA SHEET & SPESIFIKASI TEKNIS --}}
-<section class="py-14 sm:py-20 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">Spesifikasi Resmi</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans',sans-serif] mt-1">Data Sheet Teknis {{ $technology->tool_name }}</h2>
+{{-- 2. TABEL SPESIFIKASI TEKNIS --}}
+<section class="py-12 sm:py-16 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#059669]">Data Teknis Lengkap</p>
+            <h2 class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight mt-1">
+                Spesifikasi &amp; Parameter Kerja
+            </h2>
         </div>
 
-        <div class="bg-slate-50 rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
-            <table class="w-full text-left text-xs sm:text-sm text-slate-700 border-collapse">
-                <tbody class="divide-y divide-slate-200">
-                    <tr class="hover:bg-slate-100/60">
-                        <td class="p-4 sm:p-5 font-bold text-slate-900 w-1/3 bg-slate-100/50">Nama Peralatan</td>
-                        <td class="p-4 sm:p-5 font-semibold text-slate-900">{{ $technology->tool_name }}</td>
+        <div class="bg-[#FFFFFF] rounded-xl border border-[#E2E8F0] overflow-hidden">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <tbody class="divide-y divide-[#E2E8F0] text-[#475569]">
+                    <tr>
+                        <td class="p-4 sm:p-5 font-bold text-[#0F172A] w-1/3 bg-[#F8FAFC]">Nama Unit Peralatan</td>
+                        <td class="p-4 sm:p-5 font-semibold text-[#0F172A]">{{ $technology->tool_name }}</td>
                     </tr>
-                    <tr class="hover:bg-slate-100/60">
-                        <td class="p-4 sm:p-5 font-bold text-slate-900 bg-slate-100/50">Brand &amp; Seri Tipe</td>
-                        <td class="p-4 sm:p-5 font-semibold text-emerald-700">{{ $technology->type_brand ?? '-' }}</td>
+                    <tr>
+                        <td class="p-4 sm:p-5 font-bold text-[#0F172A] bg-[#F8FAFC]">Kekuatan / Kapasitas</td>
+                        <td class="p-4 sm:p-5">{{ $technology->power_rating ?? 'Standar Komersial & Hunian' }}</td>
                     </tr>
-                    <tr class="hover:bg-slate-100/60">
-                        <td class="p-4 sm:p-5 font-bold text-slate-900 bg-slate-100/50">Spesifikasi Utama</td>
-                        <td class="p-4 sm:p-5">{{ $technology->main_spec ?? '-' }}</td>
-                    </tr>
-                    <tr class="hover:bg-slate-100/60">
-                        <td class="p-4 sm:p-5 font-bold text-slate-900 bg-slate-100/50">Peruntukan Target Pipa</td>
+                    <tr>
+                        <td class="p-4 sm:p-5 font-bold text-[#0F172A] bg-[#F8FAFC]">Peruntukan Target Pipa</td>
                         <td class="p-4 sm:p-5">{{ $technology->pipe_target ?? '-' }}</td>
                     </tr>
-                    <tr class="hover:bg-slate-100/60">
-                        <td class="p-4 sm:p-5 font-bold text-slate-900 bg-slate-100/50">Keunggulan Utama</td>
-                        <td class="p-4 sm:p-5 font-semibold text-emerald-700">{{ $technology->main_advantage ?? '-' }}</td>
+                    <tr>
+                        <td class="p-4 sm:p-5 font-bold text-[#0F172A] bg-[#F8FAFC]">Keunggulan Utama</td>
+                        <td class="p-4 sm:p-5 font-semibold text-[#059669]">{{ $technology->main_advantage ?? '-' }}</td>
                     </tr>
                     @if($technology->feature_1_value)
-                    <tr class="hover:bg-slate-100/60">
-                        <td class="p-4 sm:p-5 font-bold text-slate-900 bg-slate-100/50">Fitur Unggulan 1</td>
-                        <td class="p-4 sm:p-5 font-semibold text-slate-800">{{ $technology->feature_1_value }}</td>
+                    <tr>
+                        <td class="p-4 sm:p-5 font-bold text-[#0F172A] bg-[#F8FAFC]">Fitur Unggulan 1</td>
+                        <td class="p-4 sm:p-5 text-[#0F172A]">{{ $technology->feature_1_value }}</td>
                     </tr>
                     @endif
                     @if($technology->feature_2_value)
-                    <tr class="hover:bg-slate-100/60">
-                        <td class="p-4 sm:p-5 font-bold text-slate-900 bg-slate-100/50">Fitur Unggulan 2</td>
-                        <td class="p-4 sm:p-5 font-semibold text-slate-800">{{ $technology->feature_2_value }}</td>
+                    <tr>
+                        <td class="p-4 sm:p-5 font-bold text-[#0F172A] bg-[#F8FAFC]">Fitur Unggulan 2</td>
+                        <td class="p-4 sm:p-5 text-[#0F172A]">{{ $technology->feature_2_value }}</td>
                     </tr>
                     @endif
-                    <tr class="hover:bg-slate-100/60">
-                        <td class="p-4 sm:p-5 font-bold text-slate-900 bg-slate-100/50">Jaminan Struktur Pipa</td>
-                        <td class="p-4 sm:p-5 font-bold text-emerald-600">✓ 100% Aman Tanpa Risiko Bocor / Keropos</td>
+                    <tr>
+                        <td class="p-4 sm:p-5 font-bold text-[#0F172A] bg-[#F8FAFC]">Keamanan Struktur Pipa</td>
+                        <td class="p-4 sm:p-5 font-bold text-[#059669]">Aman tanpa bongkar lantai dan bebas zat korosif</td>
                     </tr>
                 </tbody>
             </table>
@@ -207,67 +202,49 @@ $techSchema = [
     </div>
 </section>
 
-{{-- 3. SECTION 2: CARA KERJA & JAMINAN KEAMANAN PIPA --}}
-<section class="py-14 sm:py-20 bg-slate-900 text-white border-y border-slate-800">
+{{-- 3. CARA KERJA & PENGGUNAAN --}}
+<section class="py-12 sm:py-16 bg-[#FFFFFF] border-b border-[#E2E8F0]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
             <div>
-                <span class="text-emerald-400 font-bold text-xs uppercase tracking-wider">Metode Mekanis Presisi</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 mb-4 font-['Plus_Jakarta_Sans',sans-serif]">
-                    Mengapa {{ $technology->tool_name }} Sangat Aman Bagi Pipa Properti Anda?
+                <p class="text-xs font-bold uppercase tracking-wider text-[#059669]">Metode Mekanis Presisi</p>
+                <h2 class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1 mb-4">
+                    Mengapa {{ $technology->tool_name }} Aman Bagi Pipa Properti Anda
                 </h2>
-                <div class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <div class="space-y-4 text-xs sm:text-sm text-[#475569] leading-relaxed">
                     @if(!empty($technology->safety_guarantee_text))
                         {!! nl2br(e($technology->safety_guarantee_text)) !!}
                     @else
                         <p>
-                            Penggunaan cairan asam atau soda api konvensional sering kali memperparah kerusakan karena sifatnya yang memanaskan pipa PVC hingga melengkung, merusak sambungan lem, bahkan melumerkan plastik.
+                            Penggunaan cairan asam atau soda api sering memperparah kerusakan karena memanaskan pipa PVC hingga melengkung dan merusak sambungan lem.
                         </p>
                         <p>
-                            Dengan unit <strong>{{ $technology->tool_name }}</strong>, teknisi Rootera mengaplikasikan metode mekanis non-destruktif. Alat ini mampu menjangkau lekukan pipa leher angsa (P-trap / S-trap) untuk mengikis lemak, memotong rambut, dan memenstrasi sumbatan tanpa merusak struktur internal pipa.
+                            Dengan unit <strong>{{ $technology->tool_name }}</strong>, teknisi Rootera menerapkan metode mekanis non-destruktif yang menjangkau lekukan pipa (P-trap / S-trap) tanpa merusak struktur internal pipa.
                         </p>
                     @endif
                 </div>
 
-                <div class="mt-6 space-y-2">
-                    <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-400">
-                        <span class="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-xs">✓</span>
-                        Bebas Asam Korosif Berbahaya
-                    </div>
-                    <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-400">
-                        <span class="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-xs">✓</span>
-                        Meliuk Fleksibel Mengikuti Alur PVC
-                    </div>
-                    <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-400">
-                        <span class="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-xs">✓</span>
-                        Hasil Bersih Tuntas Bergaransi Resmi
-                    </div>
-                </div>
+                <ul class="mt-6 space-y-2.5 text-xs sm:text-sm font-semibold text-[#0F172A]">
+                    <li class="flex items-center gap-2"><span class="text-[#059669]">+</span> Bebas asam korosif dan soda api</li>
+                    <li class="flex items-center gap-2"><span class="text-[#059669]">+</span> Mengikuti lekukan dan percabangan PVC</li>
+                    <li class="flex items-center gap-2"><span class="text-[#059669]">+</span> {{ $isCctvTech ? 'Hasil inspeksi terekam HD untuk diagnosa tepat' : 'Pembersihan tuntas dan rapi tanpa bongkar lantai' }}</li>
+                </ul>
             </div>
 
-            <div class="bg-slate-800/80 p-6 sm:p-8 rounded-3xl border border-slate-700">
-                <h3 class="font-extrabold text-lg text-white mb-4">Kasus Penggunaan Ideal (Use Cases):</h3>
+            <div class="bg-[#F8FAFC] p-6 sm:p-8 rounded-xl border border-[#E2E8F0]">
+                <h3 class="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-lg text-[#0F172A] mb-4">Kasus Penggunaan Ideal</h3>
                 <div class="space-y-3">
-                    <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700/80 flex items-start gap-3">
-                        <span class="text-lg">🏡</span>
-                        <div>
-                            <h4 class="font-bold text-xs sm:text-sm text-white">Rumah &amp; Cluster Perumahan</h4>
-                            <p class="text-[11px] text-slate-400">Wastafel dapur mampet lemak sabun &amp; floor drain kamar mandi tersumbat rambut.</p>
-                        </div>
+                    <div class="p-4 bg-[#FFFFFF] rounded-xl border border-[#E2E8F0]">
+                        <div class="font-bold text-xs sm:text-sm text-[#0F172A]">Rumah &amp; Cluster Perumahan</div>
+                        <p class="text-xs text-[#475569] mt-1">Wastafel dapur mampet lemak serta floor drain kamar mandi tersumbat rambut.</p>
                     </div>
-                    <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700/80 flex items-start gap-3">
-                        <span class="text-lg">🍽️</span>
-                        <div>
-                            <h4 class="font-bold text-xs sm:text-sm text-white">Restoran &amp; Cloud Kitchen</h4>
-                            <p class="text-[11px] text-slate-400">Penanganan gumpalan lemak minyak jenuh pada grease trap &amp; gutter dapur commercial.</p>
-                        </div>
+                    <div class="p-4 bg-[#FFFFFF] rounded-xl border border-[#E2E8F0]">
+                        <div class="font-bold text-xs sm:text-sm text-[#0F172A]">Restoran &amp; Cloud Kitchen</div>
+                        <p class="text-xs text-[#475569] mt-1">Penanganan gumpalan lemak minyak jenuh pada grease trap dan gutter dapur komersial.</p>
                     </div>
-                    <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700/80 flex items-start gap-3">
-                        <span class="text-lg">🏢</span>
-                        <div>
-                            <h4 class="font-bold text-xs sm:text-sm text-white">Gedung, Mall &amp; Industri</h4>
-                            <p class="text-[11px] text-slate-400">Pembersihan jaringan pipa pembuangan utama diameter 4-12 inci yang tertimbun kerak padat.</p>
-                        </div>
+                    <div class="p-4 bg-[#FFFFFF] rounded-xl border border-[#E2E8F0]">
+                        <div class="font-bold text-xs sm:text-sm text-[#0F172A]">Gedung, Mall &amp; Industri</div>
+                        <p class="text-xs text-[#475569] mt-1">Pembersihan atau inspeksi jaringan pipa pembuangan utama diameter 4–12 inci.</p>
                     </div>
                 </div>
             </div>
@@ -275,61 +252,67 @@ $techSchema = [
     </div>
 </section>
 
-{{-- 4. SECTION 3: FAQ KHUSUS ALAT --}}
-<section class="py-14 sm:py-20 bg-slate-50">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-10">
-            <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">FAQ Peralatan</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans',sans-serif] mt-1">Pertanyaan Umum Mengenai {{ $technology->tool_name }}</h2>
+{{-- 4. FAQ KHUSUS ALAT --}}
+<section class="py-12 sm:py-16 bg-[#F8FAFC]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#059669]">FAQ Peralatan</p>
+            <h2 class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight mt-1">
+                Pertanyaan Umum Mengenai {{ $technology->tool_name }}
+            </h2>
         </div>
 
         <div class="space-y-4">
             @if(!empty($technology->faqs) && is_array($technology->faqs))
                 @foreach($technology->faqs as $faqItem)
-                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
-                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">{{ $faqItem['question'] ?? '' }}</h3>
-                    <p class="text-slate-600 mt-2 text-xs sm:text-sm leading-relaxed">{{ $faqItem['answer'] ?? '' }}</p>
+                <div class="bg-[#FFFFFF] p-5 sm:p-6 rounded-xl border border-[#E2E8F0]">
+                    <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">{{ $faqItem['question'] ?? '' }}</h3>
+                    <p class="text-[#475569] mt-2 text-xs sm:text-sm leading-relaxed">{{ $faqItem['answer'] ?? '' }}</p>
                 </div>
                 @endforeach
             @else
-                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
-                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">Apakah {{ $technology->tool_name }} berisiko merusak pipa PVC?</h3>
-                    <p class="text-slate-600 mt-2 text-xs sm:text-sm leading-relaxed">Sama sekali tidak. {{ $technology->tool_name }} bekerja dengan metode mekanis presisi yang dirancang khusus fleksibel meliuk di alur pipa tanpa merusak sambungan PVC atau struktur lantai.</p>
+                <div class="bg-[#FFFFFF] p-5 sm:p-6 rounded-xl border border-[#E2E8F0]">
+                    <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Apakah {{ $technology->tool_name }} berisiko merusak pipa PVC?</h3>
+                    <p class="text-[#475569] mt-2 text-xs sm:text-sm leading-relaxed">Tidak. {{ $technology->tool_name }} bekerja secara presisi mengikuti alur pipa tanpa merusak sambungan PVC atau struktur lantai.</p>
                 </div>
-                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
-                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">Berapa lama estimasi pengerjaan saluran mampet dengan {{ $technology->tool_name }}?</h3>
-                    <p class="text-slate-600 mt-2 text-xs sm:text-sm leading-relaxed">Rata-rata pengerjaan membutuhkan waktu 30 hingga 60 menit tergantung pada tingkat keparahan sumbatan lemak, kerak, atau akar pohon di dalam pipa.</p>
+                <div class="bg-[#FFFFFF] p-5 sm:p-6 rounded-xl border border-[#E2E8F0]">
+                    <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Berapa lama estimasi pengerjaan dengan {{ $technology->tool_name }}?</h3>
+                    <p class="text-[#475569] mt-2 text-xs sm:text-sm leading-relaxed">Rata-rata pengerjaan membutuhkan waktu 30 hingga 60 menit tergantung pada panjang jalur dan keparahan endapan di dalam pipa.</p>
                 </div>
-                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
-                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">Apakah pengerjaan menggunakan {{ $technology->tool_name }} disertai garansi resmi?</h3>
-                    <p class="text-slate-600 mt-2 text-xs sm:text-sm leading-relaxed">Ya, seluruh pengerjaan oleh teknisi Rootera dilindungi Garansi Tuntas 30 Hari tertulis resmi.</p>
+                @if(!$isCctvTech)
+                <div class="bg-[#FFFFFF] p-5 sm:p-6 rounded-xl border border-[#E2E8F0]">
+                    <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Apakah pengerjaan pelancaran menggunakan {{ $technology->tool_name }} disertai garansi?</h3>
+                    <p class="text-[#475569] mt-2 text-xs sm:text-sm leading-relaxed">Ya, pekerjaan pelancaran saluran Rootera dilindungi Garansi Tuntas 30 Hari tertulis resmi.</p>
                 </div>
+                @endif
             @endif
         </div>
     </div>
 </section>
 
-{{-- 5. SECTION 4: RELATED EQUIPMENT & STICKY CTA BAR --}}
+{{-- 5. RELATED EQUIPMENT --}}
 @if(isset($relatedTechnologies) && $relatedTechnologies->isNotEmpty())
-<section class="py-14 sm:py-18 bg-white border-t border-slate-200">
+<section class="py-12 sm:py-16 bg-[#FFFFFF] border-t border-[#E2E8F0]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-8">
-            <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">Armada Lainnya</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans',sans-serif] mt-1">Teknologi Pelancar Pipa Lainnya</h2>
+        <div class="mb-8">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#059669]">Armada Lainnya</p>
+            <h2 class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight mt-1">
+                Teknologi Pelancar &amp; Diagnostik Lainnya
+            </h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
             @foreach($relatedTechnologies as $relTech)
-            <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-lg transition-all duration-300">
-                <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
+            <div class="bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] overflow-hidden flex flex-col justify-between">
+                <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden border-b border-[#E2E8F0]">
                     <img src="{{ $relTech->image_url }}" alt="{{ $relTech->tool_name }}" class="w-full h-full object-cover" loading="lazy" width="300" height="225">
                 </div>
                 <div class="p-4 flex flex-col flex-grow justify-between">
                     <div>
-                        <h3 class="font-bold text-slate-900 text-sm mb-1 line-clamp-1">{{ $relTech->tool_name }}</h3>
-                        <p class="text-xs text-slate-500 line-clamp-2 mb-3">{{ $relTech->main_advantage ?? $relTech->description }}</p>
+                        <h3 class="font-bold text-[#0F172A] text-sm mb-1 line-clamp-1">{{ $relTech->tool_name }}</h3>
+                        <p class="text-xs text-[#475569] line-clamp-2 mb-3">{{ $relTech->main_advantage ?? $relTech->description }}</p>
                     </div>
-                    <a href="{{ route('technologies.show', $relTech->slug) }}" class="text-xs font-bold text-emerald-600 hover:text-emerald-800">Lihat Detail →</a>
+                    <a href="{{ route('technologies.show', $relTech->slug) }}" class="text-xs font-semibold text-[#059669] hover:text-[#047857]">Lihat Detail &rarr;</a>
                 </div>
             </div>
             @endforeach
@@ -338,14 +321,16 @@ $techSchema = [
 </section>
 @endif
 
-{{-- Sticky Bottom CTA Bar --}}
-<div class="sticky bottom-0 z-50 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 py-3.5 px-4 shadow-2xl">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+{{-- BOTTOM CTA BAR --}}
+<div class="bg-[#0F172A] border-t border-slate-800 py-6 px-4">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="text-center sm:text-left">
             <span class="text-xs font-bold text-emerald-400 block">Butuh Penanganan Pipa Mampet?</span>
-            <span class="text-xs text-slate-300">Teknisi siap datang membawa unit {{ $technology->tool_name }}</span>
+            <span class="text-sm text-slate-300">Teknisi siap datang membawa unit {{ $technology->tool_name }}</span>
         </div>
-        <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera Plumbing, saya ingin panggil teknisi membawa ' . $technology->tool_name) }}" target="_blank" class="bg-[#25D366] hover:bg-[#1EBE5A] text-white font-bold text-xs sm:text-sm py-2.5 px-6 rounded-full flex items-center justify-center gap-2 shadow-md hover:-translate-y-0.5 transition-all">
+        <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera Plumbing, saya ingin panggil teknisi membawa ' . $technology->tool_name) }}"
+           target="_blank" rel="noopener"
+           class="bg-[#059669] hover:bg-[#047857] text-white font-semibold text-xs sm:text-sm py-3 px-6 rounded-lg inline-flex items-center justify-center transition-colors min-h-[44px]">
             <span>Panggil Teknisi via WhatsApp 24 Jam</span>
         </a>
     </div>

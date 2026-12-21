@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ServiceSector;
+use App\Models\City;
+use App\Models\District;
 use App\Models\Gallery;
+use App\Models\Partner;
+use App\Models\ServiceCategory;
+use App\Models\ServiceSector;
 
 class AboutController extends Controller
 {
@@ -359,13 +363,35 @@ class AboutController extends Controller
     public function profil()
     {
         $seo = [
-            'title'       => 'Profil Perusahaan & Standar K3 - Rootera Plumbing',
-            'description' => 'Profil resmi Rootera Plumbing (J&J Group), legalitas usaha, komitmen keselamatan kerja K3, SOP higienis, serta kelengkapan administrasi B2B.',
-            'canonical'   => url('/tentang-kami/profil'),
+            'title'       => 'Profil Perusahaan Rootera Plumbing — PT Jawa Jaya Group',
+            'description' => 'Profil resmi Rootera Plumbing di bawah naungan PT Jawa Jaya Group (PT J&J Group): spesialis pembersihan saluran pipa mampet & gutter non-destruktif, legalitas B2B, serta cakupan Pulau Jawa, Lampung & Palembang.',
+            'canonical'   => url('/profil'),
             'og_image'    => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
         ];
 
-        return view('pages.about.profil', compact('seo'));
+        $serviceCategories = ServiceCategory::where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
+
+        $sectors = ServiceSector::where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
+
+        $partners = Partner::all();
+
+        $cityCount     = City::where('is_active', true)->count();
+        $districtCount = District::where('is_active', true)->count();
+        $galleries     = Gallery::where('is_active', true)->latest()->take(6)->get();
+
+        return view('pages.about.profil', compact(
+            'seo',
+            'serviceCategories',
+            'sectors',
+            'partners',
+            'cityCount',
+            'districtCount',
+            'galleries'
+        ));
     }
 
     public function peralatanTeknologi()
@@ -622,9 +648,9 @@ class AboutController extends Controller
     public function holdingJnjGroup()
     {
         $seo = [
-            'title'       => 'Profil Holding J&J Group & Divisi Sanitasi Rootera Plumbing',
-            'description' => 'Mengenal J&J Group sebagai induk holding Rootera Plumbing. Komitmen transparansi harga, standarisasi armada modern, dan kredibilitas legalitas usaha.',
-            'keywords'    => 'profil jj group, holding rootera plumbing, legalitas pt sanitasi jakarta timur, bengkel pipa cijantung',
+            'title'       => 'Profil PT Jawa Jaya Group (J&J Group) & Divisi Sanitasi Rootera Plumbing',
+            'description' => 'Mengenal PT Jawa Jaya Group (PT J&J Group) sebagai induk holding Rootera Plumbing. Komitmen transparansi harga, standarisasi armada modern di Pulau Jawa, Lampung & Palembang, serta legalitas usaha B2B.',
+            'keywords'    => 'profil pt jawa jaya group, holding jj group, rootera plumbing, legalitas pt sanitasi, jasa pipa mampet korporat',
             'canonical'   => url('/tentang-kami/holding-jj-group'),
             'og_image'    => asset('images/JnJ.webp'),
         ];

@@ -127,7 +127,8 @@ Route::get('/tentang-kami', [AboutController::class, 'index'])->name('tentang-ka
 Route::get('/tentang-kami/holding-jj-group', [AboutController::class, 'holdingJnjGroup'])->name('tentang-kami.holding-jj-group');
 Route::get('/tentang-kami/sop-sanitasi-k3', [AboutController::class, 'sopSanitasiK3'])->name('tentang-kami.sop-sanitasi-k3');
 Route::get('/tentang-kami/tim/{slug}', [AboutController::class, 'showTeamMember'])->name('tentang-kami.team-member');
-Route::get('/tentang-kami/profil', [AboutController::class, 'profil'])->name('tentang-kami.profil');
+Route::get('/profil', [AboutController::class, 'profil'])->name('tentang-kami.profil');
+Route::redirect('/tentang-kami/profil', '/profil', 301);
 Route::get('/tentang-kami/peralatan-teknologi', [AboutController::class, 'peralatanTeknologi'])->name('tentang-kami.peralatan-teknologi');
 Route::get('/peralatan-teknologi/{slug}', [AboutController::class, 'showEquipment'])->name('technologies.show');
 Route::get('/tentang-kami/peralatan-teknologi/{slug}', [AboutController::class, 'showEquipment']);
