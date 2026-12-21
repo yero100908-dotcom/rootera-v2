@@ -68,7 +68,7 @@
 
 {{-- ===== MODAL DETAIL LAYANAN ===== --}}
 <div id="service-modal-overlay"
-     class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+     class="hidden fixed inset-0 bg-slate-900/75 z-50 flex items-center justify-center p-4"
      onclick="if(event.target===this) closeServiceModal()">
 
     <div id="service-modal-box"
@@ -88,8 +88,8 @@
                 <img id="modal-image" src="" alt="" class="w-full h-full object-cover opacity-80">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                 <button onclick="closeServiceModal()"
-                    class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm text-white w-9 h-9 rounded-full
-                           flex items-center justify-center hover:bg-white/40 transition text-xl font-bold">
+                    class="absolute top-4 right-4 bg-slate-900/80 text-white w-9 h-9 rounded-full
+                           flex items-center justify-center hover:bg-slate-900 transition text-xl font-bold">
                     &times;
                 </button>
                 <div class="absolute bottom-4 left-6 right-16">

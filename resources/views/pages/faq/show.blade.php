@@ -56,60 +56,68 @@ $singleFaqSchema = [
 @endsection
 
 @section('content')
-<section style="padding: 4.5rem 1.5rem; max-width: 900px; margin: 0 auto;">
-    
-    {{-- Breadcrumb --}}
-    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; color: #64748B; font-size: 0.88rem; margin-bottom: 2rem; align-items: center;">
-        <a href="{{ url('/') }}" style="color: #64748B; text-decoration: none;">Beranda</a>
-        <span>/</span>
-        <a href="{{ route('faq.index') }}" style="color: #64748B; text-decoration: none;">Pusat Bantuan FAQ</a>
-        @if($faq->category)
-            <span>/</span>
-            <a href="{{ route('faq.category', $faq->category->slug) }}" style="color: #169F81; font-weight: 700; text-decoration: none;">{{ $faq->category->name }}</a>
-        @endif
-    </div>
+@php
+    $faqIsCctv = str_contains(strtolower(($faq->question ?? '') . ' ' . strip_tags($faq->answer ?? '')), 'cctv')
+        || str_contains(strtolower($faq->question ?? ''), 'kamera');
+@endphp
+<section class="py-12 sm:py-16 px-4 sm:px-6 bg-slate-50">
+    <div class="max-w-4xl mx-auto">
 
-    {{-- Main Question Card --}}
-    <div style="background: #ffffff; border: 1px solid #E2E8F0; border-radius: 24px; padding: 2.5rem; box-shadow: 0 4px 25px rgba(0,0,0,0.04); margin-bottom: 3rem;">
-        
-        <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: #F0FDF4; border: 1px solid #BBF7D0; color: #169F81; font-size: 0.82rem; font-weight: 700; padding: 0.35rem 0.9rem; border-radius: 50px; margin-bottom: 1.25rem;">
-            <span>{{ $faq->category->icon ?? '❓' }} {{ $faq->category->name ?? 'Informasi Layanan' }}</span>
-        </div>
+        {{-- Breadcrumb --}}
+        <nav class="flex flex-wrap gap-2 text-slate-500 text-xs sm:text-sm mb-6 items-center font-medium" aria-label="Breadcrumb">
+            <a href="{{ url('/') }}" class="hover:text-emerald-700 no-underline">Beranda</a>
+            <span class="text-slate-400">/</span>
+            <a href="{{ route('faq.index') }}" class="hover:text-emerald-700 no-underline">Pusat Bantuan FAQ</a>
+            @if($faq->category)
+                <span class="text-slate-400">/</span>
+                <a href="{{ route('faq.category', $faq->category->slug) }}" class="text-emerald-700 font-bold no-underline">{{ $faq->category->name }}</a>
+            @endif
+        </nav>
 
-        <h1 style="font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 800; color: #0A2E78; line-height: 1.25; margin-bottom: 1.5rem;">
-            {{ $faq->question }}
-        </h1>
+        {{-- Main Question Card --}}
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 mb-10">
 
-        <div style="color: #334155; font-size: 1.1rem; line-height: 1.8; border-top: 1px solid #F1F5F9; padding-top: 1.5rem; margin-bottom: 2rem;">
-            {!! $faq->answer !!}
-        </div>
-
-        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 16px; padding: 1.5rem; display: flex; flex-col; sm:flex-row; justify-content: space-between; align-items: center; gap: 1rem;">
-            <div>
-                <div style="font-weight: 700; color: #0A2E78; font-size: 0.95rem;">Butuh Penanganan Teknisi Pipa Mampet?</div>
-                <div style="color: #64748B; font-size: 0.85rem;">Teknisi Rootera Plumbing siap meluncur ke lokasi Anda (Garansi 30 Hari).</div>
+            <div class="inline-flex items-center bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold px-3.5 py-1 rounded-full mb-4">
+                {{ $faq->category->name ?? 'Informasi Layanan' }}
             </div>
-            <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera, saya ingin order teknisi untuk masalah: ' . $faq->question) }}" target="_blank" style="background: #25D366; color: #ffffff; font-weight: 700; font-size: 0.92rem; padding: 0.75rem 1.5rem; border-radius: 50px; text-decoration: none; white-space: nowrap;">
-                💬 Hubungi CS via WhatsApp
-            </a>
-        </div>
-    </div>
 
-    {{-- Related FAQs --}}
-    @if(isset($relatedFaqs) && $relatedFaqs->isNotEmpty())
-    <div>
-        <h3 style="color: #0A2E78; font-size: 1.35rem; font-weight: 800; margin-bottom: 1.25rem;">Pertanyaan Terkait di Kategori Ini</h3>
-        
-        <div style="display: flex; flex-direction: column; gap: 1rem;">
-            @foreach($relatedFaqs as $rFaq)
-                <a href="{{ route('faq.show', $rFaq->slug) }}" style="background: #ffffff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.25rem; text-decoration: none; color: #0A2E78; display: flex; justify-content: space-between; align-items: center;" class="hover:border-[#169F81]">
-                    <span style="font-weight: 700; font-size: 1rem;">❓ {{ $rFaq->question }}</span>
-                    <span style="color: #169F81; font-weight: 700; font-size: 0.85rem;">Lihat →</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug mb-6 font-['Plus_Jakarta_Sans',sans-serif]">
+                {{ $faq->question }}
+            </h1>
+
+            <div class="text-slate-700 text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-6 mb-8 prose prose-slate max-w-none">
+                {!! $faq->answer !!}
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <div class="font-bold text-slate-900 text-sm sm:text-base">Butuh Penanganan Teknisi Pipa Mampet?</div>
+                    <div class="text-slate-600 text-xs sm:text-sm mt-0.5">
+                        Teknisi Rootera Plumbing (PT Jawa Jaya Group) siap meluncur tanpa bongkar{{ $faqIsCctv ? '.' : ' (Garansi pelancaran 30 hari).' }}
+                    </div>
+                </div>
+                <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera, saya ingin konsultasi/order teknisi untuk masalah: ' . $faq->question) }}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl no-underline whitespace-nowrap transition-colors">
+                    Hubungi CS via WhatsApp
                 </a>
-            @endforeach
+            </div>
         </div>
-    </div>
-    @endif
 
+        {{-- Related FAQs --}}
+        @if(isset($relatedFaqs) && $relatedFaqs->isNotEmpty())
+        <div>
+            <h2 class="text-slate-900 text-xl font-extrabold mb-4 font-['Plus_Jakarta_Sans',sans-serif]">Pertanyaan Terkait di Kategori Ini</h2>
+
+            <div class="flex flex-col gap-3">
+                @foreach($relatedFaqs as $rFaq)
+                    <a href="{{ route('faq.show', $rFaq->slug) }}" class="bg-white border border-slate-200 hover:border-emerald-600 rounded-xl p-4 no-underline text-slate-900 flex justify-between items-center gap-4 transition-colors">
+                        <span class="font-bold text-sm sm:text-base">{{ $rFaq->question }}</span>
+                        <span class="text-emerald-700 font-bold text-xs sm:text-sm shrink-0">Lihat -&gt;</span>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+        @endif
+
+    </div>
 </section>
 @endsection

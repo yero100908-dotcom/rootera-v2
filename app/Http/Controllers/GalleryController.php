@@ -86,8 +86,12 @@ class GalleryController extends Controller
             ->take(3)
             ->get();
 
+        $isCctv = ($project->category === 'cctv_inspection')
+            || str_contains(strtolower((string) $project->title), 'cctv')
+            || str_contains(strtolower((string) $project->title), 'kamera');
         $seoTitle = $project->title . ($project->location_tag ? ' di ' . $project->location_tag : '') . ' | Dokumentasi Rootera';
-        $seoDesc = Str::limit(($project->description ? $project->description . ' — ' : '') . 'Studi kasus pengerjaan pelancaran pipa mampet ' . $project->title . ' di ' . ($project->location_tag ?? 'Jabodetabek') . ' oleh teknisi profesional Rootera Plumbing tanpa bongkar & garansi 30 hari.', 160);
+        $seoSuffix = $isCctv ? 'tanpa bongkar dengan laporan diagnostik visual HD.' : 'tanpa bongkar & garansi 30 hari.';
+        $seoDesc = Str::limit(($project->description ? $project->description . ' — ' : '') . 'Studi kasus pekerjaan ' . $project->title . ' di ' . ($project->location_tag ?? 'Jabodetabek') . ' oleh teknisi profesional Rootera Plumbing ' . $seoSuffix, 160);
 
         $seo = [
             'title' => $seoTitle,

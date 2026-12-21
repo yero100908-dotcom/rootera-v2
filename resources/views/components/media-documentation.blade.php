@@ -160,36 +160,35 @@ if ($excludeCctv && is_iterable($articlesToDisplay)) {
 }
 ?>
 
-<!-- Section 1: Operational Toolkit Showcase Grid (High Trust Equipment) -->
-<section class="py-8 px-4 md:py-16 md:px-6 bg-white border-t border-slate-200" id="teknologi-alat">
-    <div style="max-width: 1200px; margin: 0 auto;">
-        <div class="text-center mb-6 md:mb-12">
-            <span class="text-emerald-600 font-extrabold text-[11px] md:text-[0.85rem] uppercase tracking-wider">
-                🛠️ Standar Teknologi &amp; Peralatan Canggih
+<section class="py-10 px-4 md:py-16 md:px-6 bg-white border-t border-slate-200" id="teknologi-alat">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-8 md:mb-12">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-xs uppercase tracking-wider">
+                Standar Teknologi &amp; Peralatan Lapangan
             </span>
-            <h2 class="text-[18px] sm:text-[20px] md:text-[2.4rem] font-extrabold text-slate-900 mt-1 leading-tight">
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 mt-3 leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
                 Peralatan Modern Teknisi Rootera di {{ $locShort }}
             </h2>
-            <p class="text-xs md:text-[1rem] text-slate-500 max-w-2xl md:max-w-[720px] mx-auto mt-1 md:mt-2 leading-relaxed md:leading-[1.6]">
-                Seluruh armada penanganan pipa tersumbat di {{ $locName }} dibekali peralatan standar industri tanpa bongkar ubin/keramik.
+            <p class="text-xs sm:text-sm md:text-base text-slate-600 max-w-2xl mx-auto mt-2 leading-relaxed">
+                Seluruh armada penanganan pipa tersumbat di {{ $locName }} dibekali peralatan mekanis standar industri tanpa bongkar keramik.
             </p>
         </div>
 
         <!-- Section 1: Equipment Carousel/Grid -->
         <div class="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-3 mobile-scrollbar touch-pan-x touch-pan-y md:grid md:grid-cols-2 lg:grid-cols-3 md:overflow-visible md:pb-0 md:gap-6" style="touch-action: pan-x pan-y; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;">
             @foreach($toolkitImages as $key => $tool)
-            <div class="w-[82vw] min-w-[82vw] sm:min-w-[280px] snap-center shrink-0 md:w-auto md:min-w-0 bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition hover:-translate-y-1.5 hover:border-emerald-400 flex flex-col justify-between">
+            <div class="w-[82vw] min-w-[82vw] sm:min-w-[280px] snap-center shrink-0 md:w-auto md:min-w-0 bg-slate-50 border border-slate-200 rounded-xl overflow-hidden transition-colors hover:border-emerald-600 flex flex-col justify-between">
                 <div class="h-[150px] md:h-[180px] bg-slate-100 overflow-hidden relative flex items-center justify-center p-2 md:p-0">
                     <img src="{{ $tool['url'] }}" alt="{{ $tool['alt'] }} - {{ $locName }}" width="400" height="250" class="w-full h-full object-contain md:object-cover rounded-lg md:rounded-none" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='{{ asset('assets/TOOLKIT/mesin-rooter-ridgid-k50-spiral-baja.webp') }}';">
-                    <span class="absolute top-2 right-2 md:top-2.5 md:right-2.5 bg-emerald-600/90 text-white text-[10px] md:text-[0.72rem] font-bold px-2 py-0.5 md:px-2.5 md:py-1 rounded-full uppercase z-10">
-                        ✓ Alat Resmi
+                    <span class="absolute top-2 right-2 md:top-2.5 md:right-2.5 bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase z-10">
+                        Alat Resmi
                     </span>
                 </div>
-                <div class="p-3 md:p-[1.25rem] flex flex-col justify-between flex-grow">
-                    <h3 class="text-sm md:text-[1.05rem] font-extrabold text-slate-900 mb-1 md:mb-[0.35rem]">
+                <div class="p-4 flex flex-col justify-between flex-grow">
+                    <h3 class="text-sm md:text-base font-bold text-slate-900 mb-1.5 font-['Plus_Jakarta_Sans',sans-serif]">
                         {{ $tool['title'] }}
                     </h3>
-                    <p class="text-xs md:text-[0.85rem] text-slate-500 line-clamp-2 md:line-clamp-none leading-relaxed md:leading-[1.5] margin-0">
+                    <p class="text-xs md:text-sm text-slate-600 line-clamp-2 md:line-clamp-none leading-relaxed">
                         {{ $tool['desc'] }}
                     </p>
                 </div>
@@ -198,7 +197,7 @@ if ($excludeCctv && is_iterable($articlesToDisplay)) {
         </div>
         <!-- Mobile Visual Scroll Indicator -->
         <div class="md:hidden flex items-center justify-center gap-1.5 mt-2">
-            <span class="w-6 h-1.5 rounded-full bg-emerald-500"></span>
+            <span class="w-6 h-1.5 rounded-full bg-emerald-600"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
@@ -207,34 +206,38 @@ if ($excludeCctv && is_iterable($articlesToDisplay)) {
 </section>
 
 <!-- Section 2: Gallery Showcase Preview Grid with Lightbox Modal -->
-<section class="py-8 px-4 md:py-12 md:px-6 bg-slate-100 border-t border-b border-slate-200"
+<section class="py-10 px-4 md:py-14 md:px-6 bg-slate-50 border-t border-b border-slate-200"
          id="dokumentasi-lapangan"
          x-data="{ openModal: false, modalImg: '', modalTitle: '', modalDesc: '', modalCategory: '', modalLocation: '', modalUrl: '' }">
-    <div style="max-width: 1200px; margin: 0 auto;">
-        
+    <div class="max-w-7xl mx-auto">
+
         <!-- Section Header -->
-        <div class="text-center mb-6 md:mb-12">
-            <div class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 px-3 py-1 md:px-4 md:py-1.5 rounded-full text-[11px] md:text-[0.85rem] font-extrabold uppercase tracking-wider mb-1.5">
-                <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-sm"></span>
-                PORTFOLIO &amp; DOKUMENTASI
+        <div class="text-center mb-8 md:mb-12">
+            <div class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2">
+                <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                Portfolio &amp; Dokumentasi
             </div>
-            <h2 class="text-[18px] sm:text-[20px] md:text-[2.5rem] font-extrabold text-slate-900 leading-tight mt-1">
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight mt-1 font-['Plus_Jakarta_Sans',sans-serif]">
                 Dokumentasi Pekerjaan Terverifikasi di {{ $locName }} &amp; Sekitarnya
             </h2>
-            <p class="text-xs md:text-[1.05rem] text-slate-500 max-w-2xl md:max-w-[780px] mx-auto mt-1 md:mt-2 leading-relaxed md:leading-[1.6]">
+            <p class="text-xs sm:text-sm md:text-base text-slate-600 max-w-2xl mx-auto mt-2 leading-relaxed">
                 Cuplikan pengerjaan nyata pelancaran saluran air, wastafel, kloset, dan got tanpa bongkar menggunakan mesin rotary spiral modern.
             </p>
         </div>
 
-        <!-- 4 Curated Real Gallery Cards (Mobile Horizontal Swipe Carousel, Grid on Desktop) -->
+        <!-- 4 Curated Real Gallery Cards -->
         <div class="flex overflow-x-auto snap-x snap-mandatory gap-3 sm:gap-4 lg:gap-6 pb-4 sm:pb-0 mobile-scrollbar touch-pan-x touch-pan-y sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible -mx-4 px-4 sm:mx-0 sm:px-0" style="touch-action: pan-x pan-y; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;">
             @foreach($fourPortfolioItems as $pIdx => $item)
-            <div class="w-[82vw] min-w-[82vw] sm:w-auto sm:min-w-0 shrink-0 snap-center bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-md hover:shadow-xl hover:border-emerald-400 transition-all duration-300 flex flex-col justify-between group">
-                
+            @php
+                $cardIsCctv = str_contains(strtolower(($item['title'] ?? '') . ' ' . ($item['category'] ?? '')), 'cctv')
+                    || str_contains(strtolower($item['title'] ?? ''), 'kamera');
+            @endphp
+            <div class="w-[82vw] min-w-[82vw] sm:w-auto sm:min-w-0 shrink-0 snap-center bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-emerald-600 transition-colors flex flex-col justify-between group">
+
                 {{-- Image Box with Hover Overlay & Lightbox Click --}}
                 <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-900 cursor-pointer"
                      @click="openModal = true; modalImg = '{{ $item['image'] }}'; modalTitle = '{{ addslashes($item['title']) }}'; modalDesc = '{{ addslashes($item['description']) }}'; modalCategory = '{{ $item['category'] }}'; modalLocation = '{{ $item['location'] }}'; modalUrl = '{{ $item['url'] }}'">
-                    
+
                     <img src="{{ $item['image'] }}"
                          alt="{{ $item['title'] }} - Rootera Plumbing {{ $locName }}"
                          loading="lazy"
@@ -245,22 +248,22 @@ if ($excludeCctv && is_iterable($articlesToDisplay)) {
                          onerror="this.onerror=null;this.src='/images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp';">
 
                     {{-- Badges --}}
-                    <span class="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 bg-slate-900/90 text-emerald-400 border border-emerald-500/30 text-[10px] sm:text-xs font-extrabold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full backdrop-blur-sm uppercase z-10 shadow-sm">
-                        🏷️ {{ $item['category'] }}
+                    <span class="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 bg-slate-900 text-emerald-300 border border-slate-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase z-10">
+                        {{ $item['category'] }}
                     </span>
                     @if(!empty($item['is_fallback']))
-                        <span class="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 bg-slate-900/90 text-amber-300 border border-amber-500/40 text-[10px] sm:text-xs font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full backdrop-blur-sm z-10 shadow-sm" title="Proyek Referensi Regional Hub">
-                            🛡️ Referensi ({{ $item['location'] }})
+                        <span class="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 bg-slate-900 text-amber-300 border border-slate-700 text-[10px] font-bold px-2 py-0.5 rounded z-10" title="Proyek Referensi Regional Hub">
+                            Referensi ({{ $item['location'] }})
                         </span>
                     @else
-                        <span class="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 bg-emerald-600/90 text-white text-[10px] sm:text-xs font-extrabold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full backdrop-blur-sm z-10 shadow-sm">
-                            📍 {{ $item['location'] }}
+                        <span class="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded z-10">
+                            {{ $item['location'] }}
                         </span>
                     @endif
 
                     {{-- Hover Overlay & Eye Icon Button --}}
-                    <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
-                        <span class="bg-emerald-500 hover:bg-emerald-400 text-white px-3 py-1.5 rounded-full font-extrabold text-xs flex items-center gap-1.5 shadow-lg transform group-hover:scale-105 transition-all">
+                    <div class="absolute inset-0 bg-slate-900/35 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center z-20">
+                        <span class="bg-emerald-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs flex items-center gap-1.5">
                             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
                             <span>Pratinjau Foto</span>
                         </span>
@@ -268,9 +271,9 @@ if ($excludeCctv && is_iterable($articlesToDisplay)) {
                 </div>
 
                 {{-- Card Content Body --}}
-                <div class="p-3.5 sm:p-4 flex-grow flex flex-col justify-between">
+                <div class="p-4 flex-grow flex flex-col justify-between">
                     <div>
-                        <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug group-hover:text-emerald-600 transition-colors line-clamp-2">
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug group-hover:text-emerald-700 transition-colors line-clamp-2">
                             <a href="{{ $item['url'] }}" class="text-inherit no-underline">
                                 {{ $item['title'] }}
                             </a>
@@ -280,33 +283,39 @@ if ($excludeCctv && is_iterable($articlesToDisplay)) {
                         </p>
 
                         {{-- Technical Badges --}}
-                        <div class="flex flex-wrap gap-1 mt-2">
+                        <div class="flex flex-wrap gap-1 mt-2.5">
                             @if(!empty($item['tool_used']))
-                                <span class="bg-blue-50 text-blue-700 border border-blue-200/80 text-[10px] font-semibold px-1.5 py-0.5 rounded flex items-center gap-0.5" title="Alat yang digunakan">
-                                    🛠️ <span class="truncate max-w-[110px]">{{ $item['tool_used'] }}</span>
+                                <span class="bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-semibold px-1.5 py-0.5 rounded flex items-center" title="Alat yang digunakan">
+                                    <span class="truncate max-w-[120px]">{{ $item['tool_used'] }}</span>
                                 </span>
                             @endif
                             @if(!empty($item['pipe_specs']))
-                                <span class="bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-semibold px-1.5 py-0.5 rounded flex items-center gap-0.5">
-                                    📏 {{ $item['pipe_specs'] }} @if(!empty($item['pipe_length']))({{ $item['pipe_length'] }})@endif
+                                <span class="bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-semibold px-1.5 py-0.5 rounded">
+                                    {{ $item['pipe_specs'] }} @if(!empty($item['pipe_length']))({{ $item['pipe_length'] }})@endif
                                 </span>
                             @endif
-                            <span class="bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[10px] font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5">
-                                🛡️ Garansi {{ $item['warranty_days'] ?? 30 }} Hari
-                            </span>
+                            @if($cardIsCctv)
+                                <span class="bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+                                    Diagnostik Visual HD
+                                </span>
+                            @else
+                                <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-1.5 py-0.5 rounded">
+                                    Garansi {{ $item['warranty_days'] ?? 30 }} Hari
+                                </span>
+                            @endif
                         </div>
                     </div>
 
                     {{-- Card Footer Action Buttons --}}
                     <div class="pt-3 border-t border-slate-100 mt-3 flex items-center justify-between gap-2">
-                        <a href="{{ $item['url'] }}" class="text-xs font-bold text-slate-700 hover:text-emerald-600 transition-colors no-underline flex items-center gap-1">
-                            <span>Studi Kasus</span><span>→</span>
+                        <a href="{{ $item['url'] }}" class="text-xs font-bold text-slate-800 hover:text-emerald-700 transition-colors no-underline flex items-center gap-1">
+                            <span>Studi Kasus</span><span aria-hidden="true">-&gt;</span>
                         </a>
                         <a href="https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text={{ urlencode('Halo Rootera, saya ingin konsultasi penanganan seperti ' . $item['title'] . ' di area ' . $locName) }}"
                            target="_blank"
                            rel="noopener noreferrer"
-                           class="bg-emerald-100 hover:bg-emerald-500 text-emerald-800 hover:text-white text-xs font-bold px-2.5 py-1 rounded-full transition-all duration-200 no-underline shrink-0 flex items-center gap-1 shadow-sm">
-                            <span>💬 Konsultasi</span>
+                           class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-lg transition-colors no-underline shrink-0">
+                            Konsultasi
                         </a>
                     </div>
                 </div>
@@ -317,64 +326,67 @@ if ($excludeCctv && is_iterable($articlesToDisplay)) {
 
         {{-- Mobile Visual Scroll Indicator --}}
         <div class="sm:hidden flex items-center justify-center gap-1.5 mt-3 select-none">
-            <span class="w-6 h-1.5 rounded-full bg-emerald-500"></span>
+            <span class="w-6 h-1.5 rounded-full bg-emerald-600"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
         </div>
 
         {{-- Call-To-Action Button to Main Gallery Page --}}
-        <div class="text-center mt-6 md:mt-10">
-            <a href="{{ route('galeri') }}" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white px-6 py-3 rounded-full font-extrabold text-xs md:text-sm text-decoration-none shadow-md transition-all">
-                <span>Lihat Portofolio &amp; Dokumentasi Lengkap di Galeri Kami →</span>
+        <div class="text-center mt-8 md:mt-10">
+            <a href="{{ route('galeri') }}" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white px-6 py-3 rounded-xl font-bold text-xs md:text-sm no-underline transition-colors">
+                <span>Lihat Portofolio &amp; Dokumentasi Lengkap</span>
+                <span aria-hidden="true">-&gt;</span>
             </a>
         </div>
 
-        {{-- Lightbox Modal Container (Alpine.js Responsive Overlay) --}}
-        <div x-show="openModal" 
+        {{-- Lightbox Modal Container --}}
+        <div x-show="openModal"
              x-cloak
-             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0"
              x-transition:enter-end="opacity-100"
-             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave="transition ease-in duration-150"
              x-transition:leave-start="opacity-100"
              x-transition:leave-end="opacity-0"
              @keydown.escape.window="openModal = false"
-             class="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
-            
-            <div @click.away="openModal = false" 
-                 class="relative bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 transform transition-all my-8">
-                
+             class="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-slate-900/85 overflow-y-auto">
+
+            <div @click.away="openModal = false"
+                 class="relative bg-white rounded-2xl max-w-3xl w-full overflow-hidden border border-slate-200 my-8">
+
                 {{-- Close Button X --}}
-                <button @click="openModal = false" 
-                        class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white font-bold text-lg flex items-center justify-center transition-transform hover:scale-110 active:scale-95 shadow-md">
-                    ✕
+                <button @click="openModal = false"
+                        type="button"
+                        aria-label="Tutup"
+                        class="absolute top-4 right-4 z-30 w-9 h-9 rounded-lg bg-slate-900 text-white font-bold text-lg flex items-center justify-center hover:bg-slate-800 transition-colors">
+                    &times;
                 </button>
 
                 {{-- Modal Image Container --}}
-                <div class="relative aspect-video w-full bg-slate-950 overflow-hidden flex items-center justify-center">
+                <div class="relative aspect-video w-full bg-slate-900 overflow-hidden flex items-center justify-center">
                     <img :src="modalImg" :alt="modalTitle" class="w-full h-full object-contain">
-                    
+
                     <div class="absolute top-4 left-4 flex items-center gap-2">
-                        <span class="bg-slate-900/90 text-emerald-400 border border-emerald-500/30 text-xs font-extrabold px-3 py-1 rounded-full uppercase shadow-md" x-text="'🏷️ ' + modalCategory"></span>
-                        <span class="bg-emerald-600/90 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-md" x-text="'📍 ' + modalLocation"></span>
+                        <span class="bg-slate-900 text-emerald-300 border border-slate-700 text-xs font-bold px-3 py-1 rounded-md uppercase" x-text="modalCategory"></span>
+                        <span class="bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-md" x-text="modalLocation"></span>
                     </div>
                 </div>
 
                 {{-- Modal Content Body --}}
                 <div class="p-6 md:p-8 bg-white">
-                    <h3 class="text-lg md:text-2xl font-extrabold text-slate-900 leading-tight" x-text="modalTitle"></h3>
+                    <h3 class="text-lg md:text-2xl font-extrabold text-slate-900 leading-tight font-['Plus_Jakarta_Sans',sans-serif]" x-text="modalTitle"></h3>
                     <p class="text-xs md:text-sm text-slate-600 mt-3 leading-relaxed" x-text="modalDesc"></p>
 
-                    <div class="mt-6 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <a :href="modalUrl" class="text-xs md:text-sm font-bold text-slate-700 hover:text-emerald-600 underline">
-                            Lihat Halaman Detail Portofolio →
+                    <div class="mt-6 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <a :href="modalUrl" class="text-xs md:text-sm font-bold text-slate-800 hover:text-emerald-700 underline">
+                            Lihat Halaman Detail Portofolio
                         </a>
-                        <a :href="'https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text=' + encodeURIComponent('Halo Rootera, saya ingin konsultasi penanganan seperti ' + modalTitle + ' di area {{ $locName }}')" 
+                        <a :href="'https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text=' + encodeURIComponent('Halo Rootera, saya ingin konsultasi penanganan seperti ' + modalTitle + ' di area {{ $locName }}')"
                            target="_blank"
-                           rel="noopener noreferrer" 
-                           class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs md:text-sm px-6 py-3 rounded-full shadow-md text-center transition-transform active:scale-95 flex items-center justify-center gap-2 no-underline">
-                            <span>💬 Konsultasi Sekarang via WA</span>
+                           rel="noopener noreferrer"
+                           class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs md:text-sm px-6 py-3 rounded-xl text-center transition-colors no-underline">
+                            Konsultasi Sekarang via WA
                         </a>
                     </div>
                 </div>
@@ -385,31 +397,31 @@ if ($excludeCctv && is_iterable($articlesToDisplay)) {
     </div>
 </section>
 
-<!-- Section 3: Video Reels & Knowledge Guide Showcase (Clean Modern Card Style) -->
-<section class="bg-slate-50 border-t border-slate-200/80 py-12 md:py-16 px-4 relative overflow-hidden" id="video-dokumentasi">
-    <div class="max-w-6xl mx-auto relative z-10">
-        
+<!-- Section 3: Video Reels & Knowledge Guide Showcase -->
+<section class="bg-white border-b border-slate-200 py-12 md:py-16 px-4" id="video-dokumentasi">
+    <div class="max-w-7xl mx-auto">
+
         <!-- Header Video Showcase -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 md:mb-10">
             <div>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-950 font-bold text-xs uppercase tracking-wider mb-2">
-                    🎬 EDUKASI &amp; VIDEO PANDUAN
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider mb-2">
+                    Edukasi &amp; Video Panduan
                 </span>
-                <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
                     Edukasi &amp; Solusi Perawatan Saluran untuk Warga {{ $locName }}
                 </h2>
                 <p class="text-slate-600 text-sm md:text-base max-w-2xl mt-2 leading-relaxed">
-                    Video penanganan pengerjaan pipa tersumbat lemak beku &amp; kerak menggunakan mesin fleksibel Ridgid &amp; Hydro Jetting di {{ $locName }}.
+                    Video penanganan pengerjaan pipa tersumbat lemak beku &amp; kerak menggunakan mesin fleksibel RIDGID &amp; Hydro-Jetting di {{ $locName }}.
                 </p>
             </div>
             <div>
-                <a href="https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text={{ urlencode('Halo Rootera, saya ingin pesan layanan pipa mampet untuk area ' . $locName) }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#0B192C] hover:bg-blue-900 text-white font-bold text-sm px-5 py-3 rounded-xl shadow-md transition-all duration-200 no-underline">
-                    <span>📞 Panggil Teknisi (24 Jam)</span>
+                <a href="https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text={{ urlencode('Halo Rootera, saya ingin pesan layanan pipa mampet untuk area ' . $locName) }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors no-underline">
+                    <span>Panggil Teknisi (24 Jam)</span>
                 </a>
             </div>
         </div>
 
-        <!-- Clean Modern Video Cards (Horizontal Snap Carousel on Mobile, Grid on Desktop) -->
+        <!-- Clean Modern Video Cards -->
         <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 mobile-scrollbar touch-pan-x touch-pan-y px-4 -mx-4 md:grid md:grid-cols-3 md:gap-6 md:pb-0 md:px-0 md:mx-0" style="touch-action: pan-x pan-y; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;">
             @foreach($articlesToDisplay as $artIdx => $art)
             <?php
@@ -418,42 +430,42 @@ if ($excludeCctv && is_iterable($articlesToDisplay)) {
                 $artSlug = $isArtObj ? $art->slug : ($art['slug'] ?? '#');
                 $artCategory = $isArtObj ? (strtoupper($art->category ?? 'EDUKASI & VIDEO PANDUAN')) : ($art['category'] ?? 'EDUKASI & VIDEO PANDUAN');
                 $artUrl = ($artSlug && $artSlug !== '#') ? url('/blog/' . $artSlug) : route('blog');
-                
+
                 if ($isArtObj) {
                     $artThumb = $art->thumbnail_url;
-                    $artDuration = '⏱ ' . ($art->reading_time ?? 1) . ' mnt';
+                    $artDuration = ($art->reading_time ?? 1) . ' mnt baca';
                     $artDate = $art->published_at ? $art->published_at->format('d M Y') : 'Terbaru';
                     $artViews = number_format($art->views ?? 1250);
                     $artAuthor = $art->author ?: 'Rootera Plumbing';
                     $artExcerpt = $art->excerpt ?: 'Klik untuk membaca artikel panduan penanganan pipa mampet teknisi Rootera di lapangan.';
                 } else {
                     $artThumb = $art['thumbnail'] ?? $toolkitImages['ridgid_k50']['url'];
-                    $artDuration = $art['duration'] ?? '⏱ 1 mnt';
+                    $artDuration = $art['duration'] ?? '1 mnt';
                     $artDate = $art['published_at'] ?? 'Terbaru';
                     $artViews = $art['views'] ?? '1.2k';
                     $artAuthor = $art['author'] ?? 'Rootera Plumbing';
                     $artExcerpt = $art['excerpt'] ?? 'Klik untuk membaca artikel panduan penanganan pipa mampet teknisi Rootera di lapangan.';
                 }
             ?>
-            <a href="{{ $artUrl }}" class="w-[82vw] max-w-[320px] flex-shrink-0 snap-center md:w-auto bg-white rounded-2xl shadow-sm hover:shadow-md border border-slate-100 overflow-hidden flex flex-col justify-between transition-all duration-300 group block text-left text-slate-800 no-underline">
+            <a href="{{ $artUrl }}" class="w-[82vw] max-w-[320px] flex-shrink-0 snap-center md:w-auto bg-white rounded-xl border border-slate-200 hover:border-emerald-600 overflow-hidden flex flex-col justify-between transition-colors group block text-left text-slate-800 no-underline">
                 <!-- Thumbnail Container -->
                 <div class="relative aspect-video w-full overflow-hidden bg-slate-100">
                     <img src="{{ $artThumb }}" alt="{{ $artTitle }} - Rootera Plumbing" width="480" height="270" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='{{ asset('assets/TOOLKIT/mesin-rooter-ridgid-k50-spiral-baja.webp') }}';">
-                    
+
                     <!-- Category Badge Top-Left -->
-                    <span class="absolute top-3 left-3 bg-[#0B192C] text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider shadow-sm z-10">
+                    <span class="absolute top-3 left-3 bg-slate-900 text-white text-[10px] font-bold px-2.5 py-1 rounded uppercase tracking-wider z-10">
                         {{ $artCategory }}
                     </span>
 
                     <!-- Play Video Button Center -->
                     <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
-                        <div class="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-red-500 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-full bg-rose-600 text-white flex items-center justify-center group-hover:scale-105 group-hover:bg-rose-500 transition-all">
                             <svg class="w-5 h-5 fill-current translate-x-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                         </div>
                     </div>
 
                     <!-- Duration Badge Bottom-Right -->
-                    <span class="absolute bottom-3 right-3 bg-slate-900/80 text-white text-[11px] font-semibold px-2 py-0.5 rounded-md backdrop-blur-sm z-10 flex items-center gap-1">
+                    <span class="absolute bottom-3 right-3 bg-slate-900 text-white text-[11px] font-semibold px-2 py-0.5 rounded z-10">
                         {{ $artDuration }}
                     </span>
                 </div>
@@ -461,27 +473,24 @@ if ($excludeCctv && is_iterable($articlesToDisplay)) {
                 <!-- Card Content Body -->
                 <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                     <div>
-                        <!-- Metadata: Date & Views -->
                         <div class="flex items-center gap-3 text-xs text-slate-500 mb-2 font-medium">
-                            <span class="flex items-center gap-1">📅 {{ $artDate }}</span>
-                            <span class="flex items-center gap-1">👁 {{ $artViews }} views</span>
+                            <span>{{ $artDate }}</span>
+                            <span>&bull;</span>
+                            <span>{{ $artViews }} views</span>
                         </div>
 
-                        <!-- Article/Video Title -->
-                        <h3 class="font-bold text-slate-900 text-base group-hover:text-blue-900 transition-colors line-clamp-2 leading-snug mb-2">
+                        <h3 class="font-bold text-slate-900 text-base group-hover:text-emerald-700 transition-colors line-clamp-2 leading-snug mb-2 font-['Plus_Jakarta_Sans',sans-serif]">
                             {{ $artTitle }}
                         </h3>
 
-                        <!-- Excerpt / Snippet -->
                         <p class="line-clamp-2 text-slate-600 text-sm leading-relaxed mb-4">
                             {{ $artExcerpt }}
                         </p>
                     </div>
 
-                    <!-- Card Footer -->
                     <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs mt-auto">
-                        <span class="font-medium text-slate-500">✍️ {{ $artAuthor }}</span>
-                        <span class="font-bold text-[#0B192C] group-hover:text-blue-600 flex items-center gap-1 transition-colors">Tonton Video →</span>
+                        <span class="font-medium text-slate-500">{{ $artAuthor }}</span>
+                        <span class="font-bold text-slate-900 group-hover:text-emerald-700 flex items-center gap-1 transition-colors">Tonton Video -&gt;</span>
                     </div>
                 </div>
             </a>
@@ -489,14 +498,15 @@ if ($excludeCctv && is_iterable($articlesToDisplay)) {
         </div>
         <!-- Mobile Visual Scroll Indicator -->
         <div class="md:hidden flex items-center justify-center gap-1.5 mt-2">
-            <span class="w-6 h-1.5 rounded-full bg-blue-600"></span>
+            <span class="w-6 h-1.5 rounded-full bg-slate-900"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
         </div>
 
-        <div class="text-center mt-10 md:mt-12">
-            <a href="{{ route('blog') }}" class="inline-flex items-center gap-2 border border-slate-300 text-slate-700 bg-white hover:bg-slate-100 hover:border-slate-400 px-6 py-3 rounded-full font-bold text-sm shadow-sm transition-all duration-200 no-underline">
-                <span>Lihat Semua Video &amp; Panduan Pengetahuan Lengkap →</span>
+        <div class="text-center mt-10">
+            <a href="{{ route('blog') }}" class="inline-flex items-center gap-2 border border-slate-300 text-slate-800 bg-white hover:bg-slate-50 hover:border-slate-400 px-6 py-3 rounded-xl font-bold text-sm transition-colors no-underline">
+                <span>Lihat Semua Video &amp; Panduan Lengkap</span>
+                <span aria-hidden="true">-&gt;</span>
             </a>
         </div>
 

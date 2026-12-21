@@ -51,81 +51,76 @@ $catFaqSchema = [
 
 @section('content')
 <!-- Hero Category Section -->
-<section style="background: linear-gradient(135deg, #0A2E78 0%, #04122C 100%); color: #ffffff; padding: 4rem 1.5rem; border-bottom: 4px solid #169F81;">
-    <div style="max-width: 1000px; margin: 0 auto;">
-        
-        <div style="display: flex; items-center; gap: 0.5rem; color: #2dd4bf; font-size: 0.88rem; font-weight: 700; margin-bottom: 1rem;">
-            <a href="{{ route('faq.index') }}" style="color: #2dd4bf; text-decoration: none;">← Pusat Bantuan FAQ</a>
-            <span>/</span>
-            <span>Kategori {{ $category->name }}</span>
-        </div>
+<section class="bg-slate-50 text-slate-900 py-12 sm:py-16 px-4 sm:px-6 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto">
 
-        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-            <span style="font-size: 3rem;">{{ $category->icon }}</span>
-            <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: #ffffff; margin: 0;">
-                FAQ {{ $category->name }}
-            </h1>
-        </div>
+        <nav class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-500 mb-5" aria-label="Breadcrumb">
+            <a href="{{ route('faq.index') }}" class="text-emerald-700 hover:underline no-underline">Pusat Bantuan FAQ</a>
+            <span class="text-slate-400">/</span>
+            <span class="text-slate-900">Kategori {{ $category->name }}</span>
+        </nav>
 
-        <p style="font-size: 1.1rem; color: rgba(255,255,255,0.9); max-width: 800px; line-height: 1.6; margin-bottom: 2rem;">
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-4 font-['Plus_Jakarta_Sans',sans-serif]">
+            FAQ {{ $category->name }}
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed mb-6">
             {{ $category->description }}
         </p>
 
-        <span style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #ffffff; padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700;">
-            Daftar {{ $category->faqs->count() }} Pertanyaan &amp; Jawaban Mendalam
+        <span class="inline-flex items-center bg-white border border-slate-200 text-slate-700 px-3.5 py-1.5 rounded-full text-xs font-bold">
+            Daftar {{ $category->faqs->count() }} Pertanyaan &amp; Jawaban Teknis
         </span>
     </div>
 </section>
 
 <!-- FAQs List Section -->
-<section style="padding: 4.5rem 1.5rem; max-width: 1000px; margin: 0 auto;">
-    
-    <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+<section class="py-12 sm:py-16 px-4 sm:px-6 bg-white">
+    <div class="max-w-4xl mx-auto space-y-5">
         @forelse($category->faqs as $faq)
-            <div style="background: #ffffff; border: 1px solid #E2E8F0; border-radius: 18px; padding: 1.75rem; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
-                <h2 style="color: #0A2E78; font-size: 1.25rem; font-weight: 800; margin-bottom: 0.85rem;">
-                    <a href="{{ route('faq.show', $faq->slug) }}" style="color: inherit; text-decoration: none;">
-                        ❓ {{ $faq->question }}
+            <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+                <h2 class="text-slate-900 text-lg sm:text-xl font-extrabold mb-3 font-['Plus_Jakarta_Sans',sans-serif]">
+                    <a href="{{ route('faq.show', $faq->slug) }}" class="text-inherit hover:text-emerald-700 no-underline transition-colors">
+                        {{ $faq->question }}
                     </a>
                 </h2>
 
-                <div style="color: #475569; font-size: 1rem; line-height: 1.7; border-top: 1px solid #F1F5F9; padding-top: 1rem; margin-bottom: 1.25rem;">
+                <div class="text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-4 mb-4 prose prose-slate max-w-none">
                     {!! $faq->answer !!}
                 </div>
 
-                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #E2E8F0; padding-top: 0.85rem;">
-                    <a href="{{ route('faq.show', $faq->slug) }}" style="color: #169F81; font-weight: 700; font-size: 0.88rem; text-decoration: none;">
-                        Direct Link Halaman Pertanyaan →
+                <div class="flex flex-wrap justify-between items-center gap-3 border-t border-slate-100 pt-3.5 text-xs sm:text-sm">
+                    <a href="{{ route('faq.show', $faq->slug) }}" class="text-emerald-700 font-bold hover:underline no-underline">
+                        Halaman Detail Pertanyaan -&gt;
                     </a>
-                    <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera, saya ingin menanyakan hal ini: ' . $faq->question) }}" target="_blank" style="color: #25D366; font-weight: 700; font-size: 0.85rem; text-decoration: none;">
-                        💬 Tanya CS via WA
+                    <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera, saya ingin menanyakan hal ini: ' . $faq->question) }}" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-emerald-700 font-bold no-underline">
+                        Tanya CS via WhatsApp
                     </a>
                 </div>
             </div>
         @empty
-            <div style="text-align: center; padding: 3rem; color: #94A3B8;">
+            <div class="text-center py-12 text-slate-500 text-sm bg-slate-50 rounded-xl border border-slate-200">
                 Belum ada pertanyaan pada kategori ini.
             </div>
         @endforelse
     </div>
-
 </section>
 
 <!-- Related Categories Navigation Grid -->
 @if(isset($allCategories) && $allCategories->isNotEmpty())
-<section style="padding: 4rem 1.5rem; background: #F8FAFC; border-top: 1px solid #E2E8F0;">
-    <div style="max-width: 1100px; margin: 0 auto;">
-        <h3 style="color: #0A2E78; font-size: 1.4rem; font-weight: 800; margin-bottom: 1.5rem; text-align: center;">Kategori FAQ Lainnya</h3>
-        
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem;">
+<section class="py-12 px-4 sm:px-6 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto">
+        <h2 class="text-slate-900 text-xl sm:text-2xl font-extrabold mb-6 text-center font-['Plus_Jakarta_Sans',sans-serif]">Kategori FAQ Lainnya</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             @foreach($allCategories as $catItem)
                 @if($catItem->id !== $category->id)
-                    <a href="{{ route('faq.category', $catItem->slug) }}" style="background: #ffffff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.25rem; color: #0A2E78; text-decoration: none; display: flex; align-items: center; gap: 0.85rem;" class="hover:border-[#169F81]">
-                        <span style="font-size: 1.8rem;">{{ $catItem->icon }}</span>
+                    <a href="{{ route('faq.category', $catItem->slug) }}" class="bg-white border border-slate-200 hover:border-emerald-600 rounded-xl p-4 text-slate-900 no-underline flex items-center justify-between gap-3 transition-colors">
                         <div>
-                            <div style="font-weight: 700; font-size: 0.95rem;">{{ $catItem->name }}</div>
-                            <div style="font-size: 0.78rem; color: #64748B;">{{ $catItem->faqs_count }} Pertanyaan</div>
+                            <div class="font-bold text-sm text-slate-900">{{ $catItem->name }}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">{{ $catItem->faqs_count }} Pertanyaan</div>
                         </div>
+                        <span class="text-emerald-700 font-bold text-sm" aria-hidden="true">-&gt;</span>
                     </a>
                 @endif
             @endforeach

@@ -265,7 +265,15 @@ class Gallery extends Model
 
     public function getSolutionAndActionAttribute(): string
     {
-        return 'Tim teknisi profesional Rootera Plumbing menerjunkan alat mekanis modern tanpa membongkar struktur bangunan. Menggunakan mesin spiral rotary kabel baja lentur yang berputar dengan presisi tinggi, penyumbatan dihancurkan dari dalam. Dilanjutkan dengan pembilasan (flushing) debit air maksimum hingga aliran pipa mengalir lancar kembali 100% dan teruji bergaransi.';
+        $isCctv = ($this->category === 'cctv_inspection')
+            || str_contains(strtolower((string) $this->title), 'cctv')
+            || str_contains(strtolower((string) $this->title), 'kamera');
+
+        if ($isCctv) {
+            return 'Tim teknisi profesional Rootera Plumbing menerjunkan kamera inspeksi endoskopi HD tanpa membongkar struktur bangunan. Kamera tahan air ditelusurkan melalui jalur pipa untuk merekam kondisi dinding dalam pipa, mengidentifikasi sumber sumbatan atau retakan, serta menentukan titik lokasi secara presisi dengan transmitter lokasi.';
+        }
+
+        return 'Tim teknisi profesional Rootera Plumbing menerjunkan alat mekanis modern tanpa membongkar struktur bangunan. Menggunakan mesin spiral rotary kabel baja lentur yang berputar dengan presisi tinggi, penyumbatan dihancurkan dari dalam. Dilanjutkan dengan pembilasan (flushing) debit air maksimum hingga aliran pipa mengalir lancar kembali.';
     }
 
     public function getProjectClientTypeAttribute(): string
@@ -332,6 +340,31 @@ class Gallery extends Model
 
     public function getFaqItemsAttribute(): array
     {
+        $isCctv = ($this->category === 'cctv_inspection')
+            || str_contains(strtolower((string) $this->title), 'cctv')
+            || str_contains(strtolower((string) $this->title), 'kamera');
+
+        if ($isCctv) {
+            return [
+                [
+                    'q' => 'Apakah inspeksi kamera CCTV pipa perlu membongkar lantai atau ubin keramik?',
+                    'a' => 'Tidak perlu. Kamera endoskopi fleksibel dimasukkan langsung melalui akses saluran atau clean-out sehingga struktur keramik dan bangunan tetap utuh.'
+                ],
+                [
+                    'q' => 'Berapa lama proses inspeksi kamera CCTV pipa berlangsung?',
+                    'a' => 'Rata-rata pengerjaan inspeksi dan perekaman video kondisi pipa memakan waktu 30 hingga 60 menit tergantung panjang dan percabangan jalur pipa.'
+                ],
+                [
+                    'q' => 'Apa hasil yang diperoleh dari layanan inspeksi kamera CCTV pipa?',
+                    'a' => 'Pelanggan menerima rekaman video HD kondisi bagian dalam pipa, identifikasi jenis sumbatan atau kerusakan struktur, serta rekomendasi tindakan teknis yang tepat.'
+                ],
+                [
+                    'q' => 'Berapa biaya jasa inspeksi kamera CCTV pipa di Rootera Plumbing?',
+                    'a' => 'Biaya transparan sesuai panjang jalur pipa, sektor properti, dan wilayah layanan. Silakan konsultasikan lokasi Anda melalui WhatsApp untuk memperoleh estimasi sebelum teknisi meluncur.'
+                ]
+            ];
+        }
+
         return [
             [
                 'q' => 'Apakah proses pelancaran ini membongkar lantai atau ubin keramik?',

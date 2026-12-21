@@ -12,22 +12,26 @@
 @if(!empty($landmarks) && is_array($landmarks))
 @php
     $displayDistrict = $districtName ?: $locationShort;
-    $waBase          = 'https://wa.me/' . ltrim($whatsappNumber, '+');
+    $cleanWa         = preg_replace('/\D+/', '', (string) $whatsappNumber);
+    if ($cleanWa === '' || $cleanWa === '6281300000000') {
+        $cleanWa = '6281385404000';
+    }
+    $waBase = 'https://wa.me/' . $cleanWa;
 @endphp
 
-<section class="bg-gradient-to-b from-emerald-50/40 via-white to-white py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80">
+<section class="bg-slate-50 py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
     <div class="max-w-7xl mx-auto">
 
         {{-- Section Header --}}
         <div class="text-center max-w-2xl mx-auto mb-9 md:mb-12">
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs uppercase tracking-widest mb-3">
-                📍 Jangkauan Mikro Kelurahan
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-xs uppercase tracking-widest mb-3">
+                Jangkauan Mikro Kelurahan
             </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Cakupan Kelurahan & Titik Layanan di {{ $displayDistrict }}
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
+                Cakupan Kelurahan &amp; Titik Layanan di {{ $displayDistrict }}
             </h2>
             <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed max-w-xl mx-auto">
-                Armada teknisi Rootera disiagakan di pos siaga terdekat (<strong class="text-slate-800">{{ $dispatchHub }}</strong>), siap meluncur cepat memberikan penanganan pipa mampet ke seluruh kelurahan berikut:
+                Armada teknisi Rootera disiagakan di pos terdekat (<strong class="text-slate-900">{{ $dispatchHub }}</strong>), siap meluncur menangani saluran pipa &amp; drainase mampet tanpa bongkar ke seluruh area berikut:
             </p>
         </div>
 
@@ -39,16 +43,13 @@
             @endphp
             <a href="{{ $waBase }}?text={{ $waText }}"
                target="_blank"
-               rel="noopener"
-               class="group flex flex-col bg-white border border-slate-200 hover:border-emerald-500 rounded-2xl p-3.5 sm:p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 text-left">
+               rel="noopener noreferrer"
+               class="group flex flex-col bg-white border border-slate-200 hover:border-emerald-600 rounded-xl p-3.5 sm:p-4 transition-colors text-left no-underline">
 
-                {{-- Pulsing active dot + pin icon --}}
-                <div class="flex items-center gap-2 mb-2.5">
-                    <span class="relative flex h-2.5 w-2.5 shrink-0">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
-                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                    </span>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-600">Siaga Aktif</span>
+                {{-- Static active indicator --}}
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-700">Siaga Aktif</span>
                 </div>
 
                 {{-- Village Name --}}
@@ -57,9 +58,9 @@
                 </div>
 
                 {{-- Micro CTA --}}
-                <div class="mt-2.5 text-[11px] font-bold text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                <div class="mt-2.5 text-[11px] font-bold text-slate-500 group-hover:text-emerald-700 transition-colors flex items-center gap-1">
                     <span>Siaga Meluncur</span>
-                    <span class="group-hover:translate-x-0.5 transition-transform duration-150">→</span>
+                    <span aria-hidden="true">-&gt;</span>
                 </div>
 
             </a>
@@ -67,11 +68,11 @@
         </div>
 
         {{-- Callout Jaminan Cakupan Penuh --}}
-        <div class="mt-7 md:mt-9 bg-white border border-slate-200 rounded-2xl px-5 sm:px-6 py-4 flex items-start sm:items-center gap-3 shadow-sm">
-            <span class="text-emerald-500 text-xl shrink-0 mt-0.5 sm:mt-0">🌐</span>
+        <div class="mt-7 md:mt-9 bg-white border border-slate-200 rounded-xl px-5 sm:px-6 py-4 flex items-start sm:items-center gap-3">
+            <svg class="w-5 h-5 text-emerald-700 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                <strong class="text-slate-800">Rumah atau ruko Anda berada di luar titik kelurahan di atas?</strong>
-                Jangan khawatir, seluruh area <strong class="text-slate-800">{{ $displayDistrict }}</strong> dan sekitarnya tetap kami jangkau tanpa biaya tambahan transport.
+                <strong class="text-slate-900">Rumah atau ruko Anda berada di luar titik kelurahan di atas?</strong>
+                Seluruh area <strong class="text-slate-900">{{ $displayDistrict }}</strong> dan sekitarnya tetap kami jangkau tanpa biaya survei tambahan.
             </p>
         </div>
 
