@@ -129,7 +129,7 @@ class ProjectGallery extends Model
         return "Pengerjaan {$this->title}" . ($loc ? " di {$loc}" : "") . " - Rootera Plumbing";
     }
 
-    protected function resolveAssetUrl(?string $rawPath, string $fallback = 'images/JnJ.jpeg'): string
+    protected function resolveAssetUrl(?string $rawPath, string $fallback = 'images/JnJ.webp'): string
     {
         if (empty($rawPath)) {
             return asset($fallback);
@@ -161,12 +161,12 @@ class ProjectGallery extends Model
 
     public function getAfterImageUrlAttribute(): string
     {
-        return $this->resolveAssetUrl($this->after_image, 'images/ridgid.jpeg');
+        return $this->resolveAssetUrl($this->after_image, 'images/ridgid.webp');
     }
 
     public function getBeforeImageUrlAttribute(): string
     {
-        return $this->resolveAssetUrl($this->before_image, 'images/JnJ.jpeg');
+        return $this->resolveAssetUrl($this->before_image, 'images/JnJ.webp');
     }
 
     public function getDisplayThumbnailAttribute(): string
@@ -177,7 +177,7 @@ class ProjectGallery extends Model
         if ($this->before_image) {
             return $this->before_image_url;
         }
-        return asset('images/ridgid.jpeg');
+        return asset('images/ridgid.webp');
     }
 
     public function getCategoryLabelAttribute(): string

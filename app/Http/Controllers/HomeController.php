@@ -19,7 +19,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $html = Cache::remember('home_page_html_v5', 86400, function () {
+        $html = Cache::remember('home_page_html_v6', 86400, function () {
             $serviceCategories = ServiceCategory::where('is_active', true)
                 ->orderBy('sort_order')
                 ->get();

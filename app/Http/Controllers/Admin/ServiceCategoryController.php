@@ -92,6 +92,6 @@ class ServiceCategoryController extends Controller
         Cache::forget('active_service_categories');
         Cache::forget('sitemap_services_xml_v5');
         Cache::forget('sitemap_index_xml_v5');
-        Cache::forget('home_page_html_v5');
+        Cache::forget('home_page_html_v6');
     }
 }

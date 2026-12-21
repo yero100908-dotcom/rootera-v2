@@ -4,186 +4,162 @@
             'name' => 'Mie Gacoan',
             'category' => 'Restoran & F&B',
             'logo' => asset('assets/mitra/gacoan-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Pelancaran Pipa Outlet Mie Gacoan - Rootera Plumbing',
+            'alt' => 'Dokumentasi pelancaran pipa outlet Mie Gacoan oleh Rootera Plumbing',
         ],
         [
             'name' => 'KFC Indonesia',
             'category' => 'Restoran & F&B',
             'logo' => asset('assets/mitra/kfc-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Maintenance Grease Trap KFC Indonesia - Rootera Plumbing',
+            'alt' => 'Dokumentasi maintenance grease trap KFC Indonesia oleh Rootera Plumbing',
         ],
         [
             'name' => 'McDonald\'s',
             'category' => 'Restoran & F&B',
             'logo' => asset('assets/mitra/mcd-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Inspeksi CCTV Pipe McDonald\'s - Rootera Plumbing',
+            'alt' => 'Dokumentasi inspeksi pipa McDonald\'s oleh Rootera Plumbing',
         ],
         [
             'name' => 'Pertamina Sunter',
             'category' => 'Transportasi & BUMN',
             'logo' => asset('assets/mitra/pertamina-sunter-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Drainase SPBU Pertamina Sunter - Rootera Plumbing',
+            'alt' => 'Dokumentasi drainase SPBU Pertamina Sunter oleh Rootera Plumbing',
         ],
         [
             'name' => 'Restoran Kembang Bawang',
             'category' => 'Restoran & F&B',
             'logo' => asset('assets/mitra/restoran-kembang-bawang-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Pelancaran Wastafel Restoran Kembang Bawang - Rootera Plumbing',
+            'alt' => 'Dokumentasi pelancaran wastafel Restoran Kembang Bawang oleh Rootera Plumbing',
         ],
         [
             'name' => 'Restoran Riase',
             'category' => 'Restoran & F&B',
             'logo' => asset('assets/mitra/restoran-riase-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Ridgid Cleaning Restoran Riase - Rootera Plumbing',
+            'alt' => 'Dokumentasi RIDGID cleaning Restoran Riase oleh Rootera Plumbing',
         ],
         [
             'name' => 'Richeese Factory',
             'category' => 'Restoran & F&B',
             'logo' => asset('assets/mitra/richeese-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Hydro Jetting Richeese Factory - Rootera Plumbing',
+            'alt' => 'Dokumentasi hydro-jetting Richeese Factory oleh Rootera Plumbing',
         ],
         [
             'name' => 'Stasiun KAI Lempuyangan',
             'category' => 'Transportasi & BUMN',
             'logo' => asset('assets/mitra/stasiun-kai-lempuyangan-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Drainase Stasiun KAI Lempuyangan - Rootera Plumbing',
+            'alt' => 'Dokumentasi drainase Stasiun KAI Lempuyangan oleh Rootera Plumbing',
         ],
         [
             'name' => 'Superindo Supermarket',
             'category' => 'Mall & Supermarket',
             'logo' => asset('assets/mitra/superindo-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Maintenance Saluran Superindo - Rootera Plumbing',
+            'alt' => 'Dokumentasi maintenance saluran Superindo oleh Rootera Plumbing',
         ],
         [
             'name' => 'Sushi Tei',
             'category' => 'Restoran & F&B',
             'logo' => asset('assets/mitra/sushi-tei-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Perawatan Pipa Kitchen Sushi Tei - Rootera Plumbing',
+            'alt' => 'Dokumentasi perawatan pipa kitchen Sushi Tei oleh Rootera Plumbing',
         ],
         [
             'name' => 'Sushi Yay!',
             'category' => 'Restoran & F&B',
             'logo' => asset('assets/mitra/sushi-yay-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Unclogging Waste Line Sushi Yay! - Rootera Plumbing',
+            'alt' => 'Dokumentasi pelancaran saluran Sushi Yay! oleh Rootera Plumbing',
         ],
         [
             'name' => 'Honda Service Center',
             'category' => 'Otomotif & Industri',
             'logo' => asset('assets/mitra/testimoni-honda-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Pit Drain Honda Service Center - Rootera Plumbing',
+            'alt' => 'Dokumentasi pit drain Honda Service Center oleh Rootera Plumbing',
         ],
         [
             'name' => 'Restoran CFC',
             'category' => 'Restoran & F&B',
             'logo' => asset('assets/mitra/testimoni-restoran-cfc-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Kitchen Sink Restoran CFC - Rootera Plumbing',
+            'alt' => 'Dokumentasi kitchen sink Restoran CFC oleh Rootera Plumbing',
         ],
         [
             'name' => 'Haka Dimsum Shop',
             'category' => 'Restoran & F&B',
             'logo' => asset('assets/mitra/testimoni-restoran-haka-dimsum-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Night Shift Maintenance Haka Dimsum - Rootera Plumbing',
+            'alt' => 'Dokumentasi maintenance saluran Haka Dimsum Shop oleh Rootera Plumbing',
         ],
         [
             'name' => 'Seporsi Mie Kari',
             'category' => 'Restoran & F&B',
             'logo' => asset('assets/mitra/testimoni-restoran-seporsi-mie-kari-mitra-kepercayaan-rootera-plumbing-jasa-saluran-pipa-mampet.webp'),
-            'alt' => 'Foto Dokumentasi Pembersihan Lemak Seporsi Mie Kari - Rootera Plumbing',
+            'alt' => 'Dokumentasi pembersihan lemak Seporsi Mie Kari oleh Rootera Plumbing',
         ],
     ];
 @endphp
 
-<section id="partners-section" aria-labelledby="partners-heading" class="relative pt-10 sm:pt-14 md:pt-16 pb-14 sm:pb-14 md:pb-16 bg-gradient-to-br from-[#0B2545] via-[#0D3B66] to-[#071930] text-white overflow-hidden border-t border-white/10 scroll-mt-24 sm:scroll-mt-28">
-    {{-- Ambient Lighting --}}
-    <div class="absolute -top-32 left-1/4 w-[500px] h-[300px] bg-emerald-500/10 blur-[100px] pointer-events-none rounded-full" aria-hidden="true"></div>
-    <div class="absolute bottom-0 right-1/4 w-[500px] h-[300px] bg-cyan-500/10 blur-[100px] pointer-events-none rounded-full" aria-hidden="true"></div>
+<section id="partners-section" aria-labelledby="partners-heading" class="bg-white text-[#0F172A] py-12 sm:py-16 lg:py-20 border-b border-[#E2E8F0] scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {{-- Section Header & CTA Link --}}
-        <div class="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-8 md:mb-10 text-center sm:text-left">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
             <div>
-                <span class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/30 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">
-                    🤝 Kemitraan &amp; Kepercayaan B2B
+                <span class="inline-block px-3 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[#059669] text-[11px] font-bold uppercase tracking-wider mb-2">
+                    Kemitraan Komersial &amp; B2B
                 </span>
-                <h2 id="partners-heading" class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
-                    Mitra &amp; Klien <span class="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">Kepercayaan Kami</span>
+                <h2 id="partners-heading" class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">
+                    Mitra &amp; Klien Kepercayaan Rootera Plumbing
                 </h2>
             </div>
-            
-            {{-- CTA Button to Full Portfolio Page --}}
-            <a href="{{ route('tentang-kami.portofolio-klien') }}" 
-               class="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-5 sm:py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 hover:border-emerald-400/50 text-white font-bold text-xs sm:text-sm rounded-xl backdrop-blur-md transition-all group shrink-0 w-full sm:w-auto mt-1 sm:mt-0">
-                <span>Lihat Semua Portofolio Mitra &amp; Klien Komersial</span>
-                <svg class="w-4 h-4 text-emerald-400 group-hover:translate-x-1 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+
+            <a href="{{ route('tentang-kami.portofolio-klien') }}"
+               class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] text-[#0F172A] font-semibold text-xs sm:text-sm rounded-lg transition-colors shrink-0">
+                <span>Semua Portofolio Klien &rarr;</span>
             </a>
         </div>
 
-        {{-- Paused Auto-Slide Carousel Wrapper --}}
-        <div class="relative overflow-hidden py-3 sm:py-4 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm shadow-xl" id="mitra-carousel-wrapper">
-            
-            {{-- Left & Right Edge Gradients for Smooth Seamless Look --}}
-            <div class="absolute left-0 top-0 bottom-0 w-8 sm:w-20 bg-gradient-to-r from-[#0B2545] to-transparent z-20 pointer-events-none"></div>
-            <div class="absolute right-0 top-0 bottom-0 w-8 sm:w-20 bg-gradient-to-l from-[#071930] to-transparent z-20 pointer-events-none"></div>
-
-            {{-- Slider Track --}}
-            <div class="flex gap-3 sm:gap-5 md:gap-6 transition-transform duration-500 ease-out cursor-grab active:cursor-grabbing select-none px-4 sm:px-6" id="mitra-carousel-track" style="touch-action: pan-y;">
-                @foreach(array_slice($mitraList, 0, 8) as $index => $mitra)
-                {{-- Card Item (Refactored aspect ratio & object-cover for clear documentation display) --}}
-                <div class="flex-shrink-0 w-[76vw] max-w-[270px] sm:w-72 md:w-80 bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-md hover:shadow-2xl hover:border-emerald-400 transition-all duration-300 flex flex-col group">
-                    
-                    {{-- Top Photo Section (Aspect Video / 4:3 Ratio Image) --}}
-                    <div class="w-full aspect-[4/3] sm:h-48 md:h-52 overflow-hidden relative bg-slate-100">
-                        <img src="{{ $mitra['logo'] }}" 
-                             alt="{{ $mitra['alt'] }}" 
-                             loading="lazy" 
-                             decoding="async" 
-                             width="320" 
-                             height="240" 
-                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300">
-                        
-                        {{-- Category Badge Overlay --}}
-                        <span class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-slate-900/80 text-emerald-400 backdrop-blur-xs shadow-xs">
+        {{-- Carousel Wrapper --}}
+        <div class="relative overflow-hidden py-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]" id="mitra-carousel-wrapper">
+            <div class="flex gap-4 sm:gap-5 transition-transform duration-500 ease-out cursor-grab active:cursor-grabbing select-none px-4 sm:px-5" id="mitra-carousel-track" style="touch-action: pan-y;">
+                @foreach(array_slice($mitraList, 0, 8) as $mitra)
+                <div class="flex-shrink-0 w-[76vw] max-w-[270px] sm:w-72 md:w-80 bg-white rounded-xl overflow-hidden border border-[#E2E8F0] hover:border-slate-300 transition-colors flex flex-col">
+                    <div class="w-full aspect-[4/3] sm:h-48 overflow-hidden relative bg-slate-100">
+                        <img src="{{ $mitra['logo'] }}"
+                             alt="{{ $mitra['alt'] }}"
+                             loading="lazy"
+                             decoding="async"
+                             width="320"
+                             height="240"
+                             class="w-full h-full object-cover object-center">
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-[#0F172A]/90 text-white text-[10px] font-bold uppercase tracking-wide">
                             {{ $mitra['category'] }}
                         </span>
                     </div>
 
-                    {{-- Bottom Card Body (Clean Typography) --}}
-                    <div class="p-3.5 sm:p-4 bg-white rounded-b-2xl flex-1 flex flex-col justify-between border-t border-slate-100">
-                        <div>
-                            <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-600 transition-colors line-clamp-1 font-['Plus_Jakarta_Sans',sans-serif]">
-                                {{ $mitra['name'] }}
-                            </h3>
-                            <span class="text-[11px] sm:text-xs font-semibold text-emerald-600 uppercase tracking-wider block mt-0.5 sm:mt-1">
-                                Mitra Kepercayaan Rootera
-                            </span>
-                        </div>
+                    <div class="p-4 bg-white border-t border-[#E2E8F0]">
+                        <h3 class="text-sm sm:text-base font-bold text-[#0F172A] line-clamp-1">
+                            {{ $mitra['name'] }}
+                        </h3>
+                        <p class="text-xs font-medium text-[#475569] mt-0.5">
+                            Mitra Operasional Rootera Plumbing
+                        </p>
                     </div>
-
                 </div>
                 @endforeach
             </div>
 
-            {{-- Mobile-Only Ringkas Counter & Dynamic Progress Bar Indicator (< sm) --}}
-            <div class="flex sm:hidden justify-center items-center gap-3 mt-3 px-4" id="mitra-carousel-mobile-indicator">
-                <div class="w-24 h-1.5 bg-white/20 rounded-full overflow-hidden shrink-0">
-                    <div id="mitra-carousel-progress" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            {{-- Mobile Indicator --}}
+            <div class="flex sm:hidden justify-center items-center gap-3 mt-4 px-4" id="mitra-carousel-mobile-indicator">
+                <div class="w-24 h-1.5 bg-slate-200 rounded-full overflow-hidden shrink-0">
+                    <div id="mitra-carousel-progress" class="h-full bg-[#059669] rounded-full transition-all duration-300" style="width: 0%;"></div>
                 </div>
-                <span id="mitra-carousel-counter" class="text-xs font-bold text-emerald-400 bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-0.5 rounded-full tracking-wider">
-                    1 / {{ count($mitraList) }}
+                <span id="mitra-carousel-counter" class="text-xs font-bold text-[#0F172A] bg-white border border-[#E2E8F0] px-2.5 py-0.5 rounded">
+                    1 / 8
                 </span>
             </div>
 
-            {{-- Navigation Dot Indicators for Desktop/Tablet (>= sm) --}}
-            <div class="hidden sm:flex justify-center items-center gap-1.5 mt-3.5" id="mitra-carousel-dots">
-                {{-- Dynamic Dots --}}
-            </div>
+            {{-- Desktop Dots --}}
+            <div class="hidden sm:flex justify-center items-center gap-1.5 mt-4" id="mitra-carousel-dots"></div>
         </div>
 
     </div>
 </section>
 
-{{-- Step-by-Step Paused Auto-Slide & Touch Swipe Script --}}
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const track = document.getElementById('mitra-carousel-track');
@@ -191,7 +167,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const dotsContainer = document.getElementById('mitra-carousel-dots');
     const progressBar = document.getElementById('mitra-carousel-progress');
     const counterBadge = document.getElementById('mitra-carousel-counter');
-    
+
     if (!track || !wrapper) return;
 
     let items = Array.from(track.children);
@@ -226,7 +202,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function updateCarousel() {
         const itemWidth = getItemWidth();
         const maxIdx = getMaxIndex();
-        
+
         if (currentIndex > maxIdx) {
             currentIndex = 0;
         } else if (currentIndex < 0) {
@@ -237,27 +213,25 @@ document.addEventListener('DOMContentLoaded', function () {
         track.style.transform = `translateX(${translateX}px)`;
         prevTranslate = translateX;
 
-        // Update Mobile Progress Bar & Counter (< sm)
         const totalSteps = maxIdx + 1;
         const currentStep = currentIndex + 1;
-        
+
         if (progressBar) {
             const percentage = (currentStep / totalSteps) * 100;
             progressBar.style.width = `${percentage}%`;
         }
-        
+
         if (counterBadge) {
             counterBadge.textContent = `${currentStep} / ${totalSteps}`;
         }
 
-        // Update Desktop Dots (>= sm)
         if (dotsContainer) {
             const dots = Array.from(dotsContainer.children);
             dots.forEach((dot, idx) => {
                 if (idx === currentIndex) {
-                    dot.className = 'w-6 h-2 bg-emerald-400 rounded-full transition-all duration-300';
+                    dot.className = 'w-6 h-1.5 bg-[#059669] rounded-full transition-all duration-300';
                 } else {
-                    dot.className = 'w-2 h-2 bg-white/30 hover:bg-white/60 rounded-full transition-all duration-300 cursor-pointer';
+                    dot.className = 'w-1.5 h-1.5 bg-slate-300 hover:bg-slate-400 rounded-full transition-all duration-300 cursor-pointer';
                 }
             });
         }
@@ -267,11 +241,11 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!dotsContainer) return;
         dotsContainer.innerHTML = '';
         const maxIdx = getMaxIndex();
-        
+
         for (let i = 0; i <= maxIdx; i++) {
             const dot = document.createElement('button');
-            dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
-            dot.className = i === 0 ? 'w-6 h-2 bg-emerald-400 rounded-full transition-all duration-300' : 'w-2 h-2 bg-white/30 hover:bg-white/60 rounded-full transition-all duration-300 cursor-pointer';
+            dot.setAttribute('aria-label', `Geser ke mitra ${i + 1}`);
+            dot.className = i === 0 ? 'w-6 h-1.5 bg-[#059669] rounded-full transition-all duration-300' : 'w-1.5 h-1.5 bg-slate-300 hover:bg-slate-400 rounded-full transition-all duration-300 cursor-pointer';
             dot.addEventListener('click', () => {
                 currentIndex = i;
                 updateCarousel();
@@ -283,21 +257,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function nextSlide() {
         const maxIdx = getMaxIndex();
-        if (currentIndex >= maxIdx) {
-            currentIndex = 0;
-        } else {
-            currentIndex++;
-        }
+        currentIndex = currentIndex >= maxIdx ? 0 : currentIndex + 1;
         updateCarousel();
     }
 
     function prevSlide() {
         const maxIdx = getMaxIndex();
-        if (currentIndex <= 0) {
-            currentIndex = maxIdx;
-        } else {
-            currentIndex--;
-        }
+        currentIndex = currentIndex <= 0 ? maxIdx : currentIndex - 1;
         updateCarousel();
     }
 
@@ -307,7 +273,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!isHovered && !isDragging) {
                 nextSlide();
             }
-        }, 2200);
+        }, 2600);
     }
 
     function stopInterval() {
@@ -319,11 +285,9 @@ document.addEventListener('DOMContentLoaded', function () {
         startInterval();
     }
 
-    // Hover listeners to pause autoplay
     wrapper.addEventListener('mouseenter', () => { isHovered = true; });
     wrapper.addEventListener('mouseleave', () => { isHovered = false; });
 
-    // Touch & Mouse Drag Handlers
     function touchStart(e) {
         isDragging = true;
         startX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
@@ -343,9 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!isDragging) return;
         isDragging = false;
         track.style.transition = 'transform 0.5s ease-out';
-        
         const movedBy = currentTranslate - prevTranslate;
-        
         if (movedBy < -dragThreshold) {
             nextSlide();
         } else if (movedBy > dragThreshold) {
@@ -353,27 +315,22 @@ document.addEventListener('DOMContentLoaded', function () {
         } else {
             updateCarousel();
         }
-        
         startInterval();
     }
 
-    // Add Events
     track.addEventListener('touchstart', touchStart, { passive: true });
     track.addEventListener('touchmove', touchMove, { passive: true });
     track.addEventListener('touchend', touchEnd);
-
     track.addEventListener('mousedown', touchStart);
     track.addEventListener('mousemove', touchMove);
     track.addEventListener('mouseup', touchEnd);
     track.addEventListener('mouseleave', () => { if (isDragging) touchEnd(); });
 
-    // Window Resize Handler
     window.addEventListener('resize', () => {
         createDots();
         updateCarousel();
     });
 
-    // Init
     createDots();
     updateCarousel();
     startInterval();

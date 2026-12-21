@@ -128,7 +128,7 @@ class Gallery extends Model
             return $this->resolveAssetUrl($this->media_file_path, 'assets/banners/rootera-plumbing-jasa-saluran-mampet-profesional-desktop.webp');
         }
         if (!empty($this->before_image_path)) {
-            return $this->resolveAssetUrl($this->before_image_path, 'images/JnJ.jpeg');
+            return $this->resolveAssetUrl($this->before_image_path, 'images/JnJ.webp');
         }
         return asset('assets/banners/rootera-plumbing-jasa-saluran-mampet-profesional-desktop.webp');
     }
@@ -149,7 +149,7 @@ class Gallery extends Model
         if (!$this->before_image_path) {
             return null;
         }
-        return $this->resolveAssetUrl($this->before_image_path, 'images/JnJ.jpeg');
+        return $this->resolveAssetUrl($this->before_image_path, 'images/JnJ.webp');
     }
 
     /**

@@ -59,7 +59,7 @@ class ArticleObserver
         Cache::forget('blog_video_ids_v2');
         Cache::forget('blog_video_articles_v2');
         Cache::forget('blog_category_counts_v2');
-        Cache::forget('home_page_html_v5');
+        Cache::forget('home_page_html_v6');
         if (!empty($slug)) {
             Cache::forget("article_detail_trending_{$slug}");
         }

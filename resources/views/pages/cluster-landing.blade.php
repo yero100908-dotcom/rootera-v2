@@ -653,7 +653,7 @@
                      alt="{{ $gallery->image_alt }}"
                      class="cl-gallery-img"
                      loading="lazy"
-                     onerror="this.src='{{ asset('images/ridgid.jpeg') }}'">
+                     onerror="this.src='{{ asset('images/ridgid.webp') }}'">
                 <div class="cl-gallery-body">
                     <div class="cl-gallery-title">{{ $gallery->title }}</div>
                     @if($gallery->tool_used)

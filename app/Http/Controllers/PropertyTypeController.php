@@ -31,7 +31,7 @@ class PropertyTypeController extends Controller
                 'title'       => 'Jasa Pipa Mampet Berdasarkan Kategori Properti - Rootera',
                 'description' => 'Solusi tepat pelancaran saluran air tersumbat untuk rumah tinggal, cafe, kos-kosan, ruko, kantor, & pergudangan. Pengerjaan 1-2 jam bebas bongkar & garansi 30 hari.',
                 'canonical'   => url('/kategori-properti'),
-                'og_image'    => asset('images/JnJ.jpeg'),
+                'og_image'    => asset('images/JnJ.webp'),
             ];
 
             return view('pages.property.index', compact('properties', 'allCategories', 'cities', 'seo'))->render();
@@ -81,7 +81,7 @@ class PropertyTypeController extends Controller
                 'title'       => $property->meta_title ?? "Jasa Pipa Mampet {$property->name} - Rootera",
                 'description' => $property->meta_description ?? "Solusi cepat pelancaran saluran mampet untuk {$property->name}. Pengerjaan 1-2 jam tanpa bongkar keramik, garansi 30 hari.",
                 'canonical'   => url("/solusi-properti/{$property->slug}"),
-                'og_image'    => asset('images/JnJ.jpeg'),
+                'og_image'    => asset('images/JnJ.webp'),
             ];
 
             return view('pages.property.show', compact(
@@ -148,7 +148,7 @@ class PropertyTypeController extends Controller
                 'title'       => "Jasa Pelancaran Saluran Mampet {$property->name} di {$city->full_name} - Rootera",
                 'description' => "Tukang pelancar saluran tersumbat terdekat untuk {$property->name} di {$city->full_name}. Respon cepat ({$city->estimated_arrival}), tanpa bongkar ubin, & garansi resmi 30 hari.",
                 'canonical'   => url("/solusi-properti/{$property->slug}/{$city->slug}"),
-                'og_image'    => asset('images/JnJ.jpeg'),
+                'og_image'    => asset('images/JnJ.webp'),
             ];
 
             return view('pages.property.show', compact(

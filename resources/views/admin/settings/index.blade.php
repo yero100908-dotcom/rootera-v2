@@ -22,7 +22,7 @@
             <label class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2 block">Gambar Peralatan Modern (Landing Page)</label>
             @php 
                 $setting = $settings->get('peralatan_modern_image');
-                $imgValue = $setting ? $setting->value : 'images/ridgid.jpeg';
+                $imgValue = $setting ? $setting->value : 'images/ridgid.webp';
                 $imageUrl = Str::startsWith($imgValue, 'images/') ? asset($imgValue) : asset('storage/' . $imgValue);
             @endphp
             

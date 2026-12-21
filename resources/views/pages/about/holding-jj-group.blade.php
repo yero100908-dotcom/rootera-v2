@@ -32,7 +32,7 @@ $schemaData = [
                 'name' => 'Rootera Plumbing',
                 'url' => url('/'),
                 'logo' => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
-                'telephone' => '+6285212560867'
+                'telephone' => '+6281385404000'
             ]
         ],
         [

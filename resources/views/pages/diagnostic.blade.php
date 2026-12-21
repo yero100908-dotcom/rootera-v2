@@ -244,7 +244,7 @@ $webAppSchema = [
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
-                    <a href="tel:081385404000" class="flex-1 sm:flex-initial px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all text-decoration-none shadow-sm">
+                    <a href="tel:+6281385404000" class="flex-1 sm:flex-initial px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all text-decoration-none shadow-sm">
                         <span>📞 Call</span>
                     </a>
                     <a href="https://wa.me/6281385404000?text=Halo%20Rootera%20Plumbing%2C%20saluran%20pipa%20saya%20meluap%20darurat%2C%20butuh%20teknisi%20secepatnya." target="_blank" rel="noopener" class="flex-1 sm:flex-initial px-3.5 py-2 bg-[#25D366] hover:bg-[#1EBE5A] text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all text-decoration-none shadow-sm">

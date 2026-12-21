@@ -51,9 +51,9 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#0B2545">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071930">
-    <meta name="msapplication-navbutton-color" content="#0B2545">
+    <meta name="theme-color" content="#0F172A">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F172A">
+    <meta name="msapplication-navbutton-color" content="#0F172A">
     <meta name="google-site-verification" content="S0NcIdbOStrvK_9vfK7mA4CnO2IhMDg3kp4_QLZHYRQ" />
 
     {{-- Dynamic GEO Meta Tags (Target City / District OR Headquarters: Cijantung, Jakarta Timur) --}}
@@ -254,8 +254,8 @@
                 [
                   "@type" => ["LocalBusiness", "Plumber", "HomeAndConstructionBusiness"],
                   "name" => "Rootera Plumbing",
-                  "alternateName" => ["Rootera", "Rootera Indonesia", "J&J Group Plumbing Division"],
-                  "description" => "Layanan profesional jasa saluran pipa mampet, wastafel tersumbat, kran air, dan plumbing service B2C & B2B oleh Rootera Plumbing (J&J Group).",
+                  "alternateName" => ["Rootera", "Rootera Indonesia", "PT Jawa Jaya Group Plumbing Division"],
+                  "description" => "Layanan profesional spesialis pelancaran saluran pipa mampet & gutter tanpa bongkar oleh Rootera Plumbing di bawah naungan resmi PT Jawa Jaya Group (J&J Group).",
                   "@id" => url('/') . "#organization",
                   "url" => url('/'),
                   "telephone" => "+6281385404000",
@@ -264,7 +264,7 @@
                   "priceRange" => "$$",
                   "parentOrganization" => [
                     "@type" => "Organization",
-                    "name" => "J&J GROUP",
+                    "name" => "PT Jawa Jaya Group (J&J Group)",
                     "url" => url('/')
                   ],
                   "knowsAbout" => [
@@ -294,9 +294,14 @@
                     "closes" => "23:59"
                   ],
                   "areaServed" => [
+                    "Pulau Jawa",
                     "Jabodetabek",
-                    "Semarang",
-                    "Bandar Lampung"
+                    "Jawa Barat",
+                    "Jawa Tengah (Semarang)",
+                    "DI Yogyakarta",
+                    "Jawa Timur",
+                    "Provinsi Lampung (15 Kota/Kabupaten)",
+                    "Palembang Raya (Sumatera Selatan)"
                   ],
                   "sameAs" => [
                     "https://www.youtube.com/@RooteraPlumbing",
@@ -316,8 +321,11 @@
                     "@id" => url('/') . "#organization"
                   ],
                   "areaServed" => [
-                    "@type" => "State",
-                    "name" => "Jabodetabek"
+                    ["@type" => "Place", "name" => "Pulau Jawa"],
+                    ["@type" => "AdministrativeArea", "name" => "Jabodetabek"],
+                    ["@type" => "AdministrativeArea", "name" => "Semarang"],
+                    ["@type" => "AdministrativeArea", "name" => "Provinsi Lampung"],
+                    ["@type" => "AdministrativeArea", "name" => "Palembang Raya (Sumatera Selatan)"]
                   ]
                 ]
               ]
@@ -329,14 +337,14 @@
         @endif
     @endif
 
-    {{-- Fonts (Non-blocking Asynchronous Loading) --}}
+    {{-- Fonts (Non-blocking Preload + Swap for LCP Efficiency) --}}
     <link rel="dns-prefetch" href="//fonts.googleapis.com">
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
     </noscript>
 
     <style>[x-cloak] { display: none !important; }</style>
@@ -351,11 +359,9 @@
                 right: 0 !important;
                 width: 100% !important;
                 z-index: 9990 !important;
-                background-color: rgba(6, 20, 52, 0.96) !important;
-                border-top: 1px solid rgba(16, 185, 129, 0.35) !important;
-                box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.5) !important;
-                backdrop-filter: blur(12px) !important;
-                -webkit-backdrop-filter: blur(12px) !important;
+                background-color: #0F172A !important;
+                border-top: 1px solid #1E293B !important;
+                box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.25) !important;
                 padding: 8px 12px !important;
                 display: block !important;
                 box-sizing: border-box !important;
@@ -370,8 +376,8 @@
                 align-items: center !important;
                 justify-content: center !important;
                 min-height: 42px !important;
-                border-radius: 12px !important;
-                font-weight: 800 !important;
+                border-radius: 10px !important;
+                font-weight: 700 !important;
                 font-size: 12px !important;
                 text-decoration: none !important;
             }
@@ -391,7 +397,7 @@
     @stack('styles')
     @stack('head')
 </head>
-<body class="min-h-screen w-full max-w-full bg-white text-slate-800 antialiased overflow-x-hidden relative m-0 p-0">
+<body class="min-h-screen w-full max-w-full bg-white text-[#0F172A] antialiased overflow-x-hidden relative m-0 p-0">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NW5VLV9R"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -401,7 +407,7 @@
     @include('components.navbar')
 
     {{-- Main Content --}}
-    <main id="main-content" class="w-full max-w-full overflow-hidden min-h-screen pb-20 md:pb-0">
+    <main id="main-content" class="w-full max-w-full overflow-x-clip min-h-screen pb-20 md:pb-0">
         @yield('content')
     </main>
 

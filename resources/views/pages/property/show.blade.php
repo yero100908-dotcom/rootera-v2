@@ -213,7 +213,7 @@ $propGraph = [
                         <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
                         <span>Panggil Teknisi WA (24 Jam Nonstop)</span>
                     </a>
-                    <a href="tel:081385404000" class="bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl text-center flex items-center justify-center gap-2 transition-all border border-rose-400/30">
+                    <a href="tel:+6281385404000" class="bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl text-center flex items-center justify-center gap-2 transition-all border border-rose-400/30">
                         <span>📞 Telepon Siaga (0813-8540-4000)</span>
                     </a>
                 </div>
@@ -440,7 +440,7 @@ $propGraph = [
             @foreach($relatedArticles as $art)
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
                     <div class="h-44 bg-slate-900 overflow-hidden relative">
-                        <img src="{{ $art->thumbnail_url ?? asset('images/JnJ.jpeg') }}" alt="{{ $art->title }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async">
+                        <img src="{{ $art->thumbnail_url ?? asset('images/JnJ.webp') }}" alt="{{ $art->title }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async">
                         <span class="absolute top-3 left-3 bg-emerald-600 text-white font-bold text-[10px] uppercase px-2.5 py-1 rounded-md shadow">
                             {{ $art->category ?? 'Tips Darurat' }}
                         </span>
@@ -516,7 +516,7 @@ $propGraph = [
                 <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
                 <span>Panggil Teknisi WA (24 Jam)</span>
             </a>
-            <a href="tel:081385404000" class="bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-black text-sm sm:text-base px-8 py-4 rounded-full inline-flex items-center gap-2 shadow-xl shadow-rose-500/25 transition-transform">
+            <a href="tel:+6281385404000" class="bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-black text-sm sm:text-base px-8 py-4 rounded-full inline-flex items-center gap-2 shadow-xl shadow-rose-500/25 transition-transform">
                 <span>📞 Telepon Darurat (0813-8540-4000)</span>
             </a>
         </div>

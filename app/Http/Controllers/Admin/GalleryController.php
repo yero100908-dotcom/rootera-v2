@@ -57,7 +57,7 @@ class GalleryController extends Controller
         if ($request->hasFile('thumbnail_file')) {
             $validated['thumbnail_path'] = $webpService->convertAndStore($request->file('thumbnail_file'), 'galleries/thumbnails');
         } elseif (empty($validated['thumbnail_path'])) {
-            $validated['thumbnail_path'] = 'images/JnJ.jpeg';
+            $validated['thumbnail_path'] = 'images/JnJ.webp';
         }
 
         // Handle main media file upload (Image converted to WebP, Video saved as-is)

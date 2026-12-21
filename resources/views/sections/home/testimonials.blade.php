@@ -1,11 +1,10 @@
 <style>
-    /* Custom Styling untuk Merapikan Internal Widget Elfsight */
+    /* Rapikan Header & Watermark Widget Elfsight Google Reviews */
     .elfsight-app-d736a051-79f5-4dc0-847d-0633b20dc8f5 [class*="Header__Title"],
     .elfsight-app-d736a051-79f5-4dc0-847d-0633b20dc8f5 [class*="WidgetTitle__WidgetTitleComponent"],
     .elfsight-app-d736a051-79f5-4dc0-847d-0633b20dc8f5 [class*="HeaderContainer"] {
         display: none !important;
     }
-    /* Sembunyikan badge watermark Elfsight */
     a[href*="elfsight.com/google-reviews-widget"],
     a[href*="elfsight.com"] {
         display: none !important;
@@ -17,47 +16,39 @@
     }
 </style>
 
-<section id="ulasan-pelanggan" class="w-full relative py-14 sm:py-20 bg-slate-900 text-white overflow-hidden scroll-margin-top-[100px] border-b border-slate-800/80">
-    
-    {{-- Ambient Glow Filter Layer --}}
-    <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-        <div class="w-[650px] h-[350px] bg-emerald-500/10 blur-[120px] rounded-full"></div>
-        <div class="w-[450px] h-[250px] bg-cyan-500/10 blur-[100px] rounded-full -translate-y-20"></div>
-    </div>
+<section id="ulasan-pelanggan" aria-labelledby="reviews-heading" class="w-full bg-[#F8FAFC] text-[#0F172A] py-12 sm:py-16 lg:py-20 border-b border-[#E2E8F0] scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-        
         {{-- Section Header --}}
-        <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold uppercase tracking-wider mb-4 shadow-sm backdrop-blur-md">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                ULASAN REAL CUSTOMERS GOOGLE MAPS
+        <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+            <span class="inline-block px-3 py-1 rounded-md bg-white border border-[#E2E8F0] text-[#059669] text-[11px] font-bold uppercase tracking-wider mb-3">
+                Ulasan Terverifikasi Google Maps
             </span>
-            
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
-                Apa Kata <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">Pelanggan Asli Kami?</span>
+
+            <h2 id="reviews-heading" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight mb-3">
+                Ulasan Pelanggan Asli Rootera Plumbing
             </h2>
-            
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-6">
-                Testimoni riil dan transparansi hasil pengerjaan Rootera Plumbing yang terverifikasi secara publik di Google Maps.
+
+            <p class="text-sm sm:text-base text-[#475569] leading-relaxed max-w-2xl mx-auto mb-5">
+                Rekam jejak penilaian pelanggan residensial dan komersial secara langsung dari profil Google Maps resmi Rootera Plumbing.
             </p>
 
-            {{-- Trust Indicators Bar --}}
-            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs sm:text-sm font-semibold text-slate-200">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 backdrop-blur-md">
-                    <span class="text-amber-400">⭐ 5.0</span> Rating Tertinggi
+            {{-- Clean Flat Trust Indicators --}}
+            <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs font-semibold text-[#0F172A]">
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-[#E2E8F0]">
+                    Rating 5.0 / 5.0
                 </span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 backdrop-blur-md">
-                    <span class="text-cyan-400">📍</span> Terverifikasi Google Maps
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-[#E2E8F0]">
+                    Terverifikasi Google Maps
                 </span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 backdrop-blur-md">
-                    <span class="text-emerald-400">🛡️</span> 100% Ulasan Riil
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-[#E2E8F0]">
+                    120+ Ulasan Publik
                 </span>
             </div>
         </div>
 
         {{-- Elfsight Live Widget Component (Lazy-loaded near viewport) --}}
-        <div class="w-full">
+        <div class="w-full bg-white border border-[#E2E8F0] rounded-xl p-3 sm:p-5">
             <div class="elfsight-app-d736a051-79f5-4dc0-847d-0633b20dc8f5"></div>
         </div>
 

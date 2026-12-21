@@ -37,6 +37,6 @@ class ServiceSector extends Model
     {
         return $this->image_path
             ? asset('storage/' . $this->image_path)
-            : asset('images/JnJ.jpeg');
+            : asset('images/JnJ.webp');
     }
 }

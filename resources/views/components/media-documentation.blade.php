@@ -41,7 +41,7 @@ if (!empty($projectShowcases) && (is_countable($projectShowcases) && count($proj
             'location'    => $realLoc,
             'is_fallback' => $isFallback,
             'description' => $pItem->description ?? $pItem->technical_diagnosis ?? 'Studi kasus pengerjaan pelancaran pipa mampet tanpa bongkar.',
-            'image'       => $pItem->display_thumbnail ?? $pItem->after_image_url ?? asset('images/JnJ.jpeg'),
+            'image'       => $pItem->display_thumbnail ?? $pItem->after_image_url ?? asset('images/JnJ.webp'),
             'url'         => route('galeri.show', $pItem->slug),
             'tool_used'   => $pItem->tool_used,
             'pipe_specs'  => $pItem->pipe_specs,

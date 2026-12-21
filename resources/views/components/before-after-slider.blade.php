@@ -7,8 +7,8 @@
 ])
 
 @php
-    $before = $beforeImage ?: asset('images/JnJ.jpeg');
-    $after = $afterImage ?: asset('images/ridgid.jpeg');
+    $before = $beforeImage ?: asset('images/JnJ.webp');
+    $after = $afterImage ?: asset('images/ridgid.webp');
 @endphp
 
 <div x-data="{ 
@@ -43,7 +43,7 @@
          alt="Hasil Sesudah Pengerjaan - {{ $title }}" 
          title="Hasil Sesudah Pengerjaan - {{ $title }}" 
          class="absolute inset-0 w-full h-full object-cover pointer-events-none" 
-         onerror="this.onerror=null;this.src='{{ asset('images/ridgid.jpeg') }}';">
+         onerror="this.onerror=null;this.src='{{ asset('images/ridgid.webp') }}';">
     
     {{-- AFTER BADGE --}}
     <span class="absolute top-3 right-3 z-10 bg-emerald-600/90 text-white border border-emerald-400/30 text-[10px] sm:text-xs font-black px-2.5 py-1 rounded-md uppercase tracking-wider backdrop-blur-md shadow-lg pointer-events-none">
@@ -58,7 +58,7 @@
              title="Kondisi Sebelum Pengerjaan - {{ $title }}" 
              class="absolute top-0 left-0 w-full h-full object-cover max-w-none" 
              :style="'width: ' + ($refs.container ? $refs.container.offsetWidth + 'px' : '100%')"
-             onerror="this.onerror=null;this.src='{{ asset('images/JnJ.jpeg') }}';">
+             onerror="this.onerror=null;this.src='{{ asset('images/JnJ.webp') }}';">
         
         {{-- BEFORE BADGE --}}
         <span class="absolute top-3 left-3 z-10 bg-rose-600/90 text-white border border-rose-400/30 text-[10px] sm:text-xs font-black px-2.5 py-1 rounded-md uppercase tracking-wider backdrop-blur-md shadow-lg pointer-events-none">

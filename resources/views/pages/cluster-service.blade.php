@@ -316,7 +316,7 @@
                                  alt="{{ $showcase->image_alt }}"
                                  class="cs-gallery-img"
                                  loading="lazy"
-                                 onerror="this.src='{{ asset('images/ridgid.jpeg') }}'">
+                                 onerror="this.src='{{ asset('images/ridgid.webp') }}'">
                             <div style="padding:1rem;">
                                 <div style="font-weight:700; font-size:0.88rem; color:#1E293B; margin-bottom:0.35rem;">{{ $showcase->title }}</div>
                                 @if($showcase->tool_used)

@@ -202,7 +202,7 @@ class ArticleController extends Controller
         if ($oldSlug && $oldSlug !== $slug) {
             Cache::forget("article_show_{$oldSlug}");
         }
-        Cache::forget('home_page_html_v5');
+        Cache::forget('home_page_html_v6');
     }
 }
 

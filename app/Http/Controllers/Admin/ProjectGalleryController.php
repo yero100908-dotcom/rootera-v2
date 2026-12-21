@@ -61,7 +61,7 @@ class ProjectGalleryController extends Controller
 
         ProjectGallery::create($validated);
 
-        Cache::forget('home_page_html_v5');
+        Cache::forget('home_page_html_v6');
         Cache::forget('gallery_projects_list');
 
         return redirect()->route('admin.project-galleries.index')
@@ -101,7 +101,7 @@ class ProjectGalleryController extends Controller
 
         $projectGallery->update($validated);
 
-        Cache::forget('home_page_html_v5');
+        Cache::forget('home_page_html_v6');
         Cache::forget('gallery_projects_list');
 
         return redirect()->route('admin.project-galleries.index')
@@ -115,7 +115,7 @@ class ProjectGalleryController extends Controller
 
         $projectGallery->delete();
 
-        Cache::forget('home_page_html_v5');
+        Cache::forget('home_page_html_v6');
         Cache::forget('gallery_projects_list');
 
         return redirect()->route('admin.project-galleries.index')
@@ -125,7 +125,7 @@ class ProjectGalleryController extends Controller
     public function toggleActive(ProjectGallery $projectGallery)
     {
         $projectGallery->update(['is_active' => !$projectGallery->is_active]);
-        Cache::forget('home_page_html_v5');
+        Cache::forget('home_page_html_v6');
         Cache::forget('gallery_projects_list');
         return redirect()->back()->with('success', 'Status proyek diperbarui.');
     }

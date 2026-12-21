@@ -29,7 +29,7 @@
              class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" 
              loading="lazy" 
              decoding="async"
-             onerror="this.onerror=null;this.src='{{ asset('images/JnJ.jpeg') }}';">
+             onerror="this.onerror=null;this.src='{{ asset('images/JnJ.webp') }}';">
         
         {{-- BADGES TOP LEFT --}}
         <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 z-10 pointer-events-none">

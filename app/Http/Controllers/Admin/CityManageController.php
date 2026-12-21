@@ -132,7 +132,7 @@ class CityManageController extends Controller
             Cache::forget("area_region_v4_{$oldProvinceSlug}");
         }
         Cache::forget('area_directory_index_v4');
-        Cache::forget('home_page_html_v5');
+        Cache::forget('home_page_html_v6');
         Cache::forget('navbar_lampung_cities_v2');
         Cache::forget('navbar_sumsel_cities_v1');
         Cache::forget('sitemap_cities_xml_v5');

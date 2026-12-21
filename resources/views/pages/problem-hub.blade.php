@@ -146,7 +146,7 @@ $graphSchema = [
             <a href="https://wa.me/6281385404000?text={{ urlencode($waMsg) }}" target="_blank" rel="noopener" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-full shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2">
                 <span>💬 Panggil Teknisi (WhatsApp 24 Jam)</span>
             </a>
-            <a href="tel:081385404000" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 active:scale-95 text-white border border-white/20 font-bold text-sm sm:text-base px-5 py-3.5 rounded-full transition flex items-center justify-center gap-2 backdrop-blur">
+            <a href="tel:+6281385404000" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 active:scale-95 text-white border border-white/20 font-bold text-sm sm:text-base px-5 py-3.5 rounded-full transition flex items-center justify-center gap-2 backdrop-blur">
                 <span>📞 Telepon Darurat</span>
             </a>
         </div>
@@ -272,7 +272,7 @@ $graphSchema = [
             <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col justify-between">
                 <div>
                     <div class="h-48 overflow-hidden bg-slate-950">
-                        <img src="{{ $toolkitImages['heavy_duty']['url'] ?? asset('images/JnJ.jpeg') }}" alt="Mesin Cable Spiral Rotary Ridgid" class="w-full h-full object-cover hover:scale-105 transition duration-500" loading="lazy">
+                        <img src="{{ $toolkitImages['heavy_duty']['url'] ?? asset('images/JnJ.webp') }}" alt="Mesin Cable Spiral Rotary Ridgid" class="w-full h-full object-cover hover:scale-105 transition duration-500" loading="lazy">
                     </div>
                     <div class="p-5">
                         <h3 class="font-extrabold text-lg text-slate-900 mb-1">Ridgid Cable Spiral Rotary</h3>
@@ -288,7 +288,7 @@ $graphSchema = [
             <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col justify-between">
                 <div>
                     <div class="h-48 overflow-hidden bg-slate-950">
-                        <img src="{{ $toolkitImages['hydro_jetting']['url'] ?? asset('images/JnJ.jpeg') }}" alt="High-Pressure Hydro Jetting System" class="w-full h-full object-cover hover:scale-105 transition duration-500" loading="lazy">
+                        <img src="{{ $toolkitImages['hydro_jetting']['url'] ?? asset('images/JnJ.webp') }}" alt="High-Pressure Hydro Jetting System" class="w-full h-full object-cover hover:scale-105 transition duration-500" loading="lazy">
                     </div>
                     <div class="p-5">
                         <h3 class="font-extrabold text-lg text-slate-900 mb-1">Hydro-Jetting High Pressure</h3>
@@ -304,7 +304,7 @@ $graphSchema = [
             <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col justify-between">
                 <div>
                     <div class="h-48 overflow-hidden bg-slate-950">
-                        <img src="{{ $toolkitImages['cctv_camera']['url'] ?? asset('images/JnJ.jpeg') }}" alt="Kamera CCTV Endoskop Inspeksi Pipa" class="w-full h-full object-cover hover:scale-105 transition duration-500" loading="lazy">
+                        <img src="{{ $toolkitImages['cctv_camera']['url'] ?? asset('images/JnJ.webp') }}" alt="Kamera CCTV Endoskop Inspeksi Pipa" class="w-full h-full object-cover hover:scale-105 transition duration-500" loading="lazy">
                     </div>
                     <div class="p-5">
                         <h3 class="font-extrabold text-lg text-slate-900 mb-1">Kamera CCTV Endoskop Pipa</h3>
@@ -572,7 +572,7 @@ $graphSchema = [
 
 {{-- 10. STICKY FLOATING CTA BAR (KHUSUS MOBILE) --}}
 <div class="fixed bottom-0 left-0 right-0 z-50 bg-slate-950/90 backdrop-blur-md border-t border-slate-800 p-3 sm:hidden flex items-center gap-2.5 shadow-2xl">
-    <a href="tel:081385404000" class="flex-1 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-extrabold text-xs py-2.5 px-3 rounded-full flex items-center justify-center gap-1.5 border border-slate-700 transition">
+    <a href="tel:+6281385404000" class="flex-1 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-extrabold text-xs py-2.5 px-3 rounded-full flex items-center justify-center gap-1.5 border border-slate-700 transition">
         <span>📞 Telepon</span>
     </a>
     <a href="https://wa.me/6281385404000?text={{ urlencode($waMsg) }}" target="_blank" rel="noopener" class="flex-[2] bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-extrabold text-xs py-2.5 px-4 rounded-full flex items-center justify-center gap-1.5 shadow-md transition">
