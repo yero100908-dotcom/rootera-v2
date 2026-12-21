@@ -1,102 +1,78 @@
-<section class="section" aria-labelledby="reviews-heading" style="padding: 5rem 0;">
-    <div class="container">
-        
-        <!-- Blue Container with Grid -->
-        <div style="background-color: #0A2E78; border-radius: 20px; padding: 2.5rem; position: relative; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(10,46,120,0.3);">
-            
-            <!-- Grid Background Pattern -->
-            <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none;"></div>
+<section class="py-14 sm:py-16 px-4 sm:px-6 bg-white border-t border-slate-200" aria-labelledby="reviews-heading">
+    <div class="max-w-6xl mx-auto">
 
-            <div style="position: relative; z-index: 10;">
-                <div class="reviews-grid" style="display: flex; gap: 2.5rem; align-items: stretch; flex-wrap: wrap;">
-                    
-                    <!-- Left: Official Google Maps Embed Facade -->
-                    <div class="map-container" 
-                         id="reviews-gmap-facade"
-                         data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.5128341974773!2d106.8627791!3d-6.3275261!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ed006e00b8b5%3A0xde36fb02cfc2b7a5!2sRootera%20Plumbing%20-%20Jasa%20Saluran%20Pipa%20Mampet!5e0!3m2!1sid!2sid!4v1787587462755!5m2!1sid!2sid"
-                         data-map-title="Lokasi Google Maps Rootera Plumbing"
-                         style="flex: 1 1 400px; min-height: 450px; background: #0f172a; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center;">
-                        
-                        <!-- Facade Placeholder Content -->
-                        <div style="text-align: center; padding: 2rem; color: #ffffff; display: flex; flex-direction: column; align-items: center; gap: 1rem;">
-                            <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(74, 222, 128, 0.15); border: 1px solid rgba(74, 222, 128, 0.4); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #4ade80;">
-                                📍
+        <div class="bg-slate-900 rounded-xl p-6 sm:p-10 border border-slate-800">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+                <!-- Left: Official Google Maps Embed Facade -->
+                <div class="lg:col-span-5 min-h-[360px] bg-slate-800 border border-slate-700 rounded-xl overflow-hidden flex items-center justify-center"
+                     id="reviews-gmap-facade"
+                     data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.5128341974773!2d106.8627791!3d-6.3275261!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ed006e00b8b5%3A0xde36fb02cfc2b7a5!2sRootera%20Plumbing%20-%20Jasa%20Saluran%20Pipa%20Mampet!5e0!3m2!1sid!2sid!4v1787587462755!5m2!1sid!2sid"
+                     data-map-title="Lokasi Google Maps Rootera Plumbing">
+
+                    <div class="text-center p-6 text-white flex flex-col items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-emerald-600/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <div>
+                            <div class="font-bold text-lg text-white mb-1 font-['Plus_Jakarta_Sans',sans-serif]">Rootera Plumbing Official</div>
+                            <p class="text-xs text-slate-300">Gg. Mawar No.6B.1, Cijantung, Jakarta Timur</p>
+                        </div>
+                        <button onclick="loadGoogleMapFacade('reviews-gmap-facade')"
+                                type="button"
+                                class="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+                            Buka Peta Interaktif
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Content & Reviews -->
+                <div class="lg:col-span-7 flex flex-col min-w-0">
+
+                    <div class="mb-5">
+                        <span class="inline-block bg-slate-800 border border-slate-700 text-emerald-400 px-3.5 py-1 rounded-full font-bold text-xs tracking-wider uppercase mb-3">
+                            Ulasan Pelanggan Terverifikasi Google Maps
+                        </span>
+                        <h2 id="reviews-heading" class="text-2xl sm:text-3xl font-extrabold text-white leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
+                            Ulasan Asli Google Maps Pelanggan
+                        </h2>
+                    </div>
+
+                    <!-- Rating Summary Box -->
+                    <div class="bg-white rounded-xl p-5 sm:p-6 flex items-center justify-between gap-6 max-w-md mb-6 border border-slate-200">
+                        <div class="flex-1">
+                            @php
+                            $bars = [
+                                5 => 100,
+                                4 => 0,
+                                3 => 0,
+                                2 => 0,
+                                1 => 0
+                            ];
+                            @endphp
+                            @foreach($bars as $star => $width)
+                            <div class="flex items-center gap-2 mb-1 last:mb-0">
+                                <span class="text-xs text-slate-500 min-w-[10px]">{{ $star }}</span>
+                                <div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-amber-400 rounded-full" style="width: {{ $width }}%;"></div>
+                                </div>
                             </div>
-                            <div>
-                                <h3 style="font-weight: 800; font-size: 1.1rem; color: #ffffff; margin-bottom: 0.25rem;">Rootera Plumbing Official</h3>
-                                <p style="font-size: 0.85rem; color: #94a3b8; margin: 0;">Gg. Mawar No.6B.1, Cijantung, Jakarta Timur</p>
+                            @endforeach
+                        </div>
+
+                        <div class="text-center shrink-0">
+                            <div class="text-4xl font-extrabold text-slate-900 leading-none">5,0</div>
+                            <div class="flex justify-center gap-0.5 my-1.5">
+                                @for($i=0; $i<5; $i++)
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#fbbc04" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                @endfor
                             </div>
-                            <button onclick="loadGoogleMapFacade('reviews-gmap-facade')" 
-                                    type="button" 
-                                    style="padding: 0.65rem 1.5rem; border-radius: 50px; background-color: #4ade80; color: #ffffff; font-weight: 800; font-size: 0.85rem; border: none; cursor: pointer; transition: transform 0.2s ease;">
-                                🗺️ Buka Peta Interaktif
-                            </button>
+                            <div class="text-[11px] text-slate-500 font-medium">120+ ulasan terverifikasi</div>
                         </div>
                     </div>
 
-                    <!-- Right: Content & Reviews -->
-                    <div class="reviews-content" style="flex: 1 1 500px; display: flex; flex-direction: column;">
-                        
-                        <!-- Badges and Title -->
-                        <div style="text-align: left; margin-bottom: 1.5rem;">
-                            <span style="display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #ffffff; padding: 0.5rem 1.25rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.05em; backdrop-filter: blur(4px); margin-bottom: 1rem;">
-                                ⭐ ULASAN REAL CUSTOMERS GOOGLE MAPS
-                            </span>
-                            <h2 style="font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; color: #ffffff; line-height: 1.2; margin: 0;">
-                                Ulasan Asli <span style="color: #4ade80;">Google Maps Pelanggan</span>
-                            </h2>
-                        </div>
-
-                        <!-- Rating Summary Box -->
-                        <div style="background: #ffffff; border-radius: 16px; padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; max-width: 450px; margin-bottom: 1.5rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);">
-                            <!-- Distribution Bars -->
-                            <div style="flex: 1; margin-right: 2rem;">
-                                @php
-                                $bars = [
-                                    5 => 100,
-                                    4 => 0,
-                                    3 => 0,
-                                    2 => 0,
-                                    1 => 0
-                                ];
-                                @endphp
-                                @foreach($bars as $star => $width)
-                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-                                    <span style="font-size: 0.8rem; color: #64748b; min-width: 8px;">{{ $star }}</span>
-                                    <div style="flex: 1; height: 6px; background: #f1f5f9; border-radius: 3px; overflow: hidden;">
-                                        <div style="height: 100%; background: #fbbc04; border-radius: 3px; width: {{ $width }}%;"></div>
-                                    </div>
-                                </div>
-                                @endforeach
-                            </div>
-                            
-                            <!-- Rating Numbers -->
-                            <div style="text-align: center;">
-                                <div style="font-size: 3rem; font-weight: 800; color: #0f172a; line-height: 1;">5,0</div>
-                                <div style="display: flex; justify-content: center; gap: 2px; margin: 4px 0;">
-                                    @for($i=0; $i<5; $i++)
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#fbbc04" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                                    @endfor
-                                </div>
-                                <div style="font-size: 0.75rem; color: #64748b;">120+ ulasan terverifikasi</div>
-                            </div>
-                        </div>
-
-                        <!-- Horizontal Scrollable Review Cards -->
-                        <div class="reviews-slider" style="display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin-right: -2.5rem; padding-right: 2.5rem;">
-                            <style>
-                                .reviews-slider::-webkit-scrollbar {
-                                    height: 8px;
-                                }
-                                .reviews-slider::-webkit-scrollbar-track {
-                                    background: rgba(255,255,255,0.1);
-                                    border-radius: 4px;
-                                }
-                                .reviews-slider::-webkit-scrollbar-thumb {
-                                    background: rgba(255,255,255,0.3);
-                                    border-radius: 4px;
-                                }
-                            </style>
+                    <!-- Horizontal Scrollable Review Cards -->
+                    <div class="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory">
 
                             @php
                             $reviews = [
@@ -208,63 +184,63 @@
                             ];
                             @endphp
 
-                            @foreach($reviews as $review)
-                            <div style="flex: 0 0 290px; background: #ffffff; border-radius: 14px; padding: 1.25rem; scroll-snap-align: start; box-shadow: 0 4px 10px rgba(0,0,0,0.12); display: flex; flex-direction: column; justify-content: space-between;">
-                                <div>
-                                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem;">
-                                        <div style="width: 38px; height: 38px; border-radius: 50%; background: {{ $review['color'] }}; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem;">
-                                            {{ $review['initial'] }}
-                                        </div>
-                                        <div>
-                                            <div style="display: flex; align-items: center; gap: 6px;">
-                                                <h3 style="margin: 0; font-size: 0.9rem; font-weight: 700; color: #1e293b;">{{ $review['name'] }}</h3>
-                                                @if(!empty($review['isNew']))
-                                                <span style="background: #ef4444; color: white; font-size: 0.6rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; text-transform: uppercase;">BARU</span>
-                                                @endif
-                                            </div>
-                                            <div style="display: flex; align-items: center; gap: 4px; margin-top: 2px;">
-                                                <div style="display: flex; gap: 2px;">
-                                                    @for($i=0; $i<5; $i++)
-                                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="#fbbc04" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                                                    @endfor
-                                                </div>
-                                                <span style="font-size: 0.7rem; color: #94a3b8;">• {{ $review['timeAgo'] }}</span>
-                                            </div>
-                                        </div>
-                                        <img src="{{ asset('images/brand/google-g-logo.svg') }}" alt="Google" style="width:18px; height:18px; margin-left:auto;" loading="lazy" decoding="async">
+                        @foreach($reviews as $review)
+                        <div class="shrink-0 w-[280px] sm:w-[290px] bg-white rounded-xl p-5 snap-start border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-3">
+                                    <div class="w-9 h-9 rounded-full text-white flex items-center justify-center font-bold text-sm shrink-0" style="background-color: {{ $review['color'] }};">
+                                        {{ $review['initial'] }}
                                     </div>
-                                    <p style="color: #334155; font-size: 0.85rem; line-height: 1.5; margin: 0 0 0.5rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis;">
-                                        "{{ $review['review'] }}"
-                                    </p>
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-1.5">
+                                            <h3 class="text-sm font-bold text-slate-900 truncate">{{ $review['name'] }}</h3>
+                                            @if(!empty($review['isNew']))
+                                            <span class="bg-red-500 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded uppercase shrink-0">BARU</span>
+                                            @endif
+                                        </div>
+                                        <div class="flex items-center gap-1 mt-0.5">
+                                            <div class="flex gap-0.5">
+                                                @for($i=0; $i<5; $i++)
+                                                <svg width="11" height="11" viewBox="0 0 24 24" fill="#fbbc04" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                                @endfor
+                                            </div>
+                                            <span class="text-[11px] text-slate-500">&bull; {{ $review['timeAgo'] }}</span>
+                                        </div>
+                                    </div>
+                                    <img src="{{ asset('images/brand/google-g-logo.svg') }}" alt="Google" class="w-[18px] h-[18px] ml-auto shrink-0" width="18" height="18" loading="lazy" decoding="async">
                                 </div>
-
-                                @if(!empty($review['tags']))
-                                <div style="margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid #f1f5f9; display: flex; flex-wrap: wrap; gap: 4px;">
-                                    @foreach($review['tags'] as $tag)
-                                    @if(str_contains(strtolower($tag), 'harga'))
-                                    <span style="background: #ecfdf5; color: #047857; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 4px; display: inline-block;">
-                                        🏷️ {{ $tag }}
-                                    </span>
-                                    @else
-                                    <span style="background: #eff6ff; color: #1d4ed8; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 4px; display: inline-block;">
-                                        🔧 {{ $tag }}
-                                    </span>
-                                    @endif
-                                    @endforeach
-                                </div>
-                                @endif
+                                <p class="text-slate-700 text-xs sm:text-sm leading-relaxed line-clamp-4 mb-2">
+                                    "{{ $review['review'] }}"
+                                </p>
                             </div>
-                            @endforeach
-                        </div>
 
-                        <!-- Action Button -->
-                        <div style="text-align: right; margin-top: 1rem;">
-                            <a href="https://maps.app.goo.gl/gDmjvDa9RYJ66MvR8" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #4ade80; color: #ffffff; padding: 0.75rem 2rem; border-radius: 50px; font-weight: 800; font-size: 0.9rem; text-decoration: none; transition: transform 0.2s ease, background-color 0.2s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-                                Lihat Lebih Banyak di Google Maps →
-                            </a>
+                            @if(!empty($review['tags']))
+                            <div class="mt-2 pt-2.5 border-t border-slate-100 flex flex-wrap gap-1.5">
+                                @foreach($review['tags'] as $tag)
+                                @if(str_contains(strtolower($tag), 'harga'))
+                                <span class="bg-emerald-50 text-emerald-700 text-[11px] font-bold px-2 py-0.5 rounded">
+                                    {{ $tag }}
+                                </span>
+                                @else
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-bold px-2 py-0.5 rounded">
+                                    {{ $tag }}
+                                </span>
+                                @endif
+                                @endforeach
+                            </div>
+                            @endif
                         </div>
-
+                        @endforeach
                     </div>
+
+                    <!-- Action Button -->
+                    <div class="text-right mt-4">
+                        <a href="https://maps.app.goo.gl/gDmjvDa9RYJ66MvR8" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-lg font-bold text-sm transition-colors">
+                            Lihat Lebih Banyak di Google Maps &rarr;
+                        </a>
+                    </div>
+
                 </div>
             </div>
         </div>

@@ -342,12 +342,9 @@ $graphSchema = [
 {{-- ========================================================================= --}}
 {{-- 1. HERO SECTION (SPLIT MODERN & FLOATING TRUST BADGES)                     --}}
 {{-- ========================================================================= --}}
-<section class="relative bg-gradient-to-b from-[#0A2E78] via-[#0B2545] to-slate-900 text-white pt-24 pb-20 overflow-hidden border-b-4 border-[#169F81]">
-    {{-- Radial glow effect --}}
-    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#169F81]/20 blur-[130px] rounded-full pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="mb-4">
+<section class="relative bg-white text-slate-900 pt-24 pb-16 sm:pt-28 sm:pb-20 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-5">
             <x-breadcrumbs :items="[
                 ['name' => 'Beranda', 'url' => url('/')],
                 ['name' => 'Area Layanan', 'url' => route('area-layanan')],
@@ -358,107 +355,101 @@ $graphSchema = [
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {{-- Left Column: Copywriting & CTA --}}
             <div class="lg:col-span-7">
-                <div class="inline-flex flex-wrap items-center gap-2.5 bg-gradient-to-r from-emerald-500/20 via-teal-500/15 to-emerald-500/20 border border-emerald-400/40 text-emerald-200 px-4 py-2 rounded-full text-xs font-extrabold mb-5 backdrop-blur-md shadow-lg shadow-emerald-950/40">
-                    <span class="relative flex h-2.5 w-2.5">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
-                    </span>
-                    <span class="tracking-wide">🚨 Posko Armada Terdekat: Wilayah {{ $cityNameClean }}</span>
-                    <span class="hidden sm:inline-block text-emerald-400/60">•</span>
-                    <span class="text-amber-300 font-semibold flex items-center gap-1">
-                        ⚡ Tiba {{ $city->estimated_arrival ?? '15–30 Menit' }}
+                <div class="inline-flex flex-wrap items-center gap-2 bg-slate-100 border border-slate-200 text-slate-800 px-3.5 py-1.5 rounded-full text-xs font-bold mb-5">
+                    <span class="inline-block rounded-full h-2 w-2 bg-emerald-600"></span>
+                    <span>Posko Armada Terdekat: Wilayah {{ $cityNameClean }}</span>
+                    <span class="hidden sm:inline-block text-slate-400">&bull;</span>
+                    <span class="text-emerald-700 font-bold">
+                        Estimasi Tiba {{ $city->estimated_arrival ?? '15–30 Menit' }}
                     </span>
                 </div>
 
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-4 text-white font-['Plus_Jakarta_Sans',sans-serif]">
-                    {!! $heroHeadline ?? ("Jasa Perbaikan & Tukang Pipa Mampet <span class='text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-200'>" . $cityName . "</span> 24 Jam Tanpa Bongkar") !!}
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-4 text-slate-900 font-['Plus_Jakarta_Sans',sans-serif]">
+                    {!! $heroHeadline ?? ("Jasa Perbaikan & Tukang Pipa Mampet <span class='text-emerald-700'>" . $cityName . "</span> 24 Jam Tanpa Bongkar") !!}
                 </h1>
 
-                <p class="text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed mb-6 max-w-2xl">
-                    {!! $heroSubtitle ?? ("Layanan darurat tukang pipa mampet profesional untuk seluruh area <strong>" . $cityName . "</strong>. Mengatasi wastafel buntu, kloset WC, floor drain kamar mandi, &amp; pipa got <strong>100% tanpa bongkar lantai</strong> dengan mesin rigid spiral modern. <strong>Garansi Resmi 30 Hari</strong> (Tuntas Baru Bayar).") !!}
+                <p class="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed mb-6 max-w-2xl">
+                    {!! $heroSubtitle ?? ("Layanan darurat tukang pipa mampet profesional untuk seluruh area <strong>" . $cityName . "</strong> di bawah naungan PT Jawa Jaya Group. Mengatasi wastafel buntu, kloset WC, floor drain kamar mandi, &amp; pipa got <strong>100% tanpa bongkar lantai</strong> dengan mesin rigid spiral modern (bukan sedot WC).") !!}
                 </p>
 
                 {{-- Quick Metrics Bar --}}
                 <div class="grid grid-cols-3 gap-3 mb-4 max-w-xl">
-                    <div class="bg-white/10 border border-white/15 rounded-2xl p-3 backdrop-blur-md text-center">
-                        <div class="text-base sm:text-xl font-extrabold text-emerald-400 font-['Plus_Jakarta_Sans',sans-serif]">{{ $city->estimated_arrival ?? '15-30 Mnt' }}</div>
-                        <div class="text-[10px] sm:text-xs text-slate-300 font-medium">Estimasi Tiba Teknisi</div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-base sm:text-xl font-extrabold text-emerald-700 font-['Plus_Jakarta_Sans',sans-serif]">{{ $city->estimated_arrival ?? '15-30 Mnt' }}</div>
+                        <div class="text-[10px] sm:text-xs text-slate-600 font-medium">Estimasi Tiba Teknisi</div>
                     </div>
-                    <div class="bg-white/10 border border-white/15 rounded-2xl p-3 backdrop-blur-md text-center">
-                        <div class="text-base sm:text-xl font-extrabold text-emerald-400 font-['Plus_Jakarta_Sans',sans-serif]">100% Safe</div>
-                        <div class="text-[10px] sm:text-xs text-slate-300 font-medium">Tanpa Bongkar Lantai</div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-base sm:text-xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans',sans-serif]">100% Safe</div>
+                        <div class="text-[10px] sm:text-xs text-slate-600 font-medium">Tanpa Bongkar Lantai</div>
                     </div>
-                    <div class="bg-white/10 border border-white/15 rounded-2xl p-3 backdrop-blur-md text-center">
-                        <div class="text-base sm:text-xl font-extrabold text-emerald-400 font-['Plus_Jakarta_Sans',sans-serif]">30 Hari</div>
-                        <div class="text-[10px] sm:text-xs text-slate-300 font-medium">Garansi Resmi Tuntas</div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-base sm:text-xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans',sans-serif]">30 Hari</div>
+                        <div class="text-[10px] sm:text-xs text-slate-600 font-medium">Garansi Pelancaran</div>
                     </div>
                 </div>
 
                 {{-- SXO Emergency Live Trust Strip --}}
-                <div class="flex flex-wrap items-center gap-y-2 gap-x-4 mb-8 text-xs text-slate-300 bg-white/5 border border-white/10 rounded-2xl px-4 py-2.5 backdrop-blur-sm max-w-xl">
-                    <div class="flex items-center gap-1.5 text-emerald-300 font-medium">
-                        <svg class="w-4 h-4 shrink-0 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <div class="flex flex-wrap items-center gap-y-2 gap-x-4 mb-8 text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 max-w-xl">
+                    <div class="flex items-center gap-1.5 font-medium">
+                        <svg class="w-4 h-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                         <span>Posko Siaga Seluruh Kecamatan <strong>{{ $cityNameClean }}</strong></span>
                     </div>
-                    <div class="flex items-center gap-1.5 text-amber-300 font-medium">
-                        <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <span>Respon Darurat 24 Jam Siaga Meluncur</span>
+                    <div class="flex items-center gap-1.5 font-medium">
+                        <svg class="w-4 h-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>Respon Darurat 24 Jam</span>
                     </div>
-                    <div class="flex items-center gap-1.5 text-teal-300 font-medium">
-                        <svg class="w-4 h-4 shrink-0 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <div class="flex items-center gap-1.5 font-medium">
+                        <svg class="w-4 h-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                         <span>Tanpa Bongkar Keramik &amp; No Result No Pay</span>
                     </div>
                 </div>
 
                 {{-- CTA Group --}}
-                <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
-                    <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya butuh jasa pelancar pipa mampet di area ' . $cityName . '. Bisa panggil teknisi?') }}" 
-                       target="_blank" rel="noopener" 
-                       class="inline-flex items-center justify-center gap-2.5 bg-[#169F81] hover:bg-emerald-600 text-white font-bold text-sm sm:text-base px-6 py-3.5 sm:py-4 rounded-2xl shadow-xl shadow-emerald-900/40 transition-all hover:scale-[1.02] active:scale-95 text-decoration-none">
+                <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+                    <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya butuh jasa pelancar pipa mampet di area ' . $cityName . '. Bisa panggil teknisi?') }}"
+                       target="_blank" rel="noopener"
+                       class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-lg transition-colors">
                         <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
                         <span>Panggil Teknisi WA (24 Jam)</span>
                     </a>
 
-                    <a href="tel:+{{ $cityBranchPhone }}" 
-                       class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm sm:text-base px-6 py-3.5 sm:py-4 rounded-2xl shadow-lg shadow-blue-900/30 transition-all hover:scale-[1.02] active:scale-95 text-decoration-none">
+                    <a href="tel:+{{ $cityBranchPhone }}"
+                       class="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-lg transition-colors">
                         <svg class="w-5 h-5 fill-none stroke-current stroke-2 shrink-0" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                         <span>Telepon Darurat</span>
                     </a>
 
-                    <a href="#estimasi-biaya" 
-                       class="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm px-5 py-3.5 sm:py-4 rounded-2xl border border-white/20 backdrop-blur-md transition-all text-decoration-none">
-                        <span>Estimasi &amp; Posko ↓</span>
+                    <a href="#estimasi-biaya"
+                       class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-lg border border-slate-300 transition-colors">
+                        <span>Estimasi &amp; Posko &darr;</span>
                     </a>
                 </div>
             </div>
 
-            {{-- Right Column: Visual Showcase & Floating Glassmorphism Badges --}}
+            {{-- Right Column: Visual Showcase --}}
             <div class="lg:col-span-5 relative mt-6 lg:mt-0">
-                <div class="relative rounded-3xl overflow-hidden border-4 border-white/10 shadow-2xl shadow-slate-950/50 group">
-                    <img src="{{ $heroImage ?? asset('images/dokumentasi/teknisi-rootera-stasiun-kai-jateng.webp') }}" 
-                         alt="Teknisi Rootera Plumbing {{ $cityName }}" 
+                <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
+                    <img src="{{ $heroImage ?? asset('images/dokumentasi/teknisi-rootera-stasiun-kai-jateng.webp') }}"
+                         alt="Teknisi Rootera Plumbing {{ $cityName }}"
                          width="600"
                          height="440"
                          loading="eager"
                          fetchpriority="high"
                          decoding="async"
-                         class="w-full h-[380px] sm:h-[440px] object-cover group-hover:scale-105 transition-transform duration-700">
+                         class="w-full h-[360px] sm:h-[420px] object-cover">
 
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
 
-                    {{-- Floating Glassmorphism Badge 1 (Kiri Atas) --}}
-                    <div class="absolute top-5 left-5 bg-slate-900/80 backdrop-blur-md border border-white/20 px-4 py-2.5 rounded-2xl text-xs font-semibold text-white shadow-xl flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-                        <span>⚡ Respon Cepat {{ $cityNameClean }}: {{ $city->estimated_arrival ?? '15–30 Menit Tiba' }}</span>
+                    <div class="absolute top-4 left-4 bg-slate-900/90 border border-slate-700 px-3.5 py-2 rounded-lg text-xs font-semibold text-white flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Respon Cepat {{ $cityNameClean }}: {{ $city->estimated_arrival ?? '15–30 Menit Tiba' }}</span>
                     </div>
 
-                    {{-- Floating Glassmorphism Badge 2 (Kanan Bawah) --}}
-                    <div class="absolute bottom-5 right-5 bg-slate-900/85 backdrop-blur-md border border-white/20 p-4 rounded-2xl text-white shadow-2xl">
+                    <div class="absolute bottom-4 right-4 bg-slate-900/95 border border-slate-700 px-4 py-3 rounded-lg text-white">
                         <div class="flex items-center gap-2">
-                            <span class="text-amber-400 text-sm">⭐⭐⭐⭐⭐</span>
-                            <span class="font-bold text-xs">4.9 / 5.0</span>
+                            <span class="text-amber-400 font-bold text-xs">Rating 4.9 / 5.0</span>
                         </div>
-                        <div class="text-[11px] text-emerald-300 font-semibold mt-0.5">🛡️ 100% Tanpa Bongkar &amp; Garansi 30 Hari</div>
+                        <div class="text-[11px] text-emerald-400 font-semibold mt-0.5">100% Tanpa Bongkar &amp; Operasional Resmi PT J&amp;J Group</div>
                     </div>
                 </div>
             </div>
@@ -589,9 +580,9 @@ $graphSchema = [
 <section class="py-12 sm:py-16 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         @if(!empty($areaTechnicalIntro))
-        <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs uppercase tracking-wider mb-3">
-                🔧 Analisis Teknis Wilayah {{ $cityNameClean }}
+        <div class="bg-slate-50 rounded-xl p-6 sm:p-8 border border-slate-200">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-xs uppercase tracking-wider mb-3">
+                Analisis Teknis Wilayah {{ $cityNameClean }}
             </span>
             <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 mb-3 font-['Plus_Jakarta_Sans',sans-serif]">
                 Karakteristik Saluran Pipa &amp; Penanganan di {{ $city->full_name ?? $cityNameClean }}
@@ -605,8 +596,10 @@ $graphSchema = [
         @if(!empty($valueProps) && is_array($valueProps))
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             @foreach($valueProps as $prop)
-            <div class="bg-slate-50/70 rounded-2xl p-5 border border-slate-200/80 shadow-2xs">
-                <div class="text-2xl mb-2.5">{{ $prop['icon'] ?? '✅' }}</div>
+            <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                <div class="w-7 h-7 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center justify-center mb-3">
+                    0{{ $loop->iteration }}
+                </div>
                 <h3 class="font-bold text-sm sm:text-base text-slate-900 mb-1.5 font-['Plus_Jakarta_Sans',sans-serif]">
                     {{ $prop['title'] ?? '' }}
                 </h3>
@@ -663,9 +656,9 @@ $graphSchema = [
             </div>
 
             {{-- Card 2: Garansi Resmi 30 Hari --}}
-            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+            <div class="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 flex flex-col justify-between">
                 <div>
-                    <div class="bg-blue-50 text-[#0A2E78] rounded-2xl w-11 h-11 flex items-center justify-center flex-shrink-0 mb-3 sm:mb-4 group-hover:scale-110 group-hover:bg-[#0A2E78] group-hover:text-white transition-all duration-300 border border-blue-200/60 shadow-xs">
+                    <div class="bg-slate-100 text-slate-900 rounded-xl w-11 h-11 flex items-center justify-center flex-shrink-0 mb-3 sm:mb-4 border border-slate-200">
                         <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                             <path d="M9 12l2 2 4-4"></path>
@@ -675,12 +668,16 @@ $graphSchema = [
                         Garansi 30 Hari
                     </h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-snug">
-                        Jaminan tuntas 30 hari kalender. Jika mampet berulang pada titik sama, teknisi servis gratis.
+                        @if(!$isSumselArea)
+                            Jaminan pelancaran tuntas 30 hari kalender (khusus pekerjaan pelancaran saluran, tidak berlaku pada layanan inspeksi kamera CCTV).
+                        @else
+                            Jaminan pelancaran tuntas 30 hari kalender untuk seluruh pekerjaan pembersihan &amp; pelancaran saluran.
+                        @endif
                     </p>
                 </div>
                 <div class="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-100 flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#0A2E78] shrink-0"></span>
-                    <span class="text-[10px] sm:text-xs font-bold text-[#0A2E78] uppercase tracking-wider">Garansi Resmi 30 Hari</span>
+                    <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-900 shrink-0"></span>
+                    <span class="text-[10px] sm:text-xs font-bold text-slate-900 uppercase tracking-wider">Garansi Resmi 30 Hari</span>
                 </div>
             </div>
 
@@ -731,12 +728,12 @@ $graphSchema = [
 </section>
 
 {{-- ========================================================================= --}}
-{{-- 4. KATALOG MESIN BENTO GRID (DARK INDUSTRIAL THEME #071C4D)               --}}
+{{-- 4. KATALOG MESIN BENTO GRID (DEEP SLATE INDUSTRIAL THEME)                 --}}
 {{-- ========================================================================= --}}
-<section class="py-16 sm:py-24 bg-[#071C4D] text-white relative overflow-hidden border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="text-emerald-400 font-bold text-xs tracking-widest uppercase bg-white/10 px-3.5 py-1.5 rounded-full border border-white/20 backdrop-blur-md">ALAT &amp; TEKNOLOGI MODERN</span>
+<section class="py-16 sm:py-20 bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-emerald-400 font-bold text-xs tracking-widest uppercase bg-slate-800 px-3.5 py-1.5 rounded-full border border-slate-700">ALAT &amp; TEKNOLOGI MODERN</span>
             <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-3 font-['Plus_Jakarta_Sans',sans-serif]">
                 Armada &amp; Mesin Spesialis Plumbing di {{ $cityNameClean }}
             </h2>
@@ -747,27 +744,27 @@ $graphSchema = [
 
         {{-- Bento Grid Layout --}}
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {{-- Bento 1: Kartu Besar / Hero Equipment (Span 2 Kolom) --}}
-            <div class="lg:col-span-2 bg-slate-900/90 border border-slate-800 p-8 rounded-3xl relative overflow-hidden group hover:border-[#169F81]/50 transition-all flex flex-col justify-between">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                    <span class="text-xs font-bold bg-[#169F81] text-white px-3 py-1 rounded-full uppercase tracking-wider">⚡ Sorotan Tekanan Tinggi</span>
-                    <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/30">Tanpa Bongkar Keramik</span>
+            {{-- Bento 1 --}}
+            <div class="lg:col-span-2 bg-slate-800/70 border border-slate-700 p-7 rounded-xl flex flex-col justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <span class="text-xs font-bold bg-emerald-600 text-white px-3 py-1 rounded-full uppercase tracking-wider">Sorotan Tekanan Tinggi</span>
+                    <span class="text-xs font-semibold text-emerald-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-700">Tanpa Bongkar Keramik</span>
                 </div>
                 <div>
                     <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-3 font-['Plus_Jakarta_Sans',sans-serif]">Mesin Hydro-Jetting High-Pressure (300 Bar)</h3>
                     <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-xl mb-6">
                         Penyemprotan jet air bertekanan ultra-tinggi hingga 300 Bar yang mampu mengikis kerak lemak jenuh membatu, endapan sedimen semen, dan lumpur pekat di pipa drainase restoran &amp; pabrik {{ $cityNameClean }}.
                     </p>
-                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-800 text-center">
-                        <div class="p-3 bg-slate-800/60 rounded-2xl">
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-700 text-center">
+                        <div class="p-3 bg-slate-900 rounded-lg border border-slate-700">
                             <div class="text-lg font-bold text-emerald-400">300 Bar</div>
                             <div class="text-[10px] text-slate-400">Tekanan Air</div>
                         </div>
-                        <div class="p-3 bg-slate-800/60 rounded-2xl">
+                        <div class="p-3 bg-slate-900 rounded-lg border border-slate-700">
                             <div class="text-lg font-bold text-emerald-400">50 Meter</div>
                             <div class="text-[10px] text-slate-400">Jangkauan Selang</div>
                         </div>
-                        <div class="p-3 bg-slate-800/60 rounded-2xl">
+                        <div class="p-3 bg-slate-900 rounded-lg border border-slate-700">
                             <div class="text-lg font-bold text-emerald-400">100% Clean</div>
                             <div class="text-[10px] text-slate-400">Pengikis Lemak</div>
                         </div>
@@ -776,57 +773,54 @@ $graphSchema = [
             </div>
 
             {{-- Bento 2: Mesin Ridgid --}}
-            <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-3xl flex flex-col justify-between hover:border-[#169F81]/50 transition-all">
+            <div class="bg-slate-800/70 border border-slate-700 p-6 rounded-xl flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between mb-4">
-                        <span class="text-2xl">🌀</span>
-                        <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30">Tanpa Bongkar</span>
+                        <span class="text-xs font-bold text-slate-300 bg-slate-900 px-2.5 py-1 rounded border border-slate-700">ROTARY CABLE</span>
+                        <span class="text-[10px] font-bold text-emerald-400 bg-slate-900 px-2.5 py-1 rounded-full border border-slate-700">Tanpa Bongkar</span>
                     </div>
                     <h3 class="font-extrabold text-white text-lg mb-2 font-['Plus_Jakarta_Sans',sans-serif]">Mesin Cable Spiral Ridgid USA</h3>
                     <p class="text-xs text-slate-300 leading-relaxed">
                         Kabel baja fleksibel Ridgid K-50/K-60 yang berotasi kecepatan tinggi menembus lekukan pipa P-Trap &amp; menghancurkan sumbatan rambut/kain.
                     </p>
                 </div>
-                <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] text-emerald-400 font-semibold">
-                    ✓ Rotasi Presisi Anti-Pecah Pipa
+                <div class="mt-4 pt-4 border-t border-slate-700 text-[11px] text-emerald-400 font-semibold">
+                    Rotasi Presisi Anti-Pecah Pipa
                 </div>
             </div>
 
             {{-- Bento 3: Kamera CCTV Endoskopi --}}
             @if(!$isSumselArea)
-            <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-3xl flex flex-col justify-between hover:border-[#169F81]/50 transition-all">
+            <div class="bg-slate-800/70 border border-slate-700 p-6 rounded-xl flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between mb-4">
-                        <span class="text-2xl">📷</span>
-                        <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30">Tanpa Bongkar</span>
+                        <span class="text-xs font-bold text-slate-300 bg-slate-900 px-2.5 py-1 rounded border border-slate-700">PIPELINE CCTV</span>
+                        <span class="text-[10px] font-bold text-emerald-400 bg-slate-900 px-2.5 py-1 rounded-full border border-slate-700">Diagnostik Visual</span>
                     </div>
                     <h3 class="font-extrabold text-white text-lg mb-2 font-['Plus_Jakarta_Sans',sans-serif]">Kamera CCTV Pipeline 1080p</h3>
                     <p class="text-xs text-slate-300 leading-relaxed">
                         Endoskopi mikro waterproof berlampu LED melacak lokasi pasti titik sumbatan &amp; keretakan pipa secara real-time di layar monitor.
                     </p>
                 </div>
-                <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] text-emerald-400 font-semibold">
-                    ✓ Visual Deteksi Presisi 99.9%
+                <div class="mt-4 pt-4 border-t border-slate-700 text-[11px] text-emerald-400 font-semibold">
+                    Hasil Rekaman HD &amp; Audit Titik Pipa
                 </div>
             </div>
             @endif
 
             {{-- Bento 4: Floor Protection Kit --}}
-            <div class="{{ $isSumselArea ? 'lg:col-span-3' : 'lg:col-span-2' }} bg-slate-900/90 border border-slate-800 p-6 rounded-3xl flex flex-col justify-between hover:border-[#169F81]/50 transition-all">
+            <div class="{{ $isSumselArea ? 'lg:col-span-3' : 'lg:col-span-2' }} bg-slate-800/70 border border-slate-700 p-6 rounded-xl flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-4">
-                    <div class="flex items-center gap-3">
-                        <span class="text-2xl">🛡️</span>
-                        <h3 class="font-extrabold text-white text-lg font-['Plus_Jakarta_Sans',sans-serif]">Floor Protection &amp; Anti-Spill Kit</h3>
-                    </div>
-                    <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30">Garansi Kebersihan</span>
+                    <h3 class="font-extrabold text-white text-lg font-['Plus_Jakarta_Sans',sans-serif]">Floor Protection &amp; Anti-Spill Kit</h3>
+                    <span class="text-[10px] font-bold text-emerald-400 bg-slate-900 px-2.5 py-1 rounded-full border border-slate-700">Standar Kebersihan K3</span>
                 </div>
                 <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                    Setiap teknisi dilengkapi pelindung alas sepatu (footwear covers), terpal penahan cipratan air limbah, serta cairan karbol antiseptik agar area kerja kembali bersih &amp; harum pasca-kerja.
+                    Setiap teknisi dilengkapi pelindung alas sepatu (footwear covers), terpal penahan cipratan air limbah, serta cairan disinfektan agar area kerja kembali bersih pasca-kerja.
                 </p>
-                <div class="text-[11px] text-slate-400 flex items-center gap-3 border-t border-slate-800 pt-3">
-                    <span>• Footwear Boots Protect</span>
-                    <span>• Terpal Splash Shield</span>
-                    <span>• Karbol Sanitasi</span>
+                <div class="text-[11px] text-slate-400 flex flex-wrap items-center gap-4 border-t border-slate-700 pt-3">
+                    <span>&bull; Footwear Boots Protect</span>
+                    <span>&bull; Terpal Splash Shield</span>
+                    <span>&bull; Karbol Sanitasi</span>
                 </div>
             </div>
         </div>
@@ -905,9 +899,9 @@ $graphSchema = [
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
             {{-- Rootera Column --}}
-            <div class="bg-slate-800/90 border-2 border-[#169F81] rounded-3xl p-6 sm:p-8 shadow-2xl relative">
-                <div class="inline-flex items-center gap-2 bg-[#169F81] text-white text-xs font-bold px-3 py-1 rounded-full mb-6 uppercase tracking-wider">
-                    ✨ STANDAR ROOTERA PLUMBING
+            <div class="bg-slate-800/80 border border-emerald-600 rounded-xl p-6 sm:p-8 relative">
+                <div class="inline-flex items-center gap-2 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-6 uppercase tracking-wider">
+                    STANDAR ROOTERA PLUMBING
                 </div>
                 <ul class="space-y-4 text-xs sm:text-sm">
                     <li class="flex items-start gap-3">
@@ -949,9 +943,9 @@ $graphSchema = [
             </div>
 
             {{-- Traditional Column --}}
-            <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 sm:p-8">
-                <div class="inline-flex items-center gap-2 bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold px-3 py-1 rounded-full mb-6 uppercase tracking-wider">
-                    ⚠️ TUKANG KONVENSIONAL
+            <div class="bg-slate-800/40 border border-slate-700 rounded-xl p-6 sm:p-8">
+                <div class="inline-flex items-center gap-2 bg-slate-800 text-rose-300 border border-rose-500/30 text-xs font-bold px-3 py-1 rounded-full mb-6 uppercase tracking-wider">
+                    TUKANG KONVENSIONAL
                 </div>
                 <ul class="space-y-4 text-xs sm:text-sm text-slate-400">
                     <li class="flex items-start gap-3">
@@ -1012,32 +1006,32 @@ $graphSchema = [
 @if(isset($physicalHub))
 <section class="py-12 sm:py-16 bg-slate-900 text-white border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-gradient-to-r from-slate-900 via-slate-850 to-blue-950 border border-slate-700/80 text-white rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div class="bg-slate-800/80 border border-slate-700 text-white rounded-xl p-6 sm:p-8">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div class="space-y-3 max-w-3xl">
-                    <div class="inline-flex items-center gap-2 bg-teal-500/20 text-teal-300 border border-teal-400/30 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
-                        <span class="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse"></span>
-                        <span>🏢 Transparansi Hub Fisik Penanggung Jawab Armada {{ $cityNameClean }}</span>
+                    <div class="inline-flex items-center gap-2 bg-slate-900 text-emerald-400 border border-slate-700 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Transparansi Hub Penanggung Jawab Armada {{ $cityNameClean }}</span>
                     </div>
                     <h2 class="text-xl sm:text-2xl font-extrabold text-white font-['Plus_Jakarta_Sans',sans-serif]">
                         {{ $physicalHub['name'] }}
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        📍 <strong>Alamat Pool Fisik Resmi:</strong> {{ $physicalHub['full_address'] }}<br>
-                        📡 <strong>Radius Siaga Layanan:</strong> Hingga {{ $physicalHub['radius_km'] }} KM (Cakupan: {{ $physicalHub['coverage_region'] }})
+                        <strong>Area / Alamat Operasional:</strong> {{ $physicalHub['full_address'] }}<br>
+                        <strong>Radius Siaga Layanan:</strong> Hingga {{ $physicalHub['radius_km'] }} KM (Cakupan: {{ $physicalHub['coverage_region'] }})
                     </p>
-                    <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-amber-300 font-semibold">
-                        <span>⏱️ Estimasi Waktu Tempuh Armada:</span>
-                        <span class="bg-amber-400/20 border border-amber-400/40 text-amber-200 px-2.5 py-0.5 rounded-md font-bold">
+                    <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-300 font-semibold">
+                        <span>Estimasi Waktu Tempuh Armada:</span>
+                        <span class="bg-slate-900 border border-slate-700 text-emerald-400 px-2.5 py-0.5 rounded font-bold">
                             {{ $physicalHub['estimated_arrival'] }} ke area {{ $physicalHub['target_location'] }}
                         </span>
                     </div>
 
                     {{-- Khusus Wilayah Jabodetabek: Wajib mencantumkan keterangan Kantor Pusat Operasional Cijantung --}}
                     @if(!empty($physicalHub['is_jabodetabek']))
-                    <div class="mt-4 pt-3.5 border-t border-slate-700/80 flex flex-col sm:flex-row items-start sm:items-center gap-2 text-xs text-slate-300">
-                        <div class="inline-flex items-center gap-1.5 font-bold text-sky-400 shrink-0">
-                            <span>🏛️ Kantor Pusat Operasional:</span>
+                    <div class="mt-4 pt-3.5 border-t border-slate-700 flex flex-col sm:flex-row items-start sm:items-center gap-2 text-xs text-slate-300">
+                        <div class="inline-flex items-center gap-1.5 font-bold text-emerald-400 shrink-0">
+                            <span>Kantor Pusat Operasional:</span>
                         </div>
                         <div class="text-slate-300 leading-normal">
                             Cijantung, Pasar Rebo, Jakarta Timur <span class="text-slate-400 text-[11px]">(Gg. Mawar No.6B.1, Cijantung, Pasar Rebo, Jakarta Timur, DKI Jakarta 13770)</span>
@@ -1139,9 +1133,9 @@ $graphSchema = [
         </div>
 
         {{-- Micro-CTA Box di Bawah FAQ --}}
-        <div class="mt-10 sm:mt-12 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800">
+        <div class="mt-10 sm:mt-12 bg-slate-900 text-white rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800">
             <div class="text-center md:text-left">
-                <span class="inline-block text-xs font-bold text-emerald-400 uppercase tracking-wider bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 mb-2">💬 KONSULTASI GRATIS 24 JAM</span>
+                <span class="inline-block text-xs font-bold text-emerald-400 uppercase tracking-wider bg-slate-800 px-3 py-1 rounded-full border border-slate-700 mb-2">KONSULTASI GRATIS 24 JAM</span>
                 <h3 class="text-base sm:text-xl font-extrabold text-white font-['Plus_Jakarta_Sans',sans-serif]">
                     Masih punya pertanyaan lain seputar kondisi pipa Anda di {{ $cityNameClean }}?
                 </h3>
@@ -1149,10 +1143,10 @@ $graphSchema = [
                     Tim teknisi &amp; CS kami siap memberikan analisis &amp; estimasi biaya gratis secara langsung via WhatsApp.
                 </p>
             </div>
-            <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya ada pertanyaan seputar kondisi pipa mampet di area ' . $cityNameClean) }}" 
-               target="_blank" rel="noopener" 
-               class="shrink-0 inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-emerald-900/30 transition-all hover:scale-105 active:scale-95 text-decoration-none min-h-[44px]">
-                <span>Tanya Teknisi Langsung via WhatsApp →</span>
+            <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya ada pertanyaan seputar kondisi pipa mampet di area ' . $cityNameClean) }}"
+               target="_blank" rel="noopener"
+               class="shrink-0 inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-lg transition-colors min-h-[44px]">
+                <span>Tanya Teknisi Langsung via WhatsApp &rarr;</span>
             </a>
         </div>
     </div>
@@ -1164,8 +1158,8 @@ $graphSchema = [
 <section class="py-12 sm:py-16 bg-slate-50 border-b border-slate-200" id="jangkauan-area">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-8">
-            <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-3.5 py-1 rounded-full text-xs font-bold mb-2 border border-emerald-300">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+            <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 px-3.5 py-1 rounded-full text-xs font-bold mb-2 border border-emerald-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
                 <span>Teknisi Siaga Hari Ini di {{ $cityNameClean }}</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans',sans-serif]">
@@ -1180,10 +1174,10 @@ $graphSchema = [
         @if(isset($city->districts) && $city->districts->isNotEmpty())
         <div class="flex flex-wrap justify-center gap-2.5 max-w-5xl mx-auto mb-4">
             @foreach($city->districts as $distItem)
-                <a href="{{ url('/jasa-saluran-mampet/' . $city->slug . '/' . $distItem->slug) }}" 
-                   class="bg-white border border-slate-200 hover:border-[#169F81] hover:bg-emerald-50/50 text-slate-800 hover:text-emerald-700 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl transition-all shadow-sm flex items-center gap-1.5 text-decoration-none hover:scale-105">
-                    <span>📍 Kecamatan {{ $distItem->name }}</span>
-                    <span class="text-emerald-600">→</span>
+                <a href="{{ url('/jasa-saluran-mampet/' . $city->slug . '/' . $distItem->slug) }}"
+                   class="bg-white border border-slate-200 hover:border-emerald-600 hover:bg-emerald-50/40 text-slate-800 hover:text-emerald-700 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-lg transition-colors flex items-center gap-1.5">
+                    <span>Kecamatan {{ $distItem->name }}</span>
+                    <span class="text-emerald-700">&rarr;</span>
                 </a>
             @endforeach
         </div>
@@ -1199,16 +1193,16 @@ $graphSchema = [
 @endphp
 
 @if($uniqueSiblingCities->isNotEmpty())
-<section class="py-12 bg-slate-50 border-b border-slate-200" id="area-sekitar">
+<section class="py-12 bg-white border-b border-slate-200" id="area-sekitar">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-base font-extrabold text-slate-900 mb-2 font-['Plus_Jakarta_Sans',sans-serif]">📍 Layanan Pipa Mampet di Kota Sekitar {{ $cityNameClean }}</h2>
-        <p class="text-xs text-slate-500 mb-4">Teknisi Rootera juga melayani wilayah tetangga di provinsi {{ $city->province->name ?? 'Indonesia' }}:</p>
+        <h2 class="text-base font-extrabold text-slate-900 mb-2 font-['Plus_Jakarta_Sans',sans-serif]">Layanan Pipa Mampet di Kota Sekitar {{ $cityNameClean }}</h2>
+        <p class="text-xs text-slate-500 mb-4">Teknisi Rootera (PT Jawa Jaya Group) juga melayani wilayah tetangga di provinsi {{ $city->province->name ?? 'Indonesia' }}:</p>
 
         <div class="flex flex-wrap gap-2">
             @foreach($uniqueSiblingCities as $sib)
-                <a href="{{ url('/jasa-saluran-mampet/' . $sib->slug) }}" 
-                   class="bg-white border border-slate-200 hover:border-[#169F81] hover:bg-emerald-50/50 py-2 px-3.5 rounded-full text-xs font-semibold text-slate-800 text-decoration-none transition inline-flex items-center gap-1 shadow-sm">
-                    <span>📍 Jasa Pipa {{ $sib->name }}</span>
+                <a href="{{ url('/jasa-saluran-mampet/' . $sib->slug) }}"
+                   class="bg-slate-50 border border-slate-200 hover:border-emerald-600 hover:bg-emerald-50/40 py-2 px-3.5 rounded-lg text-xs font-semibold text-slate-800 transition-colors inline-flex items-center gap-1">
+                    <span>Jasa Pipa {{ $sib->name }}</span>
                 </a>
             @endforeach
         </div>
