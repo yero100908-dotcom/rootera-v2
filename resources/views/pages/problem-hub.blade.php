@@ -434,15 +434,15 @@ $graphSchema = [
                 <h3 class="text-lg font-extrabold text-slate-900 mb-4">Metode Berisiko &amp; Merusak Struktur</h3>
                 <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
                     <li class="flex items-start gap-2.5">
-                        <span class="text-red-600 font-bold shrink-0">✕</span>
+                        <svg class="w-4 h-4 text-red-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                         <span><strong>Soda Api Melelehkan Pipa:</strong> Reaksi panas ekstrim membuat sambungan pipa PVC melengkung &amp; bocor di dalam tanah.</span>
                     </li>
                     <li class="flex items-start gap-2.5">
-                        <span class="text-red-600 font-bold shrink-0">✕</span>
+                        <svg class="w-4 h-4 text-red-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                         <span><strong>Pembongkaran Keramik Mahal:</strong> Membongkar ubin lantai membutuhkan biaya tukang besar dan membuat rumah berdebu.</span>
                     </li>
                     <li class="flex items-start gap-2.5">
-                        <span class="text-red-600 font-bold shrink-0">✕</span>
+                        <svg class="w-4 h-4 text-red-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                         <span><strong>Mampet Kembali Dalam Hitungan Hari:</strong> Kotoran tidak terkikis habis, hanya terdorong sementara ke belokan pipa.</span>
                     </li>
                 </ul>
@@ -456,15 +456,15 @@ $graphSchema = [
                 <h3 class="text-lg font-extrabold text-white mb-4">Mekanis Spiral &amp; Hydro-Jetting</h3>
                 <ul class="space-y-3 text-xs sm:text-sm text-slate-200">
                     <li class="flex items-start gap-2.5">
-                        <span class="text-emerald-400 font-bold shrink-0">✓</span>
-                        <span><strong>100% Bebas Bongkar:</strong> Pipa ditangani langsung dari lubang afur/drain tanpa merusak ubin keramik.</span>
+                        <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <span><strong>Bebas Bongkar Lantai:</strong> Pipa ditangani langsung dari lubang afur atau drain tanpa merusak ubin keramik.</span>
                     </li>
                     <li class="flex items-start gap-2.5">
-                        <span class="text-emerald-400 font-bold shrink-0">✓</span>
+                        <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         <span><strong>Dinding Pipa Bersih Tuntas:</strong> Kabel spiral rotary mengikis habis sisa lemak beku &amp; rontokan rambut hingga lancar.</span>
                     </li>
                     <li class="flex items-start gap-2.5">
-                        <span class="text-emerald-400 font-bold shrink-0">✓</span>
+                        <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         @if(!$isCctvProblem)
                         <span><strong>Garansi Pelancaran 30 Hari:</strong> Jaminan pengerjaan ulang gratis jika saluran kembali tersumbat dalam masa garansi.</span>
                         @else

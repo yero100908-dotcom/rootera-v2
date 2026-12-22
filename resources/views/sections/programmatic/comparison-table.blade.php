@@ -38,7 +38,7 @@
                 <div class="flex-1 px-6 py-5 space-y-4">
                     @php
                         $rootera = [
-                            ['label' => 'Metode Pengerjaan',     'value' => 'Mesin Rooter Spiral Flexible (100% Tanpa Bongkar Lantai)'],
+                            ['label' => 'Metode Pengerjaan',     'value' => 'Mesin Rooter Spiral Flexible (Tanpa Bongkar Lantai)'],
                             ['label' => 'Keamanan Pipa',         'value' => '0% Risiko Kerusakan (Pipa PVC & sambungan lem aman terjaga)'],
                             ['label' => 'Efektivitas Kerak Lemak','value' => 'Hancur bersih 100% hingga dinding pipa, bukan sekadar dilubangi'],
                             ['label' => 'Waktu Penanganan',      'value' => '30 hingga 60 Menit tuntas, aktivitas tidak terganggu'],
@@ -49,7 +49,9 @@
 
                     @foreach($rootera as $row)
                     <div class="flex items-start gap-3">
-                        <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-xs font-extrabold shrink-0">✓</span>
+                        <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </span>
                         <div>
                             <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 mb-0.5">{{ $row['label'] }}</div>
                             <div class="text-sm font-semibold text-slate-800 leading-snug">{{ $row['value'] }}</div>
@@ -60,7 +62,7 @@
 
                 <div class="px-6 pb-6">
                     <div class="bg-emerald-50 border border-emerald-200 rounded-lg px-4 py-3 flex items-center justify-between">
-                        <span class="text-xs font-bold text-emerald-800">Rating 4.9/5 &middot; Layanan Terverifikasi</span>
+                        <span class="text-xs font-bold text-emerald-800">Layanan Terverifikasi</span>
                         <span class="text-xs text-emerald-700 font-semibold">Buka 24 Jam</span>
                     </div>
                 </div>
@@ -93,7 +95,9 @@
 
                     @foreach($konvensional as $row)
                     <div class="flex items-start gap-3">
-                        <span class="mt-0.5 w-5 h-5 rounded-full bg-red-50 border border-red-200 text-red-600 flex items-center justify-center text-xs font-extrabold shrink-0">✕</span>
+                        <span class="mt-0.5 w-5 h-5 rounded-full bg-red-50 border border-red-200 text-red-600 flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </span>
                         <div>
                             <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">{{ $row['label'] }}</div>
                             <div class="text-sm font-semibold text-slate-600 leading-snug">{{ $row['value'] }}</div>

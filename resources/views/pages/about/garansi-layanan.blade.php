@@ -29,7 +29,7 @@ $garansiSchema = [
             'itemListElement' => [
                 [
                     '@type' => 'Offer',
-                    'name' => 'No Result No Pay (Tuntas Baru Bayar)',
+                    'name' => 'Tuntas Baru Bayar (Tanpa Biaya Jika Gagal)',
                     'description' => 'Bebas biaya pengerjaan jika saluran air tidak lancar setelah ditangani.',
                 ],
                 [
@@ -136,9 +136,9 @@ $garansiBreadcrumbs = [
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <div class="bg-[#FFFFFF] p-6 rounded-xl border border-[#E2E8F0] flex flex-col justify-between">
                     <div>
-                        <span class="text-xs font-bold text-[#059669]">01 / NO RESULT NO PAY</span>
+                        <span class="text-xs font-bold text-[#059669]">01 / TUNTAS BARU BAYAR</span>
                         <h3 class="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#0F172A] text-base mt-2 mb-2">
-                            100% No Result No Pay
+                            Jaminan Tuntas Baru Bayar
                         </h3>
                         <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
                             Jika saluran air tidak lancar sesuai uji alir debit air di hadapan Anda, Anda <strong>bebas biaya pengerjaan sama sekali</strong>.

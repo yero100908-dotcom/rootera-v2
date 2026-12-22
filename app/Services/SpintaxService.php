@@ -118,7 +118,7 @@ class SpintaxService
     {
         $targetCategory = $categoryId ? $this->getCategoryKeywordSpintax($categoryId, $categoryName) : $categoryName;
 
-        $pattern = "{{Solusi terpercaya|Layanan darurat terdepan|Pilihan utama|Penanganan profesional|Layanan panggil cepat|Rekomendasi terbaik} untuk masalah {saluran air mampet|wastafel tersumbat|pipa pembuangan bermasalah|kloset & drain mampet|endapan lemak & kerak pipa} di kawasan <strong>{locationName}</strong>. {Dikerjakan secara mekanis tanpa bongkar paksa|Menggunakan teknologi modern rigid spiral & hydro jetting|Ditangani teknisi berpengalaman bersertifikat|Didukung garansi pengerjaan tuntas 100%|Proses pengerjaan cepat 1-2 jam tuntas} dengan estimasi waktu tiba teknisi <strong>{estimatedArrival}</strong>.|{Solusi praktis dan efisien|Solusi bebas ribet} mengatasi {categoryName} di <strong>{locationName}</strong>. Tim teknisi siaga meluncur dengan estimasi <strong>{estimatedArrival}</strong> membawa {peralatan spiral modern|mesin hydro-jetting|alat pembersih pipa canggih} tanpa merusak lantai.}";
+        $pattern = "{{Penanganan mekanis profesional|Layanan teknisi spesialis|Perbaikan saluran tersumbat} untuk {saluran air mampet|wastafel tersumbat|pipa pembuangan bermasalah|kloset dan floor drain mampet|endapan lemak dan kerak pipa} di wilayah <strong>{locationName}</strong>. {Dikerjakan secara mekanis tanpa membongkar keramik|Menggunakan mesin spiral fleksibel RIDGID dan hydro-jetting|Ditangani teknisi berpengalaman tanpa bahan kimia korosif|Pengerjaan tuntas langsung di lokasi tanpa bongkar lantai} dalam estimasi kedatangan <strong>{estimatedArrival}</strong> (bukan sedot WC).|{Penanganan teknis langsung ke sumber sumbatan|Pelancaran saluran terukur tanpa merusak ubin} untuk kendala {categoryName} di <strong>{locationName}</strong>. Tim dijadwalkan tiba dalam estimasi <strong>{estimatedArrival}</strong> membawa {mesin spiral RIDGID|peralatan hydro-jetting bertekanan tinggi|unit pembersih drainase industri}.}";
 
         $text = str_replace(
             ['{categoryName}', '{locationName}', '{estimatedArrival}'],
@@ -147,10 +147,10 @@ class SpintaxService
         $d4 = $this->parse("{Penetapan harga transparan diawal dan pembayaran setelah hasil terbukti lancar.|Tanpa biaya tambahan tak terduga, penetapan biaya disepakati sebelum pengerjaan.|Sistem pembayaran fleksibel dan transparan untuk kenyamanan pelanggan di {$locationShort}.|Estimasi tarif terjangkau tanpa biaya tersembunyi pasca penanganan.}", $seedKey . '_vpd4');
 
         return [
-            ['title' => $v1, 'desc' => $d1, 'icon' => '🛠️'],
-            ['title' => $v2, 'desc' => $d2, 'icon' => '⚡'],
-            ['title' => $v3, 'desc' => $d3, 'icon' => '🛡️'],
-            ['title' => $v4, 'desc' => $d4, 'icon' => '🏷️'],
+            ['title' => $v1, 'desc' => $d1, 'icon' => '01'],
+            ['title' => $v2, 'desc' => $d2, 'icon' => '02'],
+            ['title' => $v3, 'desc' => $d3, 'icon' => '03'],
+            ['title' => $v4, 'desc' => $d4, 'icon' => '04'],
         ];
     }
 

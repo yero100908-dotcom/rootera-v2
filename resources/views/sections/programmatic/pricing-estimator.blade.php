@@ -79,7 +79,7 @@
                     </div>
                     <ul class="space-y-2 text-xs text-slate-600 mb-5">
                         @foreach($card['bullets'] as $b)
-                        <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>{{ $b }}</span></li>
+                        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>{{ $b }}</span></li>
                         @endforeach
                     </ul>
                 </div>
@@ -98,9 +98,9 @@
         </div>
 
         <div class="mt-8 text-center text-xs sm:text-sm text-slate-700 font-medium bg-slate-50 p-4 rounded-xl border border-slate-200 max-w-2xl mx-auto flex items-center justify-center gap-2 flex-wrap">
-            <span>✓ Biaya transparan di awal</span>
+            <span>Biaya transparan di awal</span>
             <span>&bull;</span>
-            <span>No Result No Pay</span>
+            <span>Tuntas Baru Bayar</span>
             @if(!$isCctvPrice)
             <span>&bull;</span>
             <span>Garansi resmi 30 hari</span>

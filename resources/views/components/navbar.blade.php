@@ -414,7 +414,7 @@
 <div id="mobile-backdrop" class="fixed inset-0 bg-[#0F172A]/60 z-[9998] transition-opacity duration-200 opacity-0 pointer-events-none xl:hidden" aria-hidden="true"></div>
 
 {{-- Mobile Off-Canvas Drawer Component --}}
-<div id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-[88%] max-w-[380px] bg-white border-l border-[#E2E8F0] shadow-2xl z-[9999] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col overflow-hidden xl:hidden" role="dialog" aria-modal="true" aria-label="Menu mobile">
+<div id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-[88%] max-w-[380px] bg-white border-l border-[#E2E8F0] z-[9999] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col overflow-hidden xl:hidden" role="dialog" aria-modal="true" aria-label="Menu mobile">
     {{-- Header Drawer --}}
     <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#E2E8F0] bg-white">
         <a href="{{ route('home') }}" class="inline-flex items-center shrink-0" aria-label="Logo Rootera">

@@ -197,7 +197,7 @@ class ProblemHubController extends Controller
             $title = "Solusi {$sanitizedTitle} Terdekat di {$locationLabel} - Rootera";
             $metaDescription = $isCctvProblem
                 ? "Solusi {$sanitizedTitle} di {$locationLabel}. Pemeriksaan visual lorong pipa HD tanpa bongkar ubin oleh teknisi bersertifikat Rootera (PT Jawa Jaya Group). Hubungi 24 Jam!"
-                : "Solusi {$sanitizedTitle} di {$locationLabel}. Garansi tuntas 100% tanpa bongkar ubin oleh teknisi bersertifikat Rootera (PT Jawa Jaya Group). Hubungi 24 Jam!";
+                : "Solusi {$sanitizedTitle} di {$locationLabel}. Penanganan tuntas tanpa bongkar ubin dengan garansi pelancaran oleh teknisi Rootera (PT Jawa Jaya Group). Hubungi 24 Jam!";
             $canonical = $city 
                 ? url('/jasa-saluran-mampet/' . $city->slug)
                 : url('/solusi/' . $problemSlug);

@@ -787,7 +787,7 @@ $webAppSchema = [
 
         <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="p-5 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
-                <div class="font-bold text-[#0F172A] text-sm">100% Tanpa Bongkar</div>
+                <div class="font-bold text-[#0F172A] text-sm">Tanpa Bongkar Keramik</div>
                 <div class="text-xs text-[#475569] mt-1">Lantai keramik dan dinding rumah tetap utuh</div>
             </div>
             <div class="p-5 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">

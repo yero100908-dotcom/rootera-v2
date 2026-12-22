@@ -71,7 +71,9 @@
                         @if(isset($technicalContext['methodology']) && is_array($technicalContext['methodology']))
                             @foreach($technicalContext['methodology'] as $method)
                             <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-700">
-                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-[11px] shrink-0 mt-0.5">✓</span>
+                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                </span>
                                 <span class="leading-relaxed">{!! $method !!}</span>
                             </li>
                             @endforeach

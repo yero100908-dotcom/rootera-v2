@@ -155,8 +155,8 @@
                                     'time' => '1 bulan lalu',
                                     'timeAgo' => '1 bulan lalu',
                                     'isNew' => false,
-                                    'text' => 'Sempat panik! Saluran dapur restoran kami mampet parah🤯. Mulai dari sink cuci piring, gutter, sampai saluran utama bikin air meluap dan dapur hampir banjir, apalagi pas restoran lagi ramai. 😵💦 Untung tim Rootera Plumbing💙💚 gercep datang dan langsung menangani masalahnya. Setelah dibersihkan, saluran kembali lancar dan operasional dapur normal lagi. 🙌 Secara keseluruhan puas dengan pelayanannya. Terima kasih Rootera Plumbing, sukses selalu! 👍👍',
-                                    'review' => 'Sempat panik! Saluran dapur restoran kami mampet parah🤯. Mulai dari sink cuci piring, gutter, sampai saluran utama bikin air meluap dan dapur hampir banjir, apalagi pas restoran lagi ramai. 😵💦 Untung tim Rootera Plumbing💙💚 gercep datang dan langsung menangani masalahnya. Setelah dibersihkan, saluran kembali lancar dan operasional dapur normal lagi. 🙌 Secara keseluruhan puas dengan pelayanannya. Terima kasih Rootera Plumbing, sukses selalu! 👍👍',
+                                    'text' => 'Saluran dapur restoran kami sempat mampet parah dari sink cuci piring, gutter, sampai saluran utama hingga dapur hampir meluap saat jam ramai. Untung tim Rootera Plumbing cepat datang dan langsung menangani masalahnya. Setelah dibersihkan, saluran kembali lancar dan operasional dapur normal lagi. Secara keseluruhan sangat puas dengan pelayanannya. Terima kasih Rootera Plumbing.',
+                                    'review' => 'Saluran dapur restoran kami sempat mampet parah dari sink cuci piring, gutter, sampai saluran utama hingga dapur hampir meluap saat jam ramai. Untung tim Rootera Plumbing cepat datang dan langsung menangani masalahnya. Setelah dibersihkan, saluran kembali lancar dan operasional dapur normal lagi. Secara keseluruhan sangat puas dengan pelayanannya. Terima kasih Rootera Plumbing.',
                                     'priceRating' => null,
                                     'service' => 'Pelancaran Saluran Dapur Restoran (Sink & Gutter)',
                                     'tags' => [
@@ -172,8 +172,8 @@
                                     'time' => '2 minggu lalu',
                                     'timeAgo' => '2 minggu lalu',
                                     'isNew' => false,
-                                    'text' => 'Luar biasa, mantap betul pelayanannya. Penanganan saluran pembuangan dan talang di Haka Dimsum Blok M sangat profesional. Mas-mas teknisinya ramah, komunikatif, dan alat yang dipakai lengkap banget. Dapur dan area sekitar langsung bersih lancar kembali. Terima kasih banyak, sukses terus buat usahanya! 👍🏼',
-                                    'review' => 'Luar biasa, mantap betul pelayanannya. Penanganan saluran pembuangan dan talang di Haka Dimsum Blok M sangat profesional. Mas-mas teknisinya ramah, komunikatif, dan alat yang dipakai lengkap banget. Dapur dan area sekitar langsung bersih lancar kembali. Terima kasih banyak, sukses terus buat usahanya! 👍🏼',
+                                    'text' => 'Pelayanannya sangat profesional. Penanganan saluran pembuangan dan talang di Haka Dimsum Blok M dikerjakan rapi, teknisinya komunikatif, dan peralatannya lengkap. Dapur dan area sekitar langsung bersih dan lancar kembali.',
+                                    'review' => 'Pelayanannya sangat profesional. Penanganan saluran pembuangan dan talang di Haka Dimsum Blok M dikerjakan rapi, teknisinya komunikatif, dan peralatannya lengkap. Dapur dan area sekitar langsung bersih dan lancar kembali.',
                                     'priceRating' => 'Harga terjangkau',
                                     'service' => 'Pelancaran Saluran Pembuangan & Talang',
                                     'tags' => [

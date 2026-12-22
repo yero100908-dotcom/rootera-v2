@@ -30,7 +30,7 @@
                 ],
                 [
                     'q' => "Apakah pengerjaan " . strtolower($category->name ?? 'pipa mampet') . " membutuhkan pembongkaran ubin?",
-                    'a' => "<strong>100% Tanpa Bongkar</strong>. Kami menggunakan mesin standar industri yang aman bagi struktur keramik maupun dinding bangunan di " . ($district->name ?? $locationShort) . "."
+                    'a' => "<strong>Tanpa Bongkar Keramik</strong>. Kami menggunakan mesin standar industri yang aman bagi struktur keramik maupun dinding bangunan di " . ($district->name ?? $locationShort) . "."
                 ],
                 [
                     'q' => "Apakah armada Rootera menjangkau seluruh kelurahan di " . ($district->name ?? $locationShort) . "?",

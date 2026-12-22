@@ -285,19 +285,19 @@ $cityBreadcrumbs = [
 $cityFaqs = [
     [
         'question' => 'Berapa lama estimasi teknisi tiba di lokasi ' . $cityNameClean . '?',
-        'answer' => 'Teknisi Rootera disiapgajikan di pos respon armada ' . $cityNameClean . ' dengan estimasi kedatangan ' . ($city->estimated_arrival ?? '15-30 Menit') . ' setelah pemesanan dikonfirmasi via WhatsApp CS 24 jam.'
+        'answer' => 'Teknisi Rootera disiagakan di pos respon armada ' . $cityNameClean . ' dengan estimasi kedatangan ' . ($city->estimated_arrival ?? '15-30 Menit') . ' setelah pemesanan dikonfirmasi via WhatsApp CS 24 jam.'
     ],
     [
-        'question' => 'Apakah pengerjaan benar-benar 100% tanpa bongkar ubin/keramik?',
-        'answer' => 'Ya, 100% tanpa bongkar keramik. Kami menggunakan mesin rotary spiral baja Ridgid fleksibel buatan USA & pemotong khusus yang mampu menembus lekukan pipa (P-Trap/S-Trap), mengikis kerak lemak jenuh tanpa merusak ubin lantai rumah Anda.'
+        'question' => 'Apakah pengerjaan dilakukan tanpa bongkar ubin/keramik?',
+        'answer' => 'Ya, pengerjaan dilakukan tanpa membongkar keramik. Kami menggunakan mesin rotary spiral baja Ridgid fleksibel buatan USA dan pemotong khusus yang mampu menembus lekukan pipa (P-Trap/S-Trap) serta mengikis kerak lemak jenuh tanpa merusak ubin lantai rumah Anda.'
     ],
     [
         'question' => 'Bagaimana ketentuan Garansi Resmi 30 Hari Rootera?',
-        'answer' => 'Setiap pengerjaan dilengkapi nota garansi resmi. Jika dalam kurun waktu 30 Hari Garansi saluran pada titik yang sama kembali tersumbat, teknisi kami meluncur ulang dan memperbaikinya 100% GRATIS.'
+        'answer' => 'Setiap pengerjaan pelancaran saluran dilengkapi nota garansi resmi. Jika dalam kurun waktu 30 hari saluran pada titik yang sama kembali tersumbat, teknisi kami datang ulang dan memperbaikinya tanpa biaya tambahan.'
     ],
     [
         'question' => 'Bagaimana sistem pembayaran setelah pengerjaan selesai?',
-        'answer' => 'Sistem pembayaran menerapkan No Result No Pay (Tuntas Baru Bayar). Anda hanya membayar jika air saluran sudah mengalir lancar kembali secara teruji. Pembayaran dapat dilakukan via Cash atau Transfer Bank.'
+        'answer' => 'Sistem pembayaran menerapkan skema Tuntas Baru Bayar. Anda hanya membayar setelah saluran terbukti kembali mengalir lancar. Pembayaran dapat dilakukan via tunai atau transfer bank.'
     ],
     [
         'question' => 'Apakah Rootera melayani komersial, restoran, & pabrik di ' . $cityNameClean . '?',
@@ -355,13 +355,9 @@ $graphSchema = [
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {{-- Left Column: Copywriting & CTA --}}
             <div class="lg:col-span-7">
-                <div class="inline-flex flex-wrap items-center gap-2 bg-slate-100 border border-slate-200 text-slate-800 px-3.5 py-1.5 rounded-full text-xs font-bold mb-5">
+                <div class="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 text-slate-800 px-3.5 py-1.5 rounded-full text-xs font-bold mb-5">
                     <span class="inline-block rounded-full h-2 w-2 bg-emerald-600"></span>
                     <span>Posko Armada Terdekat: Wilayah {{ $cityNameClean }}</span>
-                    <span class="hidden sm:inline-block text-slate-400">&bull;</span>
-                    <span class="text-emerald-700 font-bold">
-                        Estimasi Tiba {{ $city->estimated_arrival ?? '15–30 Menit' }}
-                    </span>
                 </div>
 
                 <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-4 text-slate-900 font-['Plus_Jakarta_Sans',sans-serif]">
@@ -369,7 +365,7 @@ $graphSchema = [
                 </h1>
 
                 <p class="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed mb-6 max-w-2xl">
-                    {!! $heroSubtitle ?? ("Layanan darurat tukang pipa mampet profesional untuk seluruh area <strong>" . $cityName . "</strong> di bawah naungan PT Jawa Jaya Group. Mengatasi wastafel buntu, kloset WC, floor drain kamar mandi, &amp; pipa got <strong>100% tanpa bongkar lantai</strong> dengan mesin rigid spiral modern (bukan sedot WC).") !!}
+                    {!! $heroSubtitle ?? ("Layanan darurat tukang pipa mampet profesional untuk seluruh area <strong>" . $cityName . "</strong> di bawah naungan PT Jawa Jaya Group. Mengatasi wastafel buntu, kloset WC, floor drain kamar mandi, &amp; pipa got <strong>tanpa bongkar lantai</strong> dengan mesin rigid spiral modern (bukan sedot WC).") !!}
                 </p>
 
                 {{-- Quick Metrics Bar --}}
@@ -379,7 +375,7 @@ $graphSchema = [
                         <div class="text-[10px] sm:text-xs text-slate-600 font-medium">Estimasi Tiba Teknisi</div>
                     </div>
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="text-base sm:text-xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans',sans-serif]">100% Safe</div>
+                        <div class="text-base sm:text-xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans',sans-serif]">Non-Destruktif</div>
                         <div class="text-[10px] sm:text-xs text-slate-600 font-medium">Tanpa Bongkar Lantai</div>
                     </div>
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
@@ -400,7 +396,7 @@ $graphSchema = [
                     </div>
                     <div class="flex items-center gap-1.5 font-medium">
                         <svg class="w-4 h-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                        <span>Tanpa Bongkar Keramik &amp; No Result No Pay</span>
+                        <span>Tanpa Bongkar Keramik &amp; Tuntas Baru Bayar</span>
                     </div>
                 </div>
 
@@ -426,9 +422,9 @@ $graphSchema = [
                 </div>
             </div>
 
-            {{-- Right Column: Visual Showcase --}}
-            <div class="lg:col-span-5 relative mt-6 lg:mt-0">
-                <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
+            {{-- Right Column: Visual Showcase (Clean Framed Photograph + Architectural Caption) --}}
+            <div class="lg:col-span-5 mt-6 lg:mt-0">
+                <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
                     <img src="{{ $heroImage ?? asset('images/dokumentasi/teknisi-rootera-stasiun-kai-jateng.webp') }}"
                          alt="Teknisi Rootera Plumbing {{ $cityName }}"
                          width="600"
@@ -436,22 +432,12 @@ $graphSchema = [
                          loading="eager"
                          fetchpriority="high"
                          decoding="async"
-                         class="w-full h-[360px] sm:h-[420px] object-cover">
-
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
-
-                    <div class="absolute top-4 left-4 bg-slate-900/90 border border-slate-700 px-3.5 py-2 rounded-lg text-xs font-semibold text-white flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                        <span>Respon Cepat {{ $cityNameClean }}: {{ $city->estimated_arrival ?? '15–30 Menit Tiba' }}</span>
-                    </div>
-
-                    <div class="absolute bottom-4 right-4 bg-slate-900/95 border border-slate-700 px-4 py-3 rounded-lg text-white">
-                        <div class="flex items-center gap-2">
-                            <span class="text-amber-400 font-bold text-xs">Rating 4.9 / 5.0</span>
-                        </div>
-                        <div class="text-[11px] text-emerald-400 font-semibold mt-0.5">100% Tanpa Bongkar &amp; Operasional Resmi PT J&amp;J Group</div>
-                    </div>
-                </div>
+                         class="w-full h-[320px] sm:h-[380px] object-cover">
+                    <figcaption class="px-4 py-3 bg-white border-t border-slate-200 flex items-center justify-between gap-3 text-xs text-slate-600">
+                        <span class="font-semibold text-slate-900">Armada Teknis {{ $cityNameClean }}</span>
+                        <span class="text-slate-500">PT Jawa Jaya Group</span>
+                    </figcaption>
+                </figure>
             </div>
         </div>
     </div>
@@ -462,107 +448,110 @@ $graphSchema = [
 {{-- ========================================================================= --}}
 <section class="py-16 sm:py-24 bg-white border-b border-slate-200" id="estimasi-biaya">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="text-[#169F81] font-bold text-xs tracking-widest uppercase bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200">ESTIMASI BIAYA TRANSPARAN</span>
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-emerald-700 font-bold text-xs tracking-widest uppercase bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200">ESTIMASI BIAYA TRANSPARAN</span>
             <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3 font-['Plus_Jakarta_Sans',sans-serif]">
                 Daftar Biaya &amp; Estimasi Layanan {{ $cityNameClean }}
             </h2>
             <p class="text-slate-600 text-sm sm:text-base mt-2">
-                Estimasi biaya pelancaran pipa tersumbat di {{ $cityNameClean }}. Tanpa biaya tersembunyi, sistem No Result No Pay (Tuntas Baru Bayar).
+                Estimasi biaya pelancaran pipa tersumbat di {{ $cityNameClean }}. Tanpa biaya tersembunyi, sistem Tuntas Baru Bayar.
             </p>
         </div>
 
-        {{-- 4 Pricing Cards with Popular Highlight --}}
+        {{-- 4 Pricing Cards --}}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {{-- Card 1: Wastafel / Kitchen Sink (POPULAR HIGHLIGHT) --}}
-            <div class="bg-emerald-50/40 rounded-3xl p-6 border-2 border-[#169F81] shadow-xl relative flex flex-col justify-between scale-[1.02] group hover:shadow-2xl transition-all">
-                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#169F81] text-white text-[11px] font-bold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-md">
-                    🔥 Paling Sering Dipesan
+            {{-- Card 1: Wastafel / Kitchen Sink --}}
+            <div class="bg-emerald-50/40 rounded-xl p-6 border-2 border-emerald-600 relative flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="text-xs font-mono font-bold text-emerald-700">01</span>
+                    <span class="bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider">Paling Sering</span>
                 </div>
                 <div>
-                    <div class="text-2xl mb-2">🍽️</div>
                     <h3 class="font-extrabold text-slate-900 text-lg font-['Plus_Jakarta_Sans',sans-serif]">Wastafel &amp; Kitchen Sink</h3>
-                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Pelancaran kerak lemak jenuh dapur tanpa membongkar meja keramik.</p>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Pelancaran kerak lemak jenuh dapur tanpa membongkar meja keramik.</p>
                     <div class="mt-4 pt-4 border-t border-emerald-200">
                         <div class="text-xs text-slate-500 font-medium">Mulai dari</div>
-                        <div class="text-2xl font-extrabold text-[#169F81]">Rp 400.000-an</div>
+                        <div class="text-2xl font-extrabold text-emerald-700">Rp 400.000-an</div>
                     </div>
                 </div>
-                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya mau tanya estimasi biaya pelancaran Wastafel mampet di ' . $cityNameClean) }}" 
-                   target="_blank" rel="noopener" 
-                   class="mt-6 w-full py-3 bg-[#169F81] text-white font-bold text-xs rounded-xl text-center shadow-md hover:bg-emerald-600 transition-colors">
+                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya mau tanya estimasi biaya pelancaran Wastafel mampet di ' . $cityNameClean) }}"
+                   target="_blank" rel="noopener"
+                   class="mt-6 w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg text-center transition-colors">
                     Order Wastafel {{ $cityNameClean }}
                 </a>
             </div>
 
-            {{-- Card 2: Kloset WC & Toilet (POPULAR HIGHLIGHT) --}}
-            <div class="bg-emerald-50/40 rounded-3xl p-6 border-2 border-[#169F81] shadow-xl relative flex flex-col justify-between group hover:shadow-2xl transition-all">
-                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[11px] font-bold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-md">
-                    ⚡ Respon Cepat 24 Jam
+            {{-- Card 2: Kloset WC & Toilet --}}
+            <div class="bg-emerald-50/40 rounded-xl p-6 border-2 border-emerald-600 relative flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="text-xs font-mono font-bold text-emerald-700">02</span>
+                    <span class="bg-slate-900 text-white text-[11px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider">Siaga 24 Jam</span>
                 </div>
                 <div>
-                    <div class="text-2xl mb-2">🚽</div>
                     <h3 class="font-extrabold text-slate-900 text-lg font-['Plus_Jakarta_Sans',sans-serif]">Kloset WC &amp; Toilet</h3>
-                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Penanganan WC meluap / tersumbat pembalut &amp; tisu tanpa sedot tinja.</p>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Penanganan WC meluap / tersumbat pembalut &amp; tisu tanpa sedot tinja.</p>
                     <div class="mt-4 pt-4 border-t border-emerald-200">
                         <div class="text-xs text-slate-500 font-medium">Mulai dari</div>
-                        <div class="text-2xl font-extrabold text-[#169F81]">Rp 400.000-an</div>
+                        <div class="text-2xl font-extrabold text-emerald-700">Rp 400.000-an</div>
                     </div>
                 </div>
-                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya mau tanya estimasi biaya pelancaran Kloset WC mampet di ' . $cityNameClean) }}" 
-                   target="_blank" rel="noopener" 
-                   class="mt-6 w-full py-3 bg-[#169F81] text-white font-bold text-xs rounded-xl text-center shadow-md hover:bg-emerald-600 transition-colors">
+                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya mau tanya estimasi biaya pelancaran Kloset WC mampet di ' . $cityNameClean) }}"
+                   target="_blank" rel="noopener"
+                   class="mt-6 w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg text-center transition-colors">
                     Order WC {{ $cityNameClean }}
                 </a>
             </div>
 
             {{-- Card 3: Floor Drain Kamar Mandi --}}
-            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md relative flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition-all">
+            <div class="bg-white rounded-xl p-6 border border-slate-200 relative flex flex-col justify-between hover:border-emerald-600 transition-colors">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="text-xs font-mono font-bold text-slate-400">03</span>
+                </div>
                 <div>
-                    <div class="text-2xl mb-2">🚿</div>
                     <h3 class="font-extrabold text-slate-900 text-lg font-['Plus_Jakarta_Sans',sans-serif]">Floor Drain Kamar Mandi</h3>
-                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Pembersihan rontokan rambut, gumpalan sabun, &amp; endapan pasir ubin.</p>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Pembersihan rontokan rambut, gumpalan sabun, &amp; endapan pasir ubin.</p>
                     <div class="mt-4 pt-4 border-t border-slate-100">
                         <div class="text-xs text-slate-500 font-medium">Mulai dari</div>
                         <div class="text-2xl font-extrabold text-slate-900">Rp 400.000-an</div>
                     </div>
                 </div>
-                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya mau tanya estimasi biaya Floor Drain kamar mandi mampet di ' . $cityNameClean) }}" 
-                   target="_blank" rel="noopener" 
-                   class="mt-6 w-full py-3 bg-slate-900 text-white font-bold text-xs rounded-xl text-center shadow-md hover:bg-[#169F81] transition-colors">
+                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya mau tanya estimasi biaya Floor Drain kamar mandi mampet di ' . $cityNameClean) }}"
+                   target="_blank" rel="noopener"
+                   class="mt-6 w-full py-3 bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs rounded-lg text-center transition-colors">
                     Order Kamar Mandi
                 </a>
             </div>
 
             {{-- Card 4: Pipa Utama, Got & Talang --}}
-            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md relative flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition-all">
+            <div class="bg-white rounded-xl p-6 border border-slate-200 relative flex flex-col justify-between hover:border-emerald-600 transition-colors">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="text-xs font-mono font-bold text-slate-400">04</span>
+                </div>
                 <div>
-                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-[#169F81] flex items-center justify-center mb-3 shadow-sm">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16M4 5v4a2 2 0 002 2h12a2 2 0 002-2V5M9 11v8a2 2 0 002 2h2a2 2 0 002-2v-8"/>
-                        </svg>
-                    </div>
                     <h3 class="font-extrabold text-slate-900 text-lg font-['Plus_Jakarta_Sans',sans-serif]">Pipa Utama, Got &amp; Talang</h3>
-                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Pembersihan pipa pembuangan utama, saluran got luar, serta talang air atap dari endapan lumpur, pasir, sampah, dan daun kering tanpa bongkar saluran.</p>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Pembersihan pipa pembuangan utama, saluran got luar, serta talang air atap dari endapan lumpur, pasir, dan daun kering tanpa bongkar saluran.</p>
                     <div class="mt-4 pt-4 border-t border-slate-100">
                         <div class="text-xs text-slate-500 font-medium">Mulai dari</div>
                         <div class="text-2xl font-extrabold text-slate-900">Rp 400.000-an</div>
                     </div>
                 </div>
-                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi dan pesan layanan pelancaran Pipa Utama / Got / Talang air mampet di ' . $cityNameClean) }}" 
-                   target="_blank" rel="noopener" 
-                   class="mt-6 w-full py-3 bg-slate-900 text-white font-bold text-xs rounded-xl text-center shadow-md hover:bg-[#169F81] transition-colors">
+                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi dan pesan layanan pelancaran Pipa Utama / Got / Talang air mampet di ' . $cityNameClean) }}"
+                   target="_blank" rel="noopener"
+                   class="mt-6 w-full py-3 bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs rounded-lg text-center transition-colors">
                     Order Pipa Utama &amp; Talang
                 </a>
             </div>
         </div>
 
         {{-- Jaminan Teks Mikro --}}
-        <div class="mt-10 text-center text-xs sm:text-sm text-slate-600 font-medium bg-slate-50 p-4 rounded-2xl border border-slate-200/80 max-w-2xl mx-auto flex items-center justify-center gap-2 flex-wrap">
-            <span>✓ Biaya transparan di awal</span>
-            <span>•</span>
-            <span>Tuntas baru bayar (No Result No Pay)</span>
-            <span>•</span>
+        <div class="mt-10 text-center text-xs sm:text-sm text-slate-600 font-medium bg-slate-50 p-4 rounded-xl border border-slate-200 max-w-2xl mx-auto flex items-center justify-center gap-3 flex-wrap">
+            <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Biaya transparan di awal
+            </span>
+            <span class="text-slate-300">&bull;</span>
+            <span>Tuntas baru bayar</span>
+            <span class="text-slate-300">&bull;</span>
             <span>Garansi resmi 30 hari</span>
         </div>
     </div>
@@ -621,8 +610,8 @@ $graphSchema = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         {{-- Section Header --}}
         <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-[#169F81] font-bold text-xs tracking-widest uppercase border border-emerald-200 mb-2.5 shadow-xs">
-                ✨ KEUNGGULAN UTAMA
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs tracking-widest uppercase border border-emerald-200 mb-2.5">
+                KEUNGGULAN UTAMA
             </span>
             <h2 class="text-xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
                 Mengapa Warga {{ $cityNameClean }} Memilih Rootera Plumbing?
@@ -634,24 +623,24 @@ $graphSchema = [
 
         {{-- 4 Core Pillars Grid (2x2 on Mobile, 4-col on Desktop) --}}
         <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-6">
-            {{-- Card 1: 100% Non-Bongkar --}}
-            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+            {{-- Card 1: Tanpa Bongkar Keramik --}}
+            <div class="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 flex flex-col justify-between">
                 <div>
-                    <div class="bg-teal-50 text-[#169F81] rounded-2xl w-11 h-11 flex items-center justify-center flex-shrink-0 mb-3 sm:mb-4 group-hover:scale-110 group-hover:bg-[#169F81] group-hover:text-white transition-all duration-300 border border-teal-200/60 shadow-xs">
-                        <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                    <div class="bg-emerald-50 text-emerald-700 rounded-xl w-11 h-11 flex items-center justify-center flex-shrink-0 mb-3 sm:mb-4 border border-emerald-200">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-none stroke-current stroke-[1.75]" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
                         </svg>
                     </div>
                     <h3 class="font-bold text-sm sm:text-base text-slate-900 mb-1.5 font-['Plus_Jakarta_Sans',sans-serif] leading-snug">
-                        100% Non-Bongkar
+                        Tanpa Bongkar Keramik
                     </h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-snug">
-                        Metode kabel spiral fleksibel meluncur ikuti belokan pipa tanpa merusak ubin keramik.
+                        Metode kabel spiral fleksibel mengikuti belokan pipa tanpa merusak ubin keramik.
                     </p>
                 </div>
                 <div class="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-100 flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#169F81] shrink-0"></span>
-                    <span class="text-[10px] sm:text-xs font-bold text-[#169F81] uppercase tracking-wider">Tanpa Merusak Ubin</span>
+                    <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                    <span class="text-[10px] sm:text-xs font-bold text-emerald-700 uppercase tracking-wider">Tanpa Merusak Ubin</span>
                 </div>
             </div>
 
@@ -659,7 +648,7 @@ $graphSchema = [
             <div class="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 flex flex-col justify-between">
                 <div>
                     <div class="bg-slate-100 text-slate-900 rounded-xl w-11 h-11 flex items-center justify-center flex-shrink-0 mb-3 sm:mb-4 border border-slate-200">
-                        <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-none stroke-current stroke-[1.75]" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                             <path d="M9 12l2 2 4-4"></path>
                         </svg>
@@ -681,32 +670,32 @@ $graphSchema = [
                 </div>
             </div>
 
-            {{-- Card 3: Respon 20–35 Menit --}}
-            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+            {{-- Card 3: Respon Cepat --}}
+            <div class="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 flex flex-col justify-between">
                 <div>
-                    <div class="bg-amber-50 text-amber-600 rounded-2xl w-11 h-11 flex items-center justify-center flex-shrink-0 mb-3 sm:mb-4 group-hover:scale-110 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300 border border-amber-200/60 shadow-xs">
-                        <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    <div class="bg-slate-100 text-slate-900 rounded-xl w-11 h-11 flex items-center justify-center flex-shrink-0 mb-3 sm:mb-4 border border-slate-200">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-none stroke-current stroke-[1.75]" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
                         </svg>
                     </div>
                     <h3 class="font-bold text-sm sm:text-base text-slate-900 mb-1.5 font-['Plus_Jakarta_Sans',sans-serif] leading-snug">
                         Respon Cepat
                     </h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-snug">
-                        Armada posko siaga terdekat di wilayah {{ $cityNameClean }} siap meluncur 24 jam nonstop.
+                        Tim teknisi terdekat di wilayah {{ $cityNameClean }} menjadwalkan kedatangan 24 jam nonstop.
                     </p>
                 </div>
                 <div class="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-100 flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500 shrink-0"></span>
-                    <span class="text-[10px] sm:text-xs font-bold text-amber-600 uppercase tracking-wider">Armada Siaga 24 Jam</span>
+                    <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                    <span class="text-[10px] sm:text-xs font-bold text-slate-700 uppercase tracking-wider">Armada Siaga 24 Jam</span>
                 </div>
             </div>
 
             {{-- Card 4: Bebas Soda Api --}}
-            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+            <div class="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 flex flex-col justify-between">
                 <div>
-                    <div class="bg-emerald-50 text-emerald-600 rounded-2xl w-11 h-11 flex items-center justify-center flex-shrink-0 mb-3 sm:mb-4 group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300 border border-emerald-200/60 shadow-xs">
-                        <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                    <div class="bg-emerald-50 text-emerald-700 rounded-xl w-11 h-11 flex items-center justify-center flex-shrink-0 mb-3 sm:mb-4 border border-emerald-200">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-none stroke-current stroke-[1.75]" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.1 2 7 0 4.4-3.6 8-8 8-1.2 0-2.3-.3-3.3-.9L11 20z"></path>
                             <path d="M12 10a6 6 0 0 0-4 5"></path>
                         </svg>
@@ -719,8 +708,8 @@ $graphSchema = [
                     </p>
                 </div>
                 <div class="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-100 flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 shrink-0"></span>
-                    <span class="text-[10px] sm:text-xs font-bold text-emerald-600 uppercase tracking-wider">100% Aman Untuk Pipa</span>
+                    <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                    <span class="text-[10px] sm:text-xs font-bold text-emerald-700 uppercase tracking-wider">Aman untuk Pipa PVC</span>
                 </div>
             </div>
         </div>
@@ -832,50 +821,50 @@ $graphSchema = [
 {{-- ========================================================================= --}}
 <section class="py-16 sm:py-24 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="text-[#169F81] font-bold text-xs tracking-widest uppercase bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200">BUKTI PENGERJAAN NYATA</span>
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-emerald-700 font-bold text-xs tracking-widest uppercase bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200">BUKTI PENGERJAAN NYATA</span>
             <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3 font-['Plus_Jakarta_Sans',sans-serif]">
                 Hasil Pengerjaan Sebelum vs Sesudah Hydro-Jetting
             </h2>
             <p class="text-slate-600 text-sm sm:text-base mt-2">
-                Visual komparasi nyata pipa tersumbat kerak lemak jenuh yang kembali bersih lancar 100%.
+                Visual komparasi nyata pipa tersumbat kerak lemak jenuh yang kembali bersih dan mengalir lancar.
             </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {{-- BEFORE Card --}}
-            <div class="bg-rose-50/50 p-6 rounded-3xl border-2 border-rose-200 relative group overflow-hidden">
-                <div class="inline-flex items-center gap-2 bg-rose-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-4 shadow-md">
-                    <span>⚠️ Kondisi Awal (Mampet Total)</span>
+            <div class="bg-rose-50/40 p-6 rounded-xl border border-rose-200">
+                <div class="inline-flex items-center gap-2 bg-rose-700 text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-wider mb-4">
+                    <span>Kondisi Awal (Mampet Total)</span>
                 </div>
-                <div class="rounded-2xl overflow-hidden mb-4 border border-rose-200">
-                    <img src="{{ asset('images/dokumentasi/kondisi-pipa-lemak-resto-mall-tersumbat.webp') }}" 
-                         alt="Sebelum Hydro Jetting Rootera Plumbing" 
+                <div class="rounded-lg overflow-hidden mb-4 border border-rose-200">
+                    <img src="{{ asset('images/dokumentasi/kondisi-pipa-lemak-resto-mall-tersumbat.webp') }}"
+                         alt="Sebelum Hydro Jetting Rootera Plumbing"
                          width="600"
                          height="224"
                          loading="lazy"
                          decoding="async"
-                         class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                         class="w-full h-56 object-cover">
                 </div>
                 <h3 class="font-bold text-slate-900 text-base mb-1">Pipa Jenuh Kerak Lemak &amp; Endapan</h3>
                 <p class="text-xs text-slate-600 leading-relaxed">Air buangan meluap ke lantai wastafel &amp; timbul aroma menyengat akibat tumpukan minyak membatu.</p>
             </div>
 
             {{-- AFTER Card --}}
-            <div class="bg-emerald-50/50 p-6 rounded-3xl border-2 border-[#169F81] relative group overflow-hidden shadow-xl">
-                <div class="inline-flex items-center gap-2 bg-[#169F81] text-white text-xs font-bold px-3 py-1 rounded-full mb-4 shadow-md">
-                    <span>✨ Hasil Akhir (Lancar 100%)</span>
+            <div class="bg-emerald-50/40 p-6 rounded-xl border-2 border-emerald-600">
+                <div class="inline-flex items-center gap-2 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-wider mb-4">
+                    <span>Hasil Akhir (Aliran Lancar)</span>
                 </div>
-                <div class="rounded-2xl overflow-hidden mb-4 border border-emerald-200">
-                    <img src="{{ asset('images/dokumentasi/after-gutter-resto-bersih-rootera.webp') }}" 
-                         alt="Sesudah Hydro Jetting Rootera Plumbing" 
+                <div class="rounded-lg overflow-hidden mb-4 border border-emerald-200">
+                    <img src="{{ asset('images/dokumentasi/after-gutter-resto-bersih-rootera.webp') }}"
+                         alt="Sesudah Hydro Jetting Rootera Plumbing"
                          width="600"
                          height="224"
                          loading="lazy"
                          decoding="async"
-                         class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                         class="w-full h-56 object-cover">
                 </div>
-                <h3 class="font-bold text-slate-900 text-base mb-1">Pipa Plong &amp; Dinding Pipa Clean</h3>
+                <h3 class="font-bold text-slate-900 text-base mb-1">Pipa Plong &amp; Dinding Pipa Bersih</h3>
                 <p class="text-xs text-slate-600 leading-relaxed">Kerak lemak terkikis habis oleh semprotan Hydro-jetting 300 Bar. Air mengalir deras tanpa hambatan.</p>
             </div>
         </div>
@@ -888,55 +877,65 @@ $graphSchema = [
 <section class="py-16 sm:py-24 bg-slate-900 text-white relative overflow-hidden border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="text-center max-w-3xl mx-auto mb-12">
-            <span class="text-emerald-400 font-bold text-xs tracking-widest uppercase bg-emerald-500/10 px-3.5 py-1.5 rounded-full border border-emerald-500/20">KOMPARASI KUALITAS</span>
+            <span class="text-emerald-400 font-bold text-xs tracking-widest uppercase bg-slate-800 px-3.5 py-1.5 rounded-full border border-slate-700">KOMPARASI KUALITAS</span>
             <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-3 font-['Plus_Jakarta_Sans',sans-serif]">
                 Rootera Plumbing vs Tukang Saluran Tradisional
             </h2>
             <p class="text-slate-300 text-xs sm:text-sm mt-2">
-                Mengapa ratusan pemilik rumah, resto, &amp; gedung di {{ $cityNameClean }} memilih standar profesional Rootera.
+                Mengapa pemilik rumah, resto, &amp; gedung di {{ $cityNameClean }} memilih standar profesional Rootera.
             </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
             {{-- Rootera Column --}}
             <div class="bg-slate-800/80 border border-emerald-600 rounded-xl p-6 sm:p-8 relative">
-                <div class="inline-flex items-center gap-2 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-6 uppercase tracking-wider">
+                <div class="inline-flex items-center gap-2 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-wider mb-6">
                     STANDAR ROOTERA PLUMBING
                 </div>
                 <ul class="space-y-4 text-xs sm:text-sm">
                     <li class="flex items-start gap-3">
-                        <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">✓</span>
+                        <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </span>
                         <div>
-                            <strong class="text-white">100% Tanpa Bongkar Keramik:</strong>
+                            <strong class="text-white">Tanpa Bongkar Keramik:</strong>
                             <span class="text-slate-300 block">Kabel spiral Ridgid USA meluncur ikuti P-Trap tanpa merusak ubin.</span>
                         </div>
                     </li>
                     <li class="flex items-start gap-3">
-                        <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">✓</span>
+                        <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </span>
                         <div>
                             <strong class="text-white">Garansi Resmi 30 Hari:</strong>
                             <span class="text-slate-300 block">Gratis perbaikan ulang jika mampet kembali dalam masa garansi.</span>
                         </div>
                     </li>
                     <li class="flex items-start gap-3">
-                        <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">✓</span>
+                        <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </span>
                         <div>
                             <strong class="text-white">Alat Heavy-Duty Hydro Jetting:</strong>
-                            <span class="text-slate-300 block">Tekanan 300 Bar merontokkan kerak lemak jenuh hingga bersih 100%.</span>
+                            <span class="text-slate-300 block">Tekanan 300 Bar merontokkan kerak lemak jenuh hingga bersih menyeluruh.</span>
                         </div>
                     </li>
                     <li class="flex items-start gap-3">
-                        <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">✓</span>
+                        <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </span>
                         <div>
-                            <strong class="text-white">0% Soda Api (Pipa PVC Safe):</strong>
+                            <strong class="text-white">0% Soda Api (Aman untuk Pipa PVC):</strong>
                             <span class="text-slate-300 block">Tanpa bahan kimia korosif yang melunakkan &amp; memecahkan pipa.</span>
                         </div>
                     </li>
                     <li class="flex items-start gap-3">
-                        <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">✓</span>
+                        <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </span>
                         <div>
                             <strong class="text-white">Transparan &amp; Faktur PPN 11%:</strong>
-                            <span class="text-slate-300 block">Sistem No Result No Pay &amp; kuitansi resmi untuk perumahan maupun B2B.</span>
+                            <span class="text-slate-300 block">Sistem Tuntas Baru Bayar &amp; kuitansi resmi untuk perumahan maupun B2B.</span>
                         </div>
                     </li>
                 </ul>
@@ -944,40 +943,50 @@ $graphSchema = [
 
             {{-- Traditional Column --}}
             <div class="bg-slate-800/40 border border-slate-700 rounded-xl p-6 sm:p-8">
-                <div class="inline-flex items-center gap-2 bg-slate-800 text-rose-300 border border-rose-500/30 text-xs font-bold px-3 py-1 rounded-full mb-6 uppercase tracking-wider">
+                <div class="inline-flex items-center gap-2 bg-slate-800 text-rose-300 border border-rose-500/30 text-xs font-bold px-3 py-1 rounded uppercase tracking-wider mb-6">
                     TUKANG KONVENSIONAL
                 </div>
                 <ul class="space-y-4 text-xs sm:text-sm text-slate-400">
                     <li class="flex items-start gap-3">
-                        <span class="w-6 h-6 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold shrink-0">✕</span>
+                        <span class="w-6 h-6 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </span>
                         <div>
                             <strong class="text-slate-300">Sering Membongkar Keramik:</strong>
                             <span class="block">Biaya perbaikan keramik mahal &amp; merusak estetika kamar mandi.</span>
                         </div>
                     </li>
                     <li class="flex items-start gap-3">
-                        <span class="w-6 h-6 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold shrink-0">✕</span>
+                        <span class="w-6 h-6 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </span>
                         <div>
                             <strong class="text-slate-300">Tanpa Garansi Tertulis:</strong>
-                            <span class="block">Mampet ulang beberapa hari kemudian dikenakan biaya full dari awal.</span>
+                            <span class="block">Mampet ulang beberapa hari kemudian dikenakan biaya penuh dari awal.</span>
                         </div>
                     </li>
                     <li class="flex items-start gap-3">
-                        <span class="w-6 h-6 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold shrink-0">✕</span>
+                        <span class="w-6 h-6 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </span>
                         <div>
                             <strong class="text-slate-300">Alat Manual Seadanya:</strong>
                             <span class="block">Kawat biasa / bambu tidak mampu mengikis lemak jenuh membatu.</span>
                         </div>
                     </li>
                     <li class="flex items-start gap-3">
-                        <span class="w-6 h-6 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold shrink-0">✕</span>
+                        <span class="w-6 h-6 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </span>
                         <div>
                             <strong class="text-slate-300">Sering Memakai Soda Api:</strong>
                             <span class="block">Risiko pipa PVC melengkung, bocor ke plafon, atau tersumbat parah.</span>
                         </div>
                     </li>
                     <li class="flex items-start gap-3">
-                        <span class="w-6 h-6 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold shrink-0">✕</span>
+                        <span class="w-6 h-6 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </span>
                         <div>
                             <strong class="text-slate-300">Tarif Berubah di Lapangan:</strong>
                             <span class="block">Harga awal murah namun membengkak tanpa nota resmi PT.</span>
@@ -1040,8 +1049,8 @@ $graphSchema = [
                     @endif
                 </div>
                 <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3">
-                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $physicalHub['telephone']) }}?text={{ urlencode('Halo Rootera, saya butuh layanan teknisi di area ' . $physicalHub['target_location'] . ' disiagakan dari ' . $physicalHub['name']) }}" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-2xl shadow-lg transition-all text-center flex items-center justify-center gap-2 text-decoration-none">
-                        💬 Panggil Armada WA (24 Jam) →
+                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $physicalHub['telephone']) }}?text={{ urlencode('Halo Rootera, saya butuh layanan teknisi di area ' . $physicalHub['target_location'] . ' disiagakan dari ' . $physicalHub['name']) }}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-lg transition-colors text-center flex items-center justify-center gap-2 text-decoration-none">
+                        <span>Panggil Armada WA (24 Jam) &rarr;</span>
                     </a>
                 </div>
             </div>
@@ -1060,19 +1069,19 @@ $graphSchema = [
       $cityFaqs = [
           [
               'question' => 'Berapa lama estimasi teknisi tiba di lokasi ' . $cityNameClean . '?',
-              'answer' => 'Teknisi Rootera disiapgajikan di pos respon armada <strong>' . $cityNameClean . '</strong> dengan estimasi kedatangan <strong>' . ($city->estimated_arrival ?? '15-30 Menit') . '</strong> setelah pemesanan dikonfirmasi via WhatsApp CS 24 jam.'
+              'answer' => 'Teknisi Rootera disiagakan di pos respon armada <strong>' . $cityNameClean . '</strong> dengan estimasi kedatangan <strong>' . ($city->estimated_arrival ?? '15-30 Menit') . '</strong> setelah pemesanan dikonfirmasi via WhatsApp CS 24 jam.'
           ],
           [
-              'question' => 'Apakah pengerjaan benar-benar 100% tanpa bongkar ubin/keramik?',
-              'answer' => 'Ya, <strong>100% tanpa bongkar keramik</strong>. Kami menggunakan mesin rotary spiral baja Ridgid fleksibel buatan USA &amp; pemotong khusus yang mampu menembus lekukan pipa (P-Trap/S-Trap), mengikis kerak lemak jenuh tanpa merusak ubin lantai rumah Anda.'
+              'question' => 'Apakah pengerjaan dilakukan tanpa bongkar ubin/keramik?',
+              'answer' => 'Ya, <strong>tanpa bongkar keramik</strong>. Kami menggunakan mesin rotary spiral baja Ridgid fleksibel buatan USA &amp; pemotong khusus yang mampu menembus lekukan pipa (P-Trap/S-Trap), mengikis kerak lemak jenuh tanpa merusak ubin lantai rumah Anda.'
           ],
           [
               'question' => 'Bagaimana ketentuan Garansi Resmi 30 Hari Rootera?',
-              'answer' => 'Setiap pengerjaan dilengkapi nota garansi resmi. Jika dalam kurun waktu <strong>30 Hari Garansi</strong> saluran pada titik yang sama kembali tersumbat, teknisi kami meluncur ulang dan memperbaikinya <strong>100% GRATIS</strong>.'
+              'answer' => 'Setiap pengerjaan pelancaran saluran dilengkapi nota garansi resmi. Jika dalam kurun waktu <strong>30 Hari Garansi</strong> saluran pada titik yang sama kembali tersumbat, teknisi kami datang ulang dan memperbaikinya <strong>tanpa biaya tambahan</strong>.'
           ],
           [
               'question' => 'Bagaimana sistem pembayaran setelah pengerjaan selesai?',
-              'answer' => 'Sistem pembayaran menerapkan <strong>No Result No Pay (Tuntas Baru Bayar)</strong>. Anda hanya membayar jika air saluran sudah mengalir lancar kembali secara teruji. Pembayaran dapat dilakukan via Cash atau Transfer Bank.'
+              'answer' => 'Sistem pembayaran menerapkan skema <strong>Tuntas Baru Bayar</strong>. Anda hanya membayar setelah air saluran terbukti mengalir lancar kembali. Pembayaran dapat dilakukan via tunai atau transfer bank.'
           ],
           [
               'question' => 'Apakah Rootera melayani komersial, restoran, & pabrik di ' . $cityNameClean . '?',
@@ -1085,8 +1094,8 @@ $graphSchema = [
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {{-- Header FAQ --}}
         <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-[#169F81] font-bold text-xs tracking-widest uppercase border border-emerald-200 mb-3 shadow-xs">
-                💡 BANTUAN &amp; JAWABAN CEPAT
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs tracking-widest uppercase border border-emerald-200 mb-3">
+                BANTUAN &amp; JAWABAN CEPAT
             </span>
             <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
                 FAQ Pelancaran Pipa Mampet {{ $cityNameClean }}
@@ -1099,33 +1108,33 @@ $graphSchema = [
         {{-- Accordion Container --}}
         <div x-data="{ activeFaq: 0 }" class="space-y-3.5">
             @foreach($cityFaqs as $index => $faq)
-            <div 
-                class="bg-white border transition-all duration-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md"
-                :class="activeFaq === {{ $index }} ? 'border-l-4 border-l-[#169F81] border-emerald-500/80 bg-emerald-50/20 shadow-md' : 'border-slate-200/80 hover:border-slate-300'"
+            <div
+                class="bg-white border transition-colors duration-200 rounded-xl overflow-hidden"
+                :class="activeFaq === {{ $index }} ? 'border-l-4 border-l-emerald-600 border-emerald-500/80 bg-emerald-50/20' : 'border-slate-200 hover:border-slate-300'"
             >
-                <button 
-                    @click="activeFaq = (activeFaq === {{ $index }} ? null : {{ $index }})" 
+                <button
+                    @click="activeFaq = (activeFaq === {{ $index }} ? null : {{ $index }})"
                     class="w-full text-left px-4 py-4 sm:px-6 sm:py-5 min-h-[52px] flex items-center justify-between gap-4 transition-colors focus:outline-none cursor-pointer select-none"
                     :class="activeFaq === {{ $index }} ? 'bg-slate-50/70' : 'hover:bg-slate-50/50'"
                     :aria-expanded="activeFaq === {{ $index }} ? 'true' : 'false'">
-                    
+
                     <div class="flex items-center gap-3 sm:gap-4 pr-2">
-                        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full shrink-0 flex items-center justify-center font-extrabold text-xs transition-all shadow-xs"
-                              :class="activeFaq === {{ $index }} ? 'bg-[#169F81] text-white ring-2 ring-emerald-200' : 'bg-teal-50 text-[#169F81] border border-teal-200/60'">
+                        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg shrink-0 flex items-center justify-center font-extrabold text-xs transition-colors"
+                              :class="activeFaq === {{ $index }} ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'">
                             0{{ $index + 1 }}
                         </span>
                         <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug font-['Plus_Jakarta_Sans',sans-serif]">
                             {{ $faq['question'] }}
                         </h3>
                     </div>
-                    
-                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 transition-transform duration-300 border border-slate-200/80" 
+
+                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 transition-transform duration-300 border border-slate-200"
                           :class="activeFaq === {{ $index }} ? 'rotate-180 bg-emerald-100 text-emerald-700 border-emerald-300' : ''">
                         <svg class="w-4 h-4 fill-current transition-transform" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
                     </span>
                 </button>
-                
-                <div x-show="activeFaq === {{ $index }}" x-collapse x-cloak class="px-4 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5 bg-white/70">
+
+                <div x-show="activeFaq === {{ $index }}" x-collapse x-cloak class="px-4 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5 bg-white">
                     <p>{!! $faq['answer'] !!}</p>
                 </div>
             </div>

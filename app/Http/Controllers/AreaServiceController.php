@@ -181,7 +181,7 @@ class AreaServiceController extends Controller
             // Spintax Dynamic Text Generation with Transactional Keywords (Anti-Duplicate & SXO Optimized)
             $seedKey = "city_hub_" . md5($canonical);
             $heroHeadline = $this->spintaxService->parse(
-                "{Jasa Perbaikan & Tukang Pipa Mampet|Tukang Pipa Mampet & Jasa Perbaikan Saluran|Jasa Perbaikan Saluran & Tukang Pipa Mampet} <span class='text-emerald-700'>{$city->name}</span> — {100% Tanpa Bongkar|Solusi Tanpa Bongkar Lantai|Pengerjaan Tanpa Bongkar 24 Jam}",
+                "{Jasa Perbaikan & Tukang Pipa Mampet|Tukang Pipa Mampet & Jasa Perbaikan Saluran|Jasa Perbaikan Saluran & Tukang Pipa Mampet} <span class='text-emerald-700'>{$city->name}</span> — {Tanpa Bongkar Keramik|Solusi Tanpa Bongkar Lantai|Penanganan Tanpa Bongkar 24 Jam}",
                 $seedKey . '_h1'
             );
             $heroSubtitle = $this->spintaxService->generateHeroSubtitle("Saluran Pipa Mampet", $city->full_name, $physicalHub['estimated_arrival'], $seedKey);
@@ -378,7 +378,7 @@ class AreaServiceController extends Controller
             // Spintax Dynamic Text Generation with Transactional Keywords (Anti-Duplicate & SXO Optimized)
             $seedKey = "district_hub_" . md5($canonical);
             $heroHeadline = $this->spintaxService->parse(
-                "{Jasa Perbaikan & Tukang Pipa Mampet|Tukang Pipa Mampet & Jasa Perbaikan Saluran|Jasa Perbaikan Saluran & Tukang Pipa Mampet} <span class='text-emerald-700'>{$district->name}</span>, {$city->name} — {100% Tanpa Bongkar|Solusi Tanpa Bongkar Lantai|Pengerjaan Tanpa Bongkar}",
+                "{Jasa Perbaikan & Tukang Pipa Mampet|Tukang Pipa Mampet & Jasa Perbaikan Saluran|Jasa Perbaikan Saluran & Tukang Pipa Mampet} <span class='text-emerald-700'>{$district->name}</span>, {$city->name} — {Tanpa Bongkar Keramik|Solusi Tanpa Bongkar Lantai|Penanganan Tanpa Bongkar}",
                 $seedKey . '_h1'
             );
             $heroSubtitle = $this->spintaxService->generateHeroSubtitle("Saluran Pipa Mampet", $district->name . ", " . $city->name, $estimatedArrival, $seedKey);

@@ -324,13 +324,14 @@ if (!empty($faqMatches)) {
     margin-bottom: 0.75rem;
 }
 .article-prose ul li::before {
-    content: "✓";
+    content: "";
     position: absolute;
-    left: 0;
-    top: 0;
-    color: #10b981;
-    font-weight: 900;
-    font-size: 0.9rem;
+    left: 0.15rem;
+    top: 0.55rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: #059669;
 }
 .article-prose ol {
     padding-left: 1.5rem;

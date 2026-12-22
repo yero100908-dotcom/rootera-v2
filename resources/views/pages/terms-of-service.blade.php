@@ -75,7 +75,7 @@ $schemaData = [
             <ul class="list-disc pl-5 space-y-2">
                 <li>Pemesanan jasa dilakukan melalui Customer Service resmi via telepon atau WhatsApp ke nomor <strong>+62 813-8540-4000</strong>.</li>
                 <li>Estimasi harga pengerjaan disampaikan secara transparan sebelum teknisi meluncur atau saat inspeksi awal di lokasi.</li>
-                <li>Untuk layanan pelancaran saluran mampet, Rootera menerapkan skema <strong>Tuntas Baru Bayar (No Result No Pay)</strong> sesuai kesepakatan inspeksi lokasi.</li>
+                <li>Untuk layanan pelancaran saluran mampet, Rootera menerapkan skema <strong>Tuntas Baru Bayar</strong> sesuai kesepakatan inspeksi lokasi.</li>
             </ul>
         </div>
 

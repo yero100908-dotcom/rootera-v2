@@ -42,15 +42,15 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm font-semibold text-slate-800 max-w-2xl">
                     <div class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
-                        <span class="text-emerald-700 font-extrabold">✓</span>
-                        <span>100% Tanpa Bongkar Keramik</span>
+                        <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <span>Tanpa Bongkar Keramik</span>
                     </div>
                     <div class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
-                        <span class="text-emerald-700 font-extrabold">✓</span>
+                        <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         <span>{{ $isCctvHero ? 'Laporan Visual & Video HD' : 'Garansi Pelancaran 30 Hari' }}</span>
                     </div>
                     <div class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
-                        <span class="text-emerald-700 font-extrabold">✓</span>
+                        <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         <span>Mesin Cable Rigid USA</span>
                     </div>
                 </div>

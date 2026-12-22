@@ -10,8 +10,8 @@
     @foreach($serviceCategories as $category)
         @foreach($category->services->where('is_active', true) as $service)
         <div
-            class="group bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1
-                   transition-all duration-300 cursor-pointer overflow-hidden"
+            class="group bg-white border border-slate-200 rounded-xl hover:border-emerald-600
+                   transition-colors duration-200 cursor-pointer overflow-hidden"
             onclick="openServiceModal({{ $service->id }})"
         >
             {{-- Thumbnail --}}
@@ -72,7 +72,7 @@
      onclick="if(event.target===this) closeServiceModal()">
 
     <div id="service-modal-box"
-         class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto
+         class="bg-white rounded-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] overflow-y-auto
                 transform scale-95 opacity-0 transition-all duration-300">
 
         {{-- Loading state --}}

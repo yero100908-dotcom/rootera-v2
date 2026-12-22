@@ -169,56 +169,56 @@ class MediaService
                 'name' => 'Rumah Tinggal & Cluster Perumahan',
                 'slug' => 'rumah-tinggal-cluster-perumahan',
                 'url' => $this->getPropertyImage('rumah-tinggal', 0),
-                'icon' => '🏡',
+                'icon' => '01',
                 'badge' => 'Respon 30-90 Menit'
             ],
             'cafe-restoran' => [
                 'name' => 'Cafe, Restoran & Cloud Kitchen',
                 'slug' => 'cafe-restoran-cloud-kitchen',
                 'url' => $this->getPropertyImage('cafe-restoran', 0),
-                'icon' => '🍽️',
+                'icon' => '02',
                 'badge' => 'Respon 30-90 Menit'
             ],
             'apartemen-hotel' => [
                 'name' => 'Kos-Kosan, Apartemen & Hotel',
                 'slug' => 'kos-kosan-homestay-apartemen-hotel',
                 'url' => $this->getPropertyImage('apartemen-hotel', 0),
-                'icon' => '🏨',
+                'icon' => '03',
                 'badge' => 'Respon 30-90 Menit'
             ],
             'kantor-ruko' => [
                 'name' => 'Kantor Ruko & Coworking Space',
                 'slug' => 'kantor-ruko-coworking-studio-kerja',
                 'url' => $this->getPropertyImage('kantor-ruko', 0),
-                'icon' => '🏢',
+                'icon' => '04',
                 'badge' => 'Respon 30-90 Menit'
             ],
             'kompleks-niaga' => [
                 'name' => 'Kawasan Ruko & Kompleks Niaga',
                 'slug' => 'kawasan-ruko-toko-kompleks-niaga',
                 'url' => $this->getPropertyImage('kompleks-niaga', 0),
-                'icon' => '🏬',
+                'icon' => '05',
                 'badge' => 'Respon 30-90 Menit'
             ],
             'mall-foodcourt' => [
                 'name' => 'Tenant Mall & Kios Foodcourt',
                 'slug' => 'tenant-mall-kios-foodcourt',
                 'url' => $this->getPropertyImage('mall-foodcourt', 0),
-                'icon' => '🍕',
+                'icon' => '06',
                 'badge' => 'Respon 30-90 Menit'
             ],
             'gudang-logistik' => [
                 'name' => 'Gudang Logistik & Workshop Bengkel',
                 'slug' => 'gudang-logistik-workshop-bengkel',
                 'url' => $this->getPropertyImage('gudang-logistik', 0),
-                'icon' => '🏭',
+                'icon' => '07',
                 'badge' => 'Respon 30-90 Menit'
             ],
             'fasilitas-publik' => [
                 'name' => 'Sekolah, Klinik & Fasilitas Publik',
                 'slug' => 'sekolah-yayasan-klinik-pribadi-tempat-ibadah',
                 'url' => $this->getPropertyImage('fasilitas-publik', 0),
-                'icon' => '🏫',
+                'icon' => '08',
                 'badge' => 'Respon 30-90 Menit'
             ],
         ];

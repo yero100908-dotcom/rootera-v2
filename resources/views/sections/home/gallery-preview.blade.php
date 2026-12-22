@@ -218,7 +218,7 @@
 
 {{-- MODAL MEDIA PLAYER --}}
 <div id="homeMediaModal" class="hidden fixed inset-0 bg-[#0F172A]/85 z-[99999] items-center justify-center p-4" onclick="closeHomeMediaModal(event)">
-    <div class="relative w-full max-w-4xl bg-slate-900 rounded-xl overflow-hidden border border-slate-700 shadow-2xl" onclick="event.stopPropagation()">
+    <div class="relative w-full max-w-4xl bg-slate-900 rounded-xl overflow-hidden border border-slate-700" onclick="event.stopPropagation()">
         <div class="flex justify-between items-center px-4 py-3 bg-slate-800 border-b border-slate-700">
             <p id="homeModalTitle" class="text-white font-bold text-sm sm:text-base truncate max-w-[85%]"></p>
             <button type="button" onclick="forceCloseHomeMediaModal()" class="text-slate-300 hover:text-white text-2xl font-bold leading-none cursor-pointer" aria-label="Tutup modal">&times;</button>

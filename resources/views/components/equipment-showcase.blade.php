@@ -10,13 +10,18 @@
 
     if ($dbTechnologies->isNotEmpty()) {
         $tools = $dbTechnologies->map(function($tech) {
+            $cleanChip = function ($val) {
+                if (!$val) return null;
+                $stripped = trim(preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{FE0F}]/u', '', (string) $val));
+                return str_ireplace('100% Bebas Bahan Kimia', 'Bebas Bahan Kimia', $stripped);
+            };
             return [
                 'title' => $tech->tool_name,
                 'desc'  => $tech->description ?? ($tech->main_advantage ?? 'Peralatan modern pelancar saluran mampet profesional.'),
                 'url'   => $tech->image_url,
                 'alt'   => $tech->tool_name . ' - Rootera Plumbing',
                 'badge' => $tech->badge_text ?? 'ALAT RESMI',
-                'chips' => array_filter([$tech->feature_1_value, $tech->feature_2_value, $tech->type_brand]),
+                'chips' => array_filter([$cleanChip($tech->feature_1_value), $cleanChip($tech->feature_2_value), $cleanChip($tech->type_brand)]),
             ];
         });
     } else {

@@ -253,7 +253,7 @@
 
 {{-- MODAL PRICE DETAILS --}}
 <div id="price-modal" class="fixed inset-0 z-[1100] hidden flex items-center justify-center p-4 sm:p-6 transition-all duration-300 opacity-0" style="background:rgba(15,23,42,0.65);">
-    <div class="bg-[#FFFFFF] rounded-2xl border border-[#E2E8F0] shadow-xl w-full max-w-3xl transform scale-95 transition-all duration-300 relative overflow-hidden flex flex-col max-h-[90vh] overflow-y-auto" id="price-modal-content">
+    <div class="bg-[#FFFFFF] rounded-2xl border border-[#E2E8F0] w-full max-w-3xl transform scale-95 transition-all duration-300 relative overflow-hidden flex flex-col max-h-[90vh] overflow-y-auto" id="price-modal-content">
         <button type="button" onclick="closePriceModal()" class="absolute top-4 right-4 z-30 text-[#475569] hover:text-[#0F172A] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-2 transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
