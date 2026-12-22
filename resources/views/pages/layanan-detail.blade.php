@@ -13,18 +13,8 @@ $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
        || str_contains(strtolower($category->slug ?? ''), 'kamera')
        || (isset($alias) && $alias && (str_contains(strtolower($alias->slug ?? ''), 'cctv') || str_contains(strtolower($alias->slug ?? ''), 'kamera') || str_contains(strtolower($alias->slug ?? ''), 'deteksi')));
 
-$formattedPriceHome = is_numeric($category->price_home)
-    ? 'Rp ' . number_format((float) $category->price_home, 0, ',', '.')
-    : ($category->price_home ?: 'Hubungi CS');
-
-$formattedPriceCorporate = is_numeric($category->price_corporate)
-    ? 'Rp ' . number_format((float) $category->price_corporate, 0, ',', '.')
-    : ($category->price_corporate ?: 'Hubungi CS');
-
-$numericLowPrice = (int) preg_replace('/[^0-9]/', '', (string) ($category->price_home ?? '400000'));
-if ($numericLowPrice <= 0) {
-    $numericLowPrice = 400000;
-}
+$waPhone = config('rootera.whatsapp_number', '6281385404000');
+$telPhone = config('rootera.telephone', '+6281385404000');
 
 $serviceName = isset($alias) && $alias ? 'Jasa ' . ucwords($alias->keyword) : ($isCctv ? 'Jasa Inspeksi Kamera Pipa CCTV & Pemetaan Saluran' : $category->name);
 $serviceDesc = (isset($alias) && $alias && $alias->intro_override) ? $alias->intro_override : $category->description;
@@ -43,15 +33,9 @@ $serviceSchema = [
         '@type' => 'Plumber',
         '@id' => url('/') . '#organization',
         'name' => 'Rootera Plumbing (PT Jawa Jaya Group)',
-        'telephone' => '+6281385404000',
+        'telephone' => $telPhone,
     ],
     'areaServed' => $schemaAreaServed,
-    'offers' => [
-        '@type' => 'AggregateOffer',
-        'priceCurrency' => 'IDR',
-        'lowPrice' => $numericLowPrice,
-        'description' => $category->price_description,
-    ],
 ];
 
 if (isset($aliasFaqs) && !empty($aliasFaqs)) {
@@ -96,10 +80,10 @@ if (isset($aliasFaqs) && !empty($aliasFaqs)) {
             ],
             [
                 '@type' => 'Question',
-                'name' => 'Berapa biaya jasa inspeksi pipa kamera CCTV di Rootera?',
+                'name' => 'Bagaimana perhitungan biaya jasa inspeksi pipa kamera CCTV di Rootera?',
                 'acceptedAnswer' => [
                     '@type' => 'Answer',
-                    'text' => 'Biaya jasa inspeksi kamera CCTV dimulai dari ' . $formattedPriceHome . ' untuk kategori hunian rumah tangga dan ' . $formattedPriceCorporate . ' untuk kategori gedung komersial atau industri.',
+                    'text' => 'Biaya inspeksi kamera CCTV disesuaikan dengan panjang jalur pipa, tingkat kerumitan akses, dan kebutuhan laporan teknis. Konsultasikan kondisi lokasi Anda via WhatsApp untuk mendapatkan estimasi awal sebelum teknisi meluncur.',
                 ],
             ],
         ] : [
@@ -121,10 +105,10 @@ if (isset($aliasFaqs) && !empty($aliasFaqs)) {
             ],
             [
                 '@type' => 'Question',
-                'name' => 'Berapa biaya jasa pelancar pipa mampet tanpa bongkar di Rootera?',
+                'name' => 'Bagaimana perhitungan biaya jasa pelancar pipa mampet tanpa bongkar di Rootera?',
                 'acceptedAnswer' => [
                     '@type' => 'Answer',
-                    'text' => 'Tarif layanan dimulai dari ' . $formattedPriceHome . ' untuk rumah hunian dan ' . $formattedPriceCorporate . ' untuk properti komersial atau industri dengan estimasi terbuka sebelum pengerjaan.',
+                    'text' => 'Biaya layanan disesuaikan dengan kondisi sumbatan, diameter pipa, serta skala bangunan hunian maupun komersial. Estimasi disepakati secara terbuka di awal melalui konsultasi WhatsApp sebelum pengerjaan dimulai tanpa biaya tersembunyi.',
                 ],
             ],
         ],
@@ -378,9 +362,9 @@ $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
                         </thead>
                         <tbody class="divide-y divide-[#E2E8F0] bg-[#FFFFFF]">
                             <tr>
-                                <td class="py-3.5 px-5 font-bold text-[#0F172A]">Tarif Mulai Dari</td>
-                                <td class="py-3.5 px-5 font-extrabold text-[#059669]">{{ $formattedPriceHome }}</td>
-                                <td class="py-3.5 px-5 font-extrabold text-[#0F172A]">{{ $formattedPriceCorporate }}</td>
+                                <td class="py-3.5 px-5 font-bold text-[#0F172A]">Estimasi Biaya</td>
+                                <td class="py-3.5 px-5 font-bold text-[#059669]">Konsultasi &amp; Estimasi via WhatsApp</td>
+                                <td class="py-3.5 px-5 font-bold text-[#0F172A]">Survei &amp; Konsultasi via WhatsApp</td>
                             </tr>
                             <tr class="bg-[#F8FAFC]">
                                 <td class="py-3.5 px-5 font-bold text-[#0F172A]">Metode Kerja</td>
@@ -405,7 +389,7 @@ $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
                     <div class="bg-[#FFFFFF] border border-[#059669] rounded-xl p-4 space-y-2">
                         <div class="flex items-center justify-between pb-2 border-b border-[#E2E8F0]">
                             <span class="text-xs font-bold text-[#0F172A]">Kategori Hunian Rumah</span>
-                            <span class="text-xs font-extrabold text-[#059669]">{{ $formattedPriceHome }}</span>
+                            <span class="text-xs font-bold text-[#059669]">Estimasi via WhatsApp</span>
                         </div>
                         <div class="text-xs text-[#475569] space-y-1">
                             <div class="flex justify-between"><span>Metode:</span> <strong class="text-[#0F172A]">{{ $isCctv ? 'Kamera Endoscope IP68' : 'Rotary Cable Spiral' }}</strong></div>
@@ -416,7 +400,7 @@ $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
                     <div class="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-4 space-y-2">
                         <div class="flex items-center justify-between pb-2 border-b border-[#E2E8F0]">
                             <span class="text-xs font-bold text-[#0F172A]">Kategori Industri / Corporate</span>
-                            <span class="text-xs font-extrabold text-[#0F172A]">{{ $formattedPriceCorporate }}</span>
+                            <span class="text-xs font-bold text-[#0F172A]">Konsultasi via WhatsApp</span>
                         </div>
                         <div class="text-xs text-[#475569] space-y-1">
                             <div class="flex justify-between"><span>Metode:</span> <strong class="text-[#0F172A]">{{ $isCctv ? 'Kamera HD + 512Hz Sonde' : 'Rotary + Hydro Jetting' }}</strong></div>
@@ -425,7 +409,7 @@ $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
                     </div>
                 </div>
 
-                <p class="text-xs text-[#475569] italic mt-2.5">*{{ $category->price_description }}</p>
+                <p class="text-xs text-[#475569] italic mt-2.5">*Estimasi biaya disesuaikan kondisi lapangan dan disepakati terbuka sebelum pengerjaan dimulai tanpa biaya tersembunyi.</p>
             </div>
 
             {{-- 6. REAL DOKUMENTASI PEKERJAAN --}}
@@ -588,11 +572,11 @@ $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
 
                         <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl overflow-hidden">
                             <button type="button" @click="activeFaq = (activeFaq === 3 ? null : 3)" class="w-full p-4 sm:p-5 text-left font-bold text-[#0F172A] text-xs sm:text-sm flex justify-between items-center gap-3 hover:bg-slate-100 transition-colors min-h-[48px]">
-                                <span>Berapa biaya jasa inspeksi pipa kamera CCTV di Rootera?</span>
+                                <span>Bagaimana perhitungan biaya jasa inspeksi pipa kamera CCTV di Rootera?</span>
                                 <span class="text-[#059669] font-bold text-base shrink-0" x-text="activeFaq === 3 ? '−' : '+'">+</span>
                             </button>
                             <div x-show="activeFaq === 3" x-collapse class="px-4 pb-4 sm:px-5 sm:pb-5 text-xs sm:text-sm text-[#475569] leading-relaxed border-t border-[#E2E8F0] pt-3">
-                                Biaya jasa inspeksi kamera CCTV mulai dari {{ $formattedPriceHome }} untuk kategori hunian rumah tangga dan {{ $formattedPriceCorporate }} untuk kategori gedung komersial atau industri.
+                                Biaya jasa inspeksi kamera CCTV disesuaikan panjang saluran, akses lokasi, dan kebutuhan pemetaan. Konsultasikan via WhatsApp untuk mendapatkan estimasi awal yang transparan sebelum pengerjaan dimulai.
                             </div>
                         </div>
                     @else
@@ -618,11 +602,11 @@ $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
 
                         <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl overflow-hidden">
                             <button type="button" @click="activeFaq = (activeFaq === 3 ? null : 3)" class="w-full p-4 sm:p-5 text-left font-bold text-[#0F172A] text-xs sm:text-sm flex justify-between items-center gap-3 hover:bg-slate-100 transition-colors min-h-[48px]">
-                                <span>Berapa biaya jasa pelancar pipa mampet tanpa bongkar di Rootera?</span>
+                                <span>Bagaimana perhitungan biaya jasa pelancar pipa mampet tanpa bongkar di Rootera?</span>
                                 <span class="text-[#059669] font-bold text-base shrink-0" x-text="activeFaq === 3 ? '−' : '+'">+</span>
                             </button>
                             <div x-show="activeFaq === 3" x-collapse class="px-4 pb-4 sm:px-5 sm:pb-5 text-xs sm:text-sm text-[#475569] leading-relaxed border-t border-[#E2E8F0] pt-3">
-                                Tarif mulai dari {{ $formattedPriceHome }} untuk hunian rumah tangga dan {{ $formattedPriceCorporate }} untuk properti komersial atau industri secara transparan di awal.
+                                Biaya layanan disesuaikan kondisi sumbatan, diameter pipa, serta jenis bangunan hunian maupun komersial. Estimasi disepakati secara terbuka di awal via konsultasi WhatsApp sebelum pengerjaan dimulai.
                             </div>
                         </div>
                     @endif
@@ -664,10 +648,10 @@ $isCctv = str_contains(strtolower($category->slug ?? ''), 'cctv')
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                        <a href="https://wa.me/6281385404000?text=Halo%20Rootera%2C%20saya%20butuh%20layanan%20jasa%20{{ urlencode($ctaServiceTitle) }}."
+                        <a href="https://wa.me/{{ $waPhone }}?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi saluran mampet untuk layanan ' . $ctaServiceTitle . '.') }}"
                            target="_blank" rel="noopener"
                            class="w-full sm:w-auto min-h-[44px] bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm py-3 px-6 rounded-lg inline-flex items-center justify-center transition-colors">
-                            <span>Hubungi via WhatsApp (+62 813-8540-4000)</span>
+                            <span>Hubungi via WhatsApp ({{ config('rootera.display_phone_intl', '+62 813-8540-4000') }})</span>
                         </a>
                         <a href="{{ route('kontak') }}"
                            class="w-full sm:w-auto min-h-[44px] bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm py-3 px-6 rounded-lg border border-slate-700 inline-flex items-center justify-center transition-colors">

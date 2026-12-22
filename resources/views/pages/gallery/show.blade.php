@@ -11,8 +11,7 @@
         'name' => 'Rootera Plumbing (PT Jawa Jaya Group)',
         'image' => $project->display_thumbnail,
         'url' => route('galeri.show', $project->slug),
-        'telephone' => '+6281385404000',
-        'priceRange' => '$$',
+        'telephone' => config('rootera.telephone', '+6281385404000'),
         'address' => [
             '@type' => 'PostalAddress',
             'streetAddress' => 'Gg. Mawar No.6B.1, Cijantung',

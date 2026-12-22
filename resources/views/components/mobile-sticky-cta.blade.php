@@ -1,12 +1,7 @@
 {{-- Mobile Sticky CTA Bar Component (Optimized for CRO & Contextual Tracking) --}}
 <?php
-$rawPhone = isset($city) && !empty($city->branch_phone)
-    ? $city->branch_phone
-    : (isset($city) && !empty($city->whatsapp_number) ? $city->whatsapp_number : "6281385404000");
-
-$cleanPhone = preg_replace('/[^0-9]/', '', (string) $rawPhone);
-$waPhone = ($cleanPhone !== '' && $cleanPhone !== '6281300000000') ? $cleanPhone : "6281385404000";
-$telPhone = "+" . $waPhone;
+$waPhone = (string) config('rootera.whatsapp_number', '6281385404000');
+$telPhone = (string) config('rootera.telephone', '+' . $waPhone);
 
 if (isset($district)) {
     $districtName = $district->name ?? 'Kecamatan';
@@ -29,7 +24,7 @@ $telLink = "tel:{$telPhone}";
 $areaLabel = isset($district) ? $district->name : (isset($city) ? $city->name : 'Jabodetabek');
 ?>
 
-<div id="mobile-sticky-cta-bar" class="fixed bottom-0 inset-x-0 w-full z-[9990] md:hidden bg-[#0F172A] border-t border-slate-800 shadow-[0_-4px_20px_rgba(15,23,42,0.25)] px-3 py-2">
+<div id="mobile-sticky-cta-bar" class="fixed bottom-0 inset-x-0 w-full z-[9990] md:hidden bg-[#0F172A] border-t border-slate-800 px-3 py-2">
     {{-- Status Header Bar --}}
     <div class="flex items-center justify-between gap-2 w-full max-w-md mx-auto mb-1.5 px-0.5">
         <div class="flex items-center gap-1.5 min-w-0">

@@ -31,7 +31,7 @@ class ServiceController extends Controller
 
         $seo = [
             'title'       => 'Layanan Rootera – Solusi Pipa Mampet & Instalasi Sanitary Profesional',
-            'description' => 'Temukan semua layanan Rootera: pembersihan saluran mampet, cuci toren, dan instalasi pipa profesional menggunakan alat modern tanpa bongkar bangunan.',
+            'description' => 'Temukan semua layanan Rootera: pelancaran saluran pipa mampet, pembersihan gutter, hydro-jetting, serta inspeksi kamera CCTV pipa tanpa bongkar bangunan.',
             'canonical'   => url('/layanan'),
             'og_image'    => secure_url('images/og/rootera-default.jpg'),
         ];

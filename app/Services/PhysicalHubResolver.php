@@ -194,13 +194,9 @@ class PhysicalHubResolver
         else {
             // Bandar Lampung & Provinsi Lampung (15 Cabang Kota/Kabupaten)
             if (str_contains($cityNameLower, 'lampung') || str_contains($provinceName, 'lampung') || str_contains($citySlug, 'lampung') || str_contains($citySlug, 'metro')) {
-                $defaultActiveWa = (string) env('LAMPUNG_BRANCH_WA_FALLBACK', config('services.whatsapp.lampung_fallback', '6281385404000'));
-                $candidateWa = ($city && !empty($city->whatsapp_number))
-                    ? preg_replace('/[^0-9]/', '', (string) $city->whatsapp_number)
-                    : '';
-                $rawWa = ($candidateWa !== '' && $candidateWa !== '6281300000000') ? $candidateWa : $defaultActiveWa;
-                $telFormatted = '+' . $rawWa;
-                $displayPhone = str_starts_with($rawWa, '62') ? ('0' . substr($rawWa, 2)) : $rawWa;
+                $rawWa = preg_replace('/[^0-9]/', '', (string) config('rootera.whatsapp_number', '6281385404000'));
+                $telFormatted = (string) config('rootera.telephone', '+' . $rawWa);
+                $displayPhone = (string) config('rootera.display_phone', '0813-8540-4000');
 
                 if ($citySlug === 'bandar-lampung') {
                     $hub = [
@@ -265,15 +261,9 @@ class PhysicalHubResolver
                 str_contains($citySlug, 'banyuasin') ||
                 str_contains($citySlug, 'ogan-ilir')
             ) {
-                $defaultActiveWa = '6281385404000';
-                $rawCandidate = ($city && !empty($city->branch_phone))
-                    ? $city->branch_phone
-                    : (($city && !empty($city->whatsapp_number)) ? $city->whatsapp_number : '');
-                $candidateWa = preg_replace('/[^0-9]/', '', (string) $rawCandidate);
-                $rawWa = ($candidateWa !== '' && $candidateWa !== '6281300000000') ? $candidateWa : $defaultActiveWa;
-                $telFormatted = '+' . $rawWa;
-                $displayPhone = str_starts_with($rawWa, '62') ? ('0' . substr($rawWa, 2)) : $rawWa;
-                $displayPhoneFormatted = $displayPhone === '081385404000' ? '0813-8540-4000' : $displayPhone;
+                $rawWa = preg_replace('/[^0-9]/', '', (string) config('rootera.whatsapp_number', '6281385404000'));
+                $telFormatted = (string) config('rootera.telephone', '+' . $rawWa);
+                $displayPhoneFormatted = (string) config('rootera.display_phone', '0813-8540-4000');
 
                 $hasRealBranch = $city && (bool) ($city->has_physical_branch ?? false)
                     && !empty($city->street_address)
@@ -421,14 +411,9 @@ class PhysicalHubResolver
             // Kota Cabang / Luar Jabodetabek Lainnya
             else {
                 $hasBranch = $city && (bool) ($city->has_physical_branch ?? false) && !empty($city->street_address);
-                $rawCandidate = ($city && !empty($city->branch_phone))
-                    ? $city->branch_phone
-                    : (($city && !empty($city->whatsapp_number)) ? $city->whatsapp_number : '');
-                $candidateWa = preg_replace('/[^0-9]/', '', (string) $rawCandidate);
-                $rawWa = ($candidateWa !== '' && $candidateWa !== '6281300000000') ? $candidateWa : '6281385404000';
-                $telFormatted = '+' . $rawWa;
-                $displayPhone = str_starts_with($rawWa, '62') ? ('0' . substr($rawWa, 2)) : $rawWa;
-                $displayPhoneFormatted = $displayPhone === '081385404000' ? '0813-8540-4000' : $displayPhone;
+                $rawWa = preg_replace('/[^0-9]/', '', (string) config('rootera.whatsapp_number', '6281385404000'));
+                $telFormatted = (string) config('rootera.telephone', '+' . $rawWa);
+                $displayPhoneFormatted = (string) config('rootera.display_phone', '0813-8540-4000');
 
                 $hub = [
                     'name'             => $hasBranch ? "Pool Armada Cabang {$cityName}" : "Service Area Hub {$cityName}",

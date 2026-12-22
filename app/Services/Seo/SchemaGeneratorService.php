@@ -83,7 +83,7 @@ class SchemaGeneratorService
         $address = self::HQ_ADDRESS;
         $lat     = self::HQ_LAT;
         $lng     = self::HQ_LNG;
-        $phone   = self::TELEPHONE;
+        $phone   = (string) config('rootera.telephone', self::TELEPHONE);
 
         if ($city) {
             if ($hasRealPhysicalBranch) {
@@ -95,11 +95,6 @@ class SchemaGeneratorService
             if (!empty($city->latitude) && !empty($city->longitude)) {
                 $lat = (float) $city->latitude;
                 $lng = (float) $city->longitude;
-            }
-            $rawPhone = !empty($city->branch_phone) ? $city->branch_phone : ($city->whatsapp_number ?? '');
-            $cleanPhone = preg_replace('/[^0-9]/', '', (string) $rawPhone);
-            if ($cleanPhone !== '' && $cleanPhone !== '6281300000000') {
-                $phone = '+' . $cleanPhone;
             }
         }
 
@@ -147,7 +142,6 @@ class SchemaGeneratorService
             'image'    => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
             'logo'     => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
             'telephone'   => $phone,
-            'priceRange'  => '$$',
             'description' => $cityName
                 ? "Layanan jasa saluran pipa mampet profesional 24 jam di {$cityName} dan sekitarnya. Teknisi berpengalaman, tanpa bongkar lantai, bergaransi resmi 30 hari."
                 : 'Layanan jasa saluran pipa mampet profesional 24 jam. Teknisi berpengalaman, tanpa bongkar lantai, bergaransi resmi 30 hari.',
@@ -330,17 +324,6 @@ class SchemaGeneratorService
             'areaServed' => $area
                 ? ['@type' => 'City', 'name' => $area->full_name]
                 : ['@type' => 'State', 'name' => 'Jabodetabek'],
-            'offers' => [
-                '@type'        => 'Offer',
-                'priceCurrency' => 'IDR',
-                'availability'  => 'https://schema.org/InStock',
-                'url'           => $canonicalUrl,
-                'priceSpecification' => [
-                    '@type'           => 'PriceSpecification',
-                    'priceCurrency'   => 'IDR',
-                    'description'     => $service->price_description ?? 'Harga sesuai survei teknisi',
-                ],
-            ],
             'hasOfferCatalog' => [
                 '@type' => 'OfferCatalog',
                 'name'  => "Katalog Layanan {$service->name}",

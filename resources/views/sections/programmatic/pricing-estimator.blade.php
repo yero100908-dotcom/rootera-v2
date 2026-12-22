@@ -2,8 +2,7 @@
 @php
     $catH = strtolower((string) (($category->slug ?? '') . ' ' . ($category->name ?? '')));
     $isCctvPrice = str_contains($catH, 'cctv') || str_contains($catH, 'kamera') || str_contains($catH, 'inspeksi');
-    $rawPriceWa = preg_replace('/[^0-9]/', '', (string) ($city->whatsapp_number ?? ''));
-    $priceWa = ($rawPriceWa !== '' && $rawPriceWa !== '6281300000000') ? $rawPriceWa : '6281385404000';
+    $priceWa = (string) config('rootera.whatsapp_number', '6281385404000');
 @endphp
 
 <section class="bg-white border-b border-slate-200 py-14 md:py-16">
@@ -74,8 +73,8 @@
                     <h3 class="text-base font-bold text-slate-900 mb-1">{{ $card['title'] }}</h3>
                     <p class="text-xs text-slate-500 mb-3">{{ $card['sub'] }}</p>
                     <div class="mb-4 pb-4 border-b border-slate-100">
-                        <span class="text-xs text-slate-500 font-medium block">Estimasi Tarif:</span>
-                        <span class="text-xl font-extrabold text-emerald-700">Mulai Rp 400rb</span>
+                        <span class="text-xs text-slate-500 font-medium block">Penentuan Biaya:</span>
+                        <span class="text-sm font-extrabold text-emerald-700">Konsultasi &amp; Estimasi via WhatsApp</span>
                     </div>
                     <ul class="space-y-2 text-xs text-slate-600 mb-5">
                         @foreach($card['bullets'] as $b)
@@ -83,10 +82,10 @@
                         @endforeach
                     </ul>
                 </div>
-                <a href="https://wa.me/{{ $priceWa }}?text={{ urlencode('Halo Rootera, saya ingin pesan penanganan ' . $card['waText'] . ' di area ' . ($district->name ?? $locationShort) . '. Berapa estimasi totalnya?') }}"
+                <a href="https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi saluran mampet untuk layanan ' . $card['waText'] . ' di area ' . ($district->name ?? $locationShort) . '.') }}"
                    target="_blank" rel="noopener"
                    class="w-full bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs py-3 px-4 rounded-lg text-center transition-colors flex items-center justify-center gap-2">
-                    <span>Pesan Jasa Ini</span><span>&rarr;</span>
+                    <span>Cek Biaya via WhatsApp</span><span>&rarr;</span>
                 </a>
             </div>
             @endforeach
@@ -94,7 +93,7 @@
         </div>
 
         <div class="lg:hidden flex items-center justify-center gap-1.5 text-slate-500 text-xs mt-3 select-none">
-            <span>&larr;</span><span>Geser untuk melihat semua paket harga</span><span>&rarr;</span>
+            <span>&larr;</span><span>Geser untuk melihat semua kategori layanan</span><span>&rarr;</span>
         </div>
 
         <div class="mt-8 text-center text-xs sm:text-sm text-slate-700 font-medium bg-slate-50 p-4 rounded-xl border border-slate-200 max-w-2xl mx-auto flex items-center justify-center gap-2 flex-wrap">

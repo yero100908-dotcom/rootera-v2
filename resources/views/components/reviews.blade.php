@@ -87,10 +87,10 @@
                                     'isNew' => true,
                                     'text' => 'Mantap bener pelayanan dari Rootera Plumbing. Wastafel dapur gw semalem mampet total, pagi dihubungi siang lgsg dateng. Gak pake ribet bongkar-bongkar, taunya lgsg plong lagi. Istri di rumah seneng gak ngomel mulu hahaha. Recommended lah pokoknya!',
                                     'review' => 'Mantap bener pelayanan dari Rootera Plumbing. Wastafel dapur gw semalem mampet total, pagi dihubungi siang lgsg dateng. Gak pake ribet bongkar-bongkar, taunya lgsg plong lagi. Istri di rumah seneng gak ngomel mulu hahaha. Recommended lah pokoknya!',
-                                    'priceRating' => 'Harga bagus (Rp 200–400 rb)',
+                                    'priceRating' => 'Biaya transparan',
                                     'service' => 'Pelancaran Saluran Wastafel Dapur',
                                     'tags' => [
-                                        'Harga bagus (Rp 200–400 rb)',
+                                        'Biaya transparan',
                                         'Pelancaran Saluran Wastafel Dapur'
                                     ]
                                 ],
@@ -139,10 +139,10 @@
                                     'isNew' => true,
                                     'text' => 'rootera plumbing membuat saluran di resto kembali lancar, pengerjaan cepat dan rapih . teknisi ramah atas nama mas abi dan mas galih',
                                     'review' => 'rootera plumbing membuat saluran di resto kembali lancar, pengerjaan cepat dan rapih . teknisi ramah atas nama mas abi dan mas galih',
-                                    'priceRating' => 'Harga: Rp 800 rb – Rp 1 jt',
+                                    'priceRating' => 'Estimasi jelas di awal',
                                     'service' => 'Pelancaran Saluran Air Resto',
                                     'tags' => [
-                                        'Harga: Rp 800 rb – Rp 1 jt',
+                                        'Estimasi jelas di awal',
                                         'Pelancaran Saluran Air Resto'
                                     ]
                                 ],
@@ -275,7 +275,7 @@ $reviewSchema = [
     "image" => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
     "@id" => url('/'),
     "url" => url('/'),
-    "telephone" => "+6281385404000",
+    "telephone" => config('rootera.telephone', '+6281385404000'),
     "aggregateRating" => [
         "@type" => "AggregateRating",
         "ratingValue" => "5.0",

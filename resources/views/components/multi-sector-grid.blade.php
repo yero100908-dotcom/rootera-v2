@@ -4,10 +4,7 @@
 ])
 
 @php
-    $cleanWa = preg_replace('/\D+/', '', (string) $whatsappNumber);
-    if ($cleanWa === '' || $cleanWa === '6281300000000') {
-        $cleanWa = '6281385404000';
-    }
+    $cleanWa = (string) config('rootera.whatsapp_number', '6281385404000');
 @endphp
 
 <section class="py-14 sm:py-20 bg-white border-b border-slate-200" id="sektor-properti">

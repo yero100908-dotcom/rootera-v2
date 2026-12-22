@@ -18,7 +18,7 @@
                 Pilih kategori bangunan atau tempat usaha Anda untuk penanganan saluran pipa mampet dan pembersihan gutter dalam 1–2 jam tanpa membongkar keramik maupun dinding (bukan sedot WC), didukung garansi pelancaran 30 hari.
             </p>
 
-            <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera, saluran air di lokasi tempat saya mampet dan butuh panggil teknisi sekarang.') }}"
+            <a href="https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi saluran mampet untuk lokasi saya sekarang.') }}"
                target="_blank" rel="noopener"
                class="bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm px-6 py-3.5 rounded-lg inline-flex items-center justify-center transition-colors min-h-[44px]">
                 Panggil Teknisi Sekarang (WA 24 Jam)
@@ -66,8 +66,8 @@
                             <span class="bg-[#F8FAFC] text-[#059669] border border-[#E2E8F0] text-xs font-bold px-2.5 py-0.5 rounded">
                                 {{ $prop->estimated_time ?? '1-2 Jam Selesai' }}
                             </span>
-                            <div class="text-[#0F172A] font-bold text-sm">
-                                Mulai {{ $prop->price_starting_from }}
+                            <div class="text-[#059669] font-semibold text-xs">
+                                Cek Biaya via WhatsApp
                             </div>
                         </div>
 

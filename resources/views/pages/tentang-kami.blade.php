@@ -46,8 +46,7 @@ $aboutSchema = [
         ],
         'url' => url('/'),
         'logo' => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
-        'telephone' => '+6281385404000',
-        'priceRange' => 'Rp 300.000 - Rp 2.500.000',
+        'telephone' => config('rootera.telephone', '+6281385404000'),
         'address' => [
             '@type' => 'PostalAddress',
             'streetAddress' => 'Gg. Mawar No.6B.1, RT.7/RW.1, Cijantung, Kec. Ps. Rebo',

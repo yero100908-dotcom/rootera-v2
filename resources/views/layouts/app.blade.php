@@ -258,10 +258,9 @@
                   "description" => "Layanan profesional spesialis pelancaran saluran pipa mampet & gutter tanpa bongkar oleh Rootera Plumbing di bawah naungan resmi PT Jawa Jaya Group (J&J Group).",
                   "@id" => url('/') . "#organization",
                   "url" => url('/'),
-                  "telephone" => "+6281385404000",
+                  "telephone" => config('rootera.telephone', '+6281385404000'),
                   "logo" => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
                   "image" => asset('images/JnJ.webp'),
-                  "priceRange" => "$$",
                   "parentOrganization" => [
                     "@type" => "Organization",
                     "name" => "PT Jawa Jaya Group (J&J Group)",

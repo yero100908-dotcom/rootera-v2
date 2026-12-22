@@ -14,9 +14,7 @@ $homeSchema = [
       "logo" => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
       "image" => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
       "description" => "Divisi spesialis pelancaran saluran pipa mampet & gutter tanpa bongkar di bawah naungan resmi PT Jawa Jaya Group (J&J Group). Melayani seluruh Pulau Jawa, Provinsi Lampung, dan Palembang Raya dengan mesin spiral RIDGID & hydro-jetting (bukan sedot WC).",
-      "telephone" => "+6281385404000",
-      "priceRange" => "$$",
-      "currenciesAccepted" => "IDR",
+      "telephone" => config('rootera.telephone', '+6281385404000'),
       "paymentAccepted" => "Cash, Bank Transfer, QRIS",
       "parentOrganization" => [
         "@type" => "Organization",
@@ -198,7 +196,7 @@ $homeSchema = [
 
                 {{-- Primary & Secondary CTAs (Preserve GTM wa.me format) --}}
                 <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
-                    <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera Plumbing, saya butuh bantuan darurat pelancaran pipa mampet.') }}"
+                    <a href="https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text={{ urlencode('Halo Rootera Plumbing, saya butuh bantuan darurat pelancaran pipa mampet.') }}"
                        target="_blank"
                        rel="noopener noreferrer"
                        class="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm rounded-lg transition-colors">
@@ -207,7 +205,7 @@ $homeSchema = [
                     </a>
                     <a href="{{ route('layanan') }}"
                        class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-semibold text-sm rounded-lg transition-colors">
-                        <span>Lihat Katalog Layanan &amp; Tarif &rarr;</span>
+                        <span>Lihat Katalog Layanan &rarr;</span>
                     </a>
                 </div>
 

@@ -234,9 +234,10 @@ class ClusterSeoController extends Controller
             $heroSubtitle = $this->spintaxService->generateHeroSubtitle($category->name, $cluster->name, $cluster->estimated_arrival ?? '20–40 menit', $seedKey, $category->id);
 
             $metaTitle       = "{$category->name} di {$cluster->name} | Rootera Plumbing";
+            $waDisplay = config('rootera.telephone', '+6281385404000');
             $metaDescription = $isCctv
-                ? "Layanan {$category->name} di kawasan {$cluster->name}. Pemeriksaan visual pipa kamera HD tanpa bongkar, harga transparan. +6281385404000."
-                : "Jasa {$category->name} profesional di kawasan {$cluster->name}. Teknisi berpengalaman, harga transparan, garansi pekerjaan. +6281385404000.";
+                ? "Layanan {$category->name} di kawasan {$cluster->name}. Pemeriksaan visual pipa kamera HD tanpa bongkar, estimasi terbuka. {$waDisplay}."
+                : "Jasa {$category->name} profesional di kawasan {$cluster->name}. Teknisi berpengalaman, estimasi jelas di awal, garansi pekerjaan. {$waDisplay}.";
 
             return view('pages.cluster-service', compact(
                 'cluster',

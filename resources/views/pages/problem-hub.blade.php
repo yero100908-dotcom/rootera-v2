@@ -1,9 +1,8 @@
 @extends('layouts.app')
 
 @php
-    $rawWa = preg_replace('/[^0-9]/', '', (string) ($city->whatsapp_number ?? ''));
-    $waPhone = ($rawWa !== '' && $rawWa !== '6281300000000') ? $rawWa : '6281385404000';
-    $displayPhone = '+' . $waPhone;
+    $waPhone = config('rootera.whatsapp_number', '6281385404000');
+    $displayPhone = config('rootera.telephone', '+6281385404000');
 
     $isSumselArea = $city && (
         in_array($city->slug ?? '', ['palembang', 'banyuasin', 'ogan-ilir'], true)
@@ -39,8 +38,8 @@ $faqData = [
         'answer' => "Ya, seluruh pengerjaan pelancaran saluran residensial dilengkapi garansi tuntas 30 hari kalender. Jika terjadi mampet kembali dalam masa garansi, teknisi kami melakukan pengerjaan ulang gratis."
     ],
     [
-        'question' => "Berapa estimasi biaya layanan di Rootera Plumbing?",
-        'answer' => "Biaya transparan mulai dari Rp 300.000 hingga Rp 450.000 untuk rumah tinggal. Tanpa biaya tersembunyi, pembayaran dilakukan setelah pengerjaan selesai."
+        'question' => "Bagaimana perhitungan biaya layanan di Rootera Plumbing?",
+        'answer' => "Biaya disesuaikan kondisi sumbatan, diameter saluran, dan lokasi pengerjaan. Anda dapat berkonsultasi via WhatsApp untuk estimasi awal, dan kepastian biaya selalu disepakati di awal sebelum teknisi mulai bekerja tanpa biaya tersembunyi."
     ]
 ];
 
@@ -62,7 +61,6 @@ $businessNode = [
     "name" => "Rootera Plumbing - Solusi " . $sanitizedTitle . " di " . $locName,
     "url" => url()->current(),
     "telephone" => $displayPhone,
-    "priceRange" => "Rp 300.000 - Rp 500.000",
     "image" => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
     "logo" => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
     "description" => $isCctvProblem
@@ -88,8 +86,7 @@ $businessNode = [
                     "name" => $sanitizedTitle . " Residensial",
                     "description" => "Penanganan saluran pipa rumah tinggal tanpa bongkar keramik."
                 ],
-                "priceCurrency" => "IDR",
-                "price" => (string) (preg_replace('/[^0-9]/', '', (string) ($problemInfo['price_home'] ?? '300000')) ?: '300000')
+                "availability" => "https://schema.org/InStock"
             ],
             [
                 "@type" => "Offer",

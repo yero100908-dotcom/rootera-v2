@@ -23,8 +23,7 @@ $webAppSchema = [
                 '@id' => url('/') . '#organization',
                 'name' => 'Rootera Plumbing (PT Jawa Jaya Group)',
                 'url' => url('/'),
-                'telephone' => '+6281385404000',
-                'priceRange' => 'Rp 300.000 - Rp 2.500.000',
+                'telephone' => config('rootera.telephone', '+6281385404000'),
                 'image' => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
                 'address' => [
                     '@type' => 'PostalAddress',
@@ -146,7 +145,7 @@ $webAppSchema = [
             },
 
             get waUrl() {
-                let phone = '6281385404000';
+                let phone = '{{ config('rootera.whatsapp_number', '6281385404000') }}';
                 let area = this.selectedCity;
                 let locMap = {
                     'wastafel': 'Wastafel Dapur (Kitchen Sink)',

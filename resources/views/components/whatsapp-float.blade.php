@@ -1,10 +1,6 @@
 {{-- Floating WhatsApp Button - Dynamic Page Context Aware --}}
 <?php
-$targetCity = $city ?? (isset($cluster) && is_object($cluster) ? ($cluster->city ?? null) : null);
-$rawWaPhone = ($targetCity && !empty($targetCity->whatsapp_number))
-    ? preg_replace('/[^0-9]/', '', (string) $targetCity->whatsapp_number)
-    : '';
-$waPhone = ($rawWaPhone !== '' && $rawWaPhone !== '6281300000000') ? $rawWaPhone : "6281385404000";
+$waPhone = (string) config('rootera.whatsapp_number', '6281385404000');
 
 $serviceLabel = (isset($alias) && is_object($alias) && !empty($alias->keyword))
     ? ucwords($alias->keyword)
@@ -39,7 +35,7 @@ $waLink = "https://wa.me/{$waPhone}?text=" . urlencode($waText);
 ?>
 <a
     href="{{ $waLink }}"
-    class="hidden md:inline-flex fixed bottom-6 right-6 z-[9990] items-center gap-2.5 bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm pl-4 pr-5 py-3 rounded-xl shadow-lg border border-emerald-400/20 transition-colors"
+    class="hidden md:inline-flex fixed bottom-6 right-6 z-[9990] items-center gap-2.5 bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm pl-4 pr-5 py-3 rounded-xl border border-emerald-700 transition-colors"
     id="whatsapp-float"
     target="_blank"
     rel="noopener noreferrer"

@@ -99,7 +99,7 @@ class SpintaxService
         if (str_contains(strtolower($categoryName), 'cctv') || str_contains(strtolower($categoryName), 'inspeksi')) {
             $pattern = "{Jasa Inspeksi Kamera Pipa CCTV|Spesialis CCTV Endoscope Pipa|Jasa Pemetaan Saluran Kamera CCTV} {di|Area|Wilayah|Kawasan} {locationName} - {Tanpa Bongkar Keramik|Akurat Presisi 98%|512Hz Sonde Locator|Hasil Rekaman Video HD}";
         } else {
-            $pattern = "{{Jasa|Spesialis|Pusat|Layanan Utama|Ahli Pelancar|Tukang Profesional|Jasa Panggil} {categoryName} {di|Area|Wilayah|Kawasan} {locationName} - {Tuntas 100%|Respon Cepat 24 Jam|Bergaransi Resmi 30 Hari|Tanpa Bongkar Keramik|Pengerjaan Fleksibel Modern|Layanan Siaga 24 Jam}|{Spesialis Pelancaran|Penanganan Cepat} {categoryName} {locationName} {Terdekat & Bergaransi|Tanpa Merusak Lantai|Garansi Tuntas}}";
+            $pattern = "{{Jasa|Spesialis|Pusat|Layanan Utama|Ahli Pelancar|Tukang Profesional|Jasa Panggil} {categoryName} {di|Area|Wilayah|Kawasan} {locationName} - {Tuntas Tanpa Bongkar|Respon Cepat 24 Jam|Bergaransi Resmi 30 Hari|Tanpa Bongkar Keramik|Pengerjaan Fleksibel Modern|Layanan Siaga 24 Jam}|{Spesialis Pelancaran|Penanganan Cepat} {categoryName} {locationName} {Terdekat & Bergaransi|Tanpa Merusak Lantai|Garansi Tuntas}}";
         }
         
         $text = str_replace(
@@ -143,8 +143,8 @@ class SpintaxService
         $v3 = $this->parse("{Garansi Residensial & B2B|Jaminan Pekerjaan Tuntas|Garansi Resmi 30 Hari|Perlindungan Garansi Resmi}", $seedKey . '_vp3');
         $d3 = $this->parse("{Dilengkapi garansi pengerjaan ulang gratis jika saluran kembali tersumbat.|Jaminan kualitas pengerjaan amanah oleh PT/CV resmi J&J Group.|Jaminan kepuasan pelanggan dengan perlindungan garansi pengerjaan resmi.|Garansi tuntas baru bayar untuk kepastian kenyamanan Anda di {$locationShort}.}", $seedKey . '_vpd3');
 
-        $v4 = $this->parse("{Estimasi Biaya Transparan|Harga Jujur Tanpa Biaya Tersembunyi|Penawaran Biaya Masuk Akal|Tarif Flat & Transparan}", $seedKey . '_vp4');
-        $d4 = $this->parse("{Penetapan harga transparan diawal dan pembayaran setelah hasil terbukti lancar.|Tanpa biaya tambahan tak terduga, penetapan biaya disepakati sebelum pengerjaan.|Sistem pembayaran fleksibel dan transparan untuk kenyamanan pelanggan di {$locationShort}.|Estimasi tarif terjangkau tanpa biaya tersembunyi pasca penanganan.}", $seedKey . '_vpd4');
+        $v4 = $this->parse("{Estimasi Biaya Terbuka|Transparan Tanpa Biaya Tersembunyi|Kesepakatan Biaya di Awal|Estimasi Jelas Sebelum Kerja}", $seedKey . '_vp4');
+        $d4 = $this->parse("{Estimasi biaya disepakati terbuka di awal sebelum teknisi mulai bekerja tanpa biaya tersembunyi.|Konsultasi estimasi awal via WhatsApp dan kepastian biaya disampaikan sebelum pengerjaan dimulai.|Sistem pembayaran fleksibel dan terbuka setelah aliran saluran kembali normal.|Estimasi biaya disesuaikan kondisi sumbatan dan disetujui bersama sebelum eksekusi.}", $seedKey . '_vpd4');
 
         return [
             ['title' => $v1, 'desc' => $d1, 'icon' => '01'],

@@ -95,7 +95,7 @@
                 </div>
 
                 <div class="pt-4 border-t border-[#E2E8F0] mt-auto flex items-center justify-between gap-2">
-                    <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera Plumbing, saya butuh jasa pelancaran: ' . $item['title']) }}"
+                    <a href="https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text={{ urlencode('Halo Rootera Plumbing, saya butuh jasa pelancaran: ' . $item['title']) }}"
                        target="_blank"
                        rel="noopener noreferrer"
                        class="text-[#059669] hover:text-[#047857] font-bold text-xs sm:text-sm inline-flex items-center gap-1 min-h-[40px] transition-colors">

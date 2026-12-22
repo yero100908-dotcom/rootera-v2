@@ -41,8 +41,7 @@ $providerSchema = [
     "@type" => "Plumber",
     "name" => "Rootera Plumbing (PT Jawa Jaya Group)",
     "url" => url('/'),
-    "telephone" => "+6281385404000",
-    "priceRange" => "$$",
+    "telephone" => config('rootera.telephone', '+6281385404000'),
     "areaServed" => ["Pulau Jawa", "Jakarta", "Bogor", "Depok", "Tangerang", "Bekasi", "Semarang", "Demak", "Provinsi Lampung", "Bandar Lampung", "Palembang", "Sumatera Selatan"]
 ];
 
@@ -82,7 +81,6 @@ if ($article->isPromo()) {
     $baseArticle["offers"] = [
         "@type" => "Offer",
         "name" => $article->clean_title,
-        "priceCurrency" => "IDR",
         "availability" => "https://schema.org/InStock",
         "validThrough" => $article->promo_end_date?->toIso8601String() ?? now()->addMonth()->toIso8601String(),
         "seller" => $publisherSchema,

@@ -38,7 +38,7 @@
                 </div>
                 <div class="p-3 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0]">
                     <span class="text-[#475569] block text-[10px] font-bold uppercase">Biaya Restorasi Bangunan</span>
-                    <strong class="text-[#059669]">Rp 0 Pekerjaan Sipil Tambahan</strong>
+                    <strong class="text-[#059669]">Nol Pekerjaan Sipil Tambahan</strong>
                 </div>
                 <div class="p-3 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0]">
                     <span class="text-[#475569] block text-[10px] font-bold uppercase">Bukti Transparansi</span>
@@ -111,7 +111,7 @@
                         Membobol ubin atau cor semen di beberapa titik acak
                     </td>
                     <td class="py-4 px-5 font-semibold text-[#0F172A] bg-emerald-50/40 border-l border-[#E2E8F0]">
-                        100% Utuh tanpa pembongkaran acak
+                        Utuh tanpa pembongkaran acak
                     </td>
                 </tr>
                 <tr>
@@ -120,7 +120,7 @@
                         Membebani biaya tukang sipil, penggantian keramik, dan semen
                     </td>
                     <td class="py-4 px-5 font-semibold text-[#0F172A] bg-emerald-50/40 border-l border-[#E2E8F0]">
-                        Rp 0 pekerjaan sipil untuk pelacakan titik
+                        Nol pekerjaan sipil untuk pelacakan titik
                     </td>
                 </tr>
                 <tr>

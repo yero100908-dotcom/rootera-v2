@@ -11,9 +11,6 @@ $propCanonical = url("/solusi-properti/{$propSlug}" . (isset($city) && is_object
 $propOffers = [
     [
         '@type' => 'Offer',
-        'price' => '400000',
-        'priceCurrency' => 'IDR',
-        'priceValidUntil' => date('Y-12-31'),
         'availability' => 'https://schema.org/InStock',
         'itemOffered' => [
             '@type' => 'Service',
@@ -44,8 +41,7 @@ $mainPropEntity = [
     'serviceType' => 'Emergency Drain Cleaning',
     'description' => $propDesc,
     'url' => $propCanonical,
-    'telephone' => '+6281385404000',
-    'priceRange' => 'Rp 400.000 - Rp 1.500.000',
+    'telephone' => config('rootera.telephone', '+6281385404000'),
     'image' => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
     'logo' => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
     'provider' => [
@@ -53,7 +49,7 @@ $mainPropEntity = [
         'name' => 'Rootera Plumbing (PT Jawa Jaya Group)',
         'url' => url('/'),
         'logo' => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
-        'telephone' => '+6281385404000',
+        'telephone' => config('rootera.telephone', '+6281385404000'),
     ],
     'areaServed' => $areaServedList,
     'hasOfferCatalog' => [
@@ -157,18 +153,18 @@ $propGraph = [
                     <span class="bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] px-3 py-1.5 rounded-lg">Tiba 30-45 Menit (Cabang)</span>
                     <span class="bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] px-3 py-1.5 rounded-lg">Tanpa Bongkar Keramik</span>
                     <span class="bg-[#F8FAFC] border border-[#E2E8F0] text-[#059669] px-3 py-1.5 rounded-lg">Garansi 30 Hari</span>
-                    <span class="bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] px-3 py-1.5 rounded-lg">Mulai Rp 400.000</span>
+                    <span class="bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] px-3 py-1.5 rounded-lg">Estimasi Terbuka via WhatsApp</span>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3">
-                    <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera, saya butuh panggil teknisi darurat pipa mampet untuk ' . $propName . (isset($city) ? ' di ' . $city->full_name : '')) }}"
+                    <a href="https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi saluran mampet untuk properti ' . $propName . (isset($city) ? ' di area ' . $city->full_name : '') . '.') }}"
                        target="_blank" rel="noopener"
                        class="bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm px-6 py-3.5 rounded-lg text-center flex items-center justify-center transition-colors min-h-[44px]">
-                        <span>Panggil Teknisi WA (24 Jam)</span>
+                        <span>Konsultasi &amp; Estimasi via WhatsApp</span>
                     </a>
-                    <a href="tel:+6281385404000"
+                    <a href="tel:{{ config('rootera.telephone', '+6281385404000') }}"
                        class="bg-[#0F172A] hover:bg-slate-800 text-white font-semibold text-sm px-6 py-3.5 rounded-lg text-center flex items-center justify-center transition-colors min-h-[44px]">
-                        <span>Telepon +62 813-8540-4000</span>
+                        <span>Telepon {{ config('rootera.display_phone_intl', '+62 813-8540-4000') }}</span>
                     </a>
                 </div>
             </div>

@@ -2,8 +2,7 @@
 @php
     $catH = strtolower((string) (($category->slug ?? '') . ' ' . ($category->name ?? '')));
     $isCctvSvc = str_contains($catH, 'cctv') || str_contains($catH, 'kamera') || str_contains($catH, 'inspeksi');
-    $rawFaqWa = preg_replace('/[^0-9]/', '', (string) ($city->whatsapp_number ?? ''));
-    $faqWa = ($rawFaqWa !== '' && $rawFaqWa !== '6281300000000') ? $rawFaqWa : '6281385404000';
+    $faqWa = (string) config('rootera.whatsapp_number', '6281385404000');
 @endphp
 <section class="bg-white py-14 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200" id="faq-section" itemscope itemtype="https://schema.org/FAQPage">
     <div class="max-w-4xl mx-auto">
@@ -37,8 +36,8 @@
                     'a' => "Ya, layanan kami mencakup seluruh area di kawasan <strong>" . ($district->name ?? $locationShort) . "</strong> (" . (!empty($nearbyLandmarks) ? implode(', ', array_slice($nearbyLandmarks, 0, 4)) : $locationShort) . ")."
                 ],
                 [
-                    'q' => "Berapa estimasi biaya jasa " . strtolower($category->name ?? 'saluran mampet') . " di " . ($district->name ?? $locationShort) . "?",
-                    'a' => "Tarif transparan <strong>mulai dari Rp 400.000-an</strong>. Biaya pasti diinfokan di awal sebelum pengerjaan dimulai."
+                    'q' => "Bagaimana estimasi biaya jasa " . strtolower($category->name ?? 'saluran mampet') . " di " . ($district->name ?? $locationShort) . "?",
+                    'a' => "Biaya disesuaikan kondisi sumbatan, diameter pipa, serta akses lokasi. Konsultasi dan estimasi awal dapat dilakukan via WhatsApp, dan kepastian biaya disepakati di awal sebelum pengerjaan dimulai."
                 ],
                 $isCctvSvc ? [
                     'q' => "Apa hasil laporan dari layanan " . strtolower($category->name ?? 'inspeksi pipa') . " ini?",

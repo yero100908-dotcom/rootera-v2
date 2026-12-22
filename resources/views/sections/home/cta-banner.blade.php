@@ -18,7 +18,7 @@
             </div>
 
             <div class="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto lg:min-w-[290px] shrink-0">
-                <a href="https://wa.me/6281385404000?text=Halo%20Rootera%20Plumbing,%20saya%20butuh%20layanan%20penanganan%20pipa%20mampet"
+                <a href="https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text=Halo%20Rootera%20Plumbing,%20saya%20butuh%20layanan%20penanganan%20pipa%20mampet"
                    target="_blank"
                    rel="noopener noreferrer"
                    class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#059669] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold rounded-lg transition-colors">

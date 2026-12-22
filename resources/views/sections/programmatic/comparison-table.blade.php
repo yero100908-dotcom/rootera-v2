@@ -2,8 +2,7 @@
 @php
     $catH = strtolower((string) (($category->slug ?? '') . ' ' . ($category->name ?? '')));
     $isCctvCmp = str_contains($catH, 'cctv') || str_contains($catH, 'kamera') || str_contains($catH, 'inspeksi');
-    $rawCmpWa = preg_replace('/[^0-9]/', '', (string) ($city->whatsapp_number ?? ''));
-    $cmpWa = ($rawCmpWa !== '' && $rawCmpWa !== '6281300000000') ? $rawCmpWa : '6281385404000';
+    $cmpWa = (string) config('rootera.whatsapp_number', '6281385404000');
 @endphp
 <section class="bg-white py-14 md:py-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
     <div class="max-w-5xl mx-auto">
@@ -108,7 +107,7 @@
 
                 <div class="px-6 pb-6">
                     <div class="bg-red-50 border border-red-200 rounded-lg px-4 py-3">
-                        <span class="text-xs font-semibold text-red-700">Potensi biaya renovasi keramik Rp 500rb hingga Rp 3jt+</span>
+                        <span class="text-xs font-semibold text-red-700">Berisiko menimbulkan biaya bongkar dan renovasi keramik tambahan</span>
                     </div>
                 </div>
             </div>
@@ -118,13 +117,13 @@
         <div class="mt-8 bg-slate-900 rounded-xl px-6 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left border border-slate-800">
             <div>
                 <p class="text-white font-bold text-base sm:text-lg leading-snug">
-                    Hindari biaya renovasi keramik ratusan ribu rupiah.
+                    Hindari pembongkaran keramik dan biaya perbaikan bangunan tambahan.
                 </p>
                 <p class="text-slate-300 text-sm mt-1">
                     {{ $isCctvCmp ? 'Pilih pemeriksaan visual kamera pipa presisi tanpa membongkar bangunan.' : 'Pilih penanganan modern tanpa bongkar hari ini, bergaransi resmi 30 hari.' }}
                 </p>
             </div>
-            <a href="https://wa.me/{{ $cmpWa }}?text={{ urlencode('Halo Rootera, saya ingin jasa ' . $category->name . ' tanpa bongkar di ' . $locationName . '. Berapa estimasi biayanya?') }}"
+            <a href="https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi saluran mampet untuk layanan ' . $category->name . ' di area ' . $locationName . '.') }}"
                target="_blank" rel="noopener"
                class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors whitespace-nowrap">
                 <span>Pilih Metode Modern &rarr;</span>

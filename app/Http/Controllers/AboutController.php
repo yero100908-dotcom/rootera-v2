@@ -187,7 +187,7 @@ class AboutController extends Controller
                 ],
                 'socials'       => [
                     'email'    => 'rafael@rooteraplumbing.com',
-                    'whatsapp' => '6281385404000',
+                    'whatsapp' => config('rootera.whatsapp_number', '6281385404000'),
                 ]
             ],
             // Tier 2: MANAJEMEN, TEKNOLOGI & CUSTOMER SERVICE
@@ -207,7 +207,7 @@ class AboutController extends Controller
                 'knows_about'   => ['CCTV Pipe Inspection Systems', 'Field Service Dispatch Automation', 'Plumbing Tech Infrastructure'],
                 'socials'       => [
                     'email'    => 'yero@rooteraplumbing.com',
-                    'whatsapp' => '6281385404000',
+                    'whatsapp' => config('rootera.whatsapp_number', '6281385404000'),
                 ]
             ],
             [

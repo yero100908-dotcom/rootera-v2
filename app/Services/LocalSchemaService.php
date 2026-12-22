@@ -86,10 +86,7 @@ class LocalSchemaService
                 self::GOOGLE_MAPS_CID_URL,
                 self::INSTAGRAM_PROFILE_URL,
             ],
-            'telephone' => $hub['telephone'] ?? '+6281385404000',
-            'priceRange' => 'Rp',
-            'currenciesAccepted' => 'IDR',
-            'paymentAccepted' => 'Cash, Transfer Bank, QRIS',
+            'telephone' => $hub['telephone'] ?? config('rootera.telephone', '+6281385404000'),
             'description' => "Layanan jasa perbaikan saluran pipa mampet 24 jam tanpa bongkar di {$locationName}. Panggil tukang pipa mampet profesional bergaransi resmi 30 hari.",
             'geo' => [
                 '@type' => 'GeoCoordinates',
@@ -134,13 +131,6 @@ class LocalSchemaService
                 ],
             ],
             'areaServed' => $areaServed,
-            'offers' => [
-                '@type' => 'Offer',
-                'priceCurrency' => 'IDR',
-                'availability' => 'https://schema.org/InStock',
-                'validFrom' => '2026-01-01',
-                'url' => $canonical,
-            ],
             'hasOfferCatalog' => [
                 '@type' => 'OfferCatalog',
                 'name' => 'Layanan Pelancaran Pipa Mampet',

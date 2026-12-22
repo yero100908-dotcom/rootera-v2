@@ -9,8 +9,7 @@ $districtName = (isset($district) && is_object($district)) ? $district->name : n
 $lat = -5.388639;
 $lng = 105.265417;
 $mapsNavUrl = "https://www.google.com/maps?q={$lat},{$lng}";
-$rawWa = (isset($city) && is_object($city) && !empty($city->whatsapp_number)) ? preg_replace('/\D+/', '', (string) $city->whatsapp_number) : '6281385404000';
-$waPhone = ($rawWa === '' || $rawWa === '6281300000000') ? '6281385404000' : $rawWa;
+$waPhone = (string) config('rootera.whatsapp_number', '6281385404000');
 ?>
 
 <section class="py-12 sm:py-16 bg-slate-900 text-white border-t-4 border-emerald-600 my-8 rounded-2xl mx-4 sm:mx-6 lg:mx-8">

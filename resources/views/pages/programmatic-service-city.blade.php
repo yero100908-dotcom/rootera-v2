@@ -31,9 +31,8 @@
 
 @section('content')
 @php
-    $rawCityWa = preg_replace('/[^0-9]/', '', (string) ($city->whatsapp_number ?? ''));
-    $cityWaNumber = ($rawCityWa !== '' && $rawCityWa !== '6281300000000') ? $rawCityWa : '6281385404000';
-    $cityDisplayPhone = '+' . $cityWaNumber;
+    $cityWaNumber = (string) config('rootera.whatsapp_number', '6281385404000');
+    $cityDisplayPhone = (string) config('rootera.telephone', '+' . $cityWaNumber);
 
     $catHaystack = strtolower(($category->slug ?? '') . ' ' . ($category->name ?? ''));
     $isCctv = str_contains($catHaystack, 'cctv') || str_contains($catHaystack, 'kamera') || str_contains($catHaystack, 'inspeksi');

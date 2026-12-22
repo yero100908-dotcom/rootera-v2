@@ -1,7 +1,6 @@
 {{-- Technical Context & Category Specific Solution Section --}}
 @php
-    $rawTechWa = preg_replace('/[^0-9]/', '', (string) ($city->whatsapp_number ?? ''));
-    $techWa = ($rawTechWa !== '' && $rawTechWa !== '6281300000000') ? $rawTechWa : '6281385404000';
+    $techWa = (string) config('rootera.whatsapp_number', '6281385404000');
 @endphp
 <section class="py-12 sm:py-16 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

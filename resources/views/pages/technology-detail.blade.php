@@ -31,13 +31,6 @@ $techProduct = [
         '@type' => 'Brand',
         'name' => 'Rootera Plumbing (PT Jawa Jaya Group)',
     ],
-    'offers' => [
-        '@type' => 'AggregateOffer',
-        'priceCurrency' => 'IDR',
-        'lowPrice' => '300000',
-        'highPrice' => '2500000',
-        'availability' => 'https://schema.org/InStock',
-    ],
 ];
 
 $techFaqs = [];

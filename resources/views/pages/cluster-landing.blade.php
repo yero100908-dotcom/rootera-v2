@@ -24,9 +24,8 @@
 
 @section('content')
 @php
-    $rawClusterWa = preg_replace('/[^0-9]/', '', (string) ($cluster->city->whatsapp_number ?? ''));
-    $clusterWaNumber = ($rawClusterWa !== '' && $rawClusterWa !== '6281300000000') ? $rawClusterWa : '6281385404000';
-    $clusterDisplayPhone = '+' . $clusterWaNumber;
+    $clusterWaNumber = (string) config('rootera.whatsapp_number', '6281385404000');
+    $clusterDisplayPhone = (string) config('rootera.telephone', '+' . $clusterWaNumber);
     $isSumselCluster = isset($cluster->city) && (
         in_array($cluster->city->slug ?? '', ['palembang', 'banyuasin', 'ogan-ilir'], true)
         || ($cluster->city->province && str_contains(strtolower($cluster->city->province->slug ?? ''), 'sumatera-selatan'))

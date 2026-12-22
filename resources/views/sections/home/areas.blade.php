@@ -121,7 +121,7 @@
                                 <span>&rarr;</span>
                             </a>
 
-                            <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera Plumbing, saya butuh panggil teknisi untuk wilayah ' . $hub['province']) }}"
+                            <a href="https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text={{ urlencode('Halo Rootera Plumbing, saya butuh panggil teknisi untuk wilayah ' . $hub['province']) }}"
                                target="_blank"
                                rel="noopener noreferrer"
                                class="bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold py-2 px-3 rounded-lg inline-flex items-center justify-center gap-1 transition-colors min-h-[38px]"

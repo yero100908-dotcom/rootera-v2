@@ -30,7 +30,7 @@ $directorySchema = [
       "provider" => [
         "@type" => "Plumber",
         "name" => "Rootera Plumbing (J&J Group)",
-        "telephone" => "+6281385404000",
+        "telephone" => config('rootera.telephone', '+6281385404000'),
         "url" => url('/')
       ]
     ]
@@ -160,7 +160,7 @@ $directorySchema = [
 
                             <div class="relative h-36 sm:h-40 bg-slate-900 overflow-hidden">
                                 <img src="{{ $cityThumbImg }}" alt="Jasa Saluran Pipa Mampet {{ $city->full_name }} - Rootera Plumbing" class="w-full h-full object-cover" width="400" height="240" loading="lazy" decoding="async">
-                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
+                                <div class="absolute inset-0 bg-slate-950/60"></div>
 
                                 <span class="absolute top-2.5 right-2.5 bg-slate-900/90 text-emerald-400 border border-slate-700 text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full">
                                     {{ $city->estimated_arrival ?? '25-40 Mnt' }}

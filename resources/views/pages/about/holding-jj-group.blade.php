@@ -19,13 +19,12 @@ $holdingSchema = [
         'name' => 'PT Jawa Jaya Group (J&J Group)',
         'url' => url('/tentang-kami/holding-jj-group'),
         'logo' => asset('images/JnJ.webp'),
-        'telephone' => '+6281385404000',
+        'telephone' => config('rootera.telephone', '+6281385404000'),
         'subOrganization' => [
             '@type' => 'Plumber',
             'name' => 'Rootera Plumbing',
             'url' => url('/'),
-            'telephone' => '+6281385404000',
-            'priceRange' => 'Rp 300.000 - Rp 2.500.000',
+            'telephone' => config('rootera.telephone', '+6281385404000'),
         ],
     ],
 ];

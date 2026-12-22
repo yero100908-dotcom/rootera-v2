@@ -14,15 +14,8 @@ $districtSlug = (isset($district) && is_object($district) && isset($district->sl
 $districtName = (isset($district) && is_object($district)) ? ($district->name ?? 'Kecamatan') : 'Kecamatan';
 
 $districtCanonical = url("/jasa-saluran-mampet/{$citySlug}/{$districtSlug}");
-$fallbackWa = (string) env('LAMPUNG_BRANCH_WA_FALLBACK', config('services.whatsapp.lampung_fallback', '6281385404000'));
-$rawCityWa = (isset($city) && is_object($city) && !empty($city->whatsapp_number))
-    ? preg_replace('/[^0-9]/', '', (string) $city->whatsapp_number)
-    : '';
-$cityPhone = ($rawCityWa !== '' && $rawCityWa !== '6281300000000') ? $rawCityWa : $fallbackWa;
-$rawBranchPhone = (isset($city) && is_object($city) && !empty($city->branch_phone))
-    ? preg_replace('/[^0-9]/', '', (string) $city->branch_phone)
-    : '';
-$cityBranchPhone = ($rawBranchPhone !== '' && $rawBranchPhone !== '6281300000000') ? $rawBranchPhone : $cityPhone;
+$cityPhone = (string) config('rootera.whatsapp_number', '6281385404000');
+$cityBranchPhone = $cityPhone;
 $cityProvName = (isset($city) && is_object($city) && isset($city->province) && is_object($city->province)) ? ($city->province->name ?? "Indonesia") : "Indonesia";
 $isSumselArea = in_array($citySlug, ['palembang', 'banyuasin', 'ogan-ilir'], true)
     || (isset($city->province) && str_contains(strtolower($city->province->slug ?? ''), 'sumatera-selatan'));
@@ -47,9 +40,6 @@ $districtAddress = [
 $districtCatalogItems = [
       [
         "@type" => "Offer",
-        "price" => "400000",
-        "priceCurrency" => "IDR",
-        "priceValidUntil" => date('Y-12-31'),
         "availability" => "https://schema.org/InStock",
         "itemOffered" => [
           "@type" => "Service",
@@ -59,9 +49,6 @@ $districtCatalogItems = [
       ],
       [
         "@type" => "Offer",
-        "price" => "400000",
-        "priceCurrency" => "IDR",
-        "priceValidUntil" => date('Y-12-31'),
         "availability" => "https://schema.org/InStock",
         "itemOffered" => [
           "@type" => "Service",
@@ -71,9 +58,6 @@ $districtCatalogItems = [
       ],
       [
         "@type" => "Offer",
-        "price" => "400000",
-        "priceCurrency" => "IDR",
-        "priceValidUntil" => date('Y-12-31'),
         "availability" => "https://schema.org/InStock",
         "itemOffered" => [
           "@type" => "Service",
@@ -83,9 +67,6 @@ $districtCatalogItems = [
       ],
       [
         "@type" => "Offer",
-        "price" => "400000",
-        "priceCurrency" => "IDR",
-        "priceValidUntil" => date('Y-12-31'),
         "availability" => "https://schema.org/InStock",
         "itemOffered" => [
           "@type" => "Service",
@@ -98,9 +79,6 @@ $districtCatalogItems = [
 if (! $isSumselArea) {
     $districtCatalogItems[] = [
         "@type" => "Offer",
-        "price" => "750000",
-        "priceCurrency" => "IDR",
-        "priceValidUntil" => date('Y-12-31'),
         "availability" => "https://schema.org/InStock",
         "itemOffered" => [
           "@type" => "Service",
@@ -125,8 +103,6 @@ $districtBusinessSchema = [
   "telephone" => "+" . $cityPhone,
   "logo" => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
   "image" => $seo['og_image'] ?? asset('images/JnJ.webp'),
-  "priceRange" => "$$",
-  "currenciesAccepted" => "IDR",
   "paymentAccepted" => "Cash, Transfer Bank, QRIS",
   "parentOrganization" => [
     "@type" => "Organization",
@@ -394,14 +370,14 @@ $graphSchema = [
                         Pelancaran bekuan lemak jenuh dapur, sisa makanan, dan kerak minyak di leher angsa P-trap tanpa bongkar meja keramik di area {{ $districtName }}.
                     </p>
                     <div class="mt-4 pt-4 border-t border-emerald-200">
-                        <div class="text-xs text-slate-500 font-medium">Estimasi Biaya</div>
-                        <div class="text-2xl font-extrabold text-emerald-700">Rp 400.000-an</div>
+                        <div class="text-xs text-slate-500 font-medium">Penentuan Biaya</div>
+                        <div class="text-sm font-extrabold text-emerald-700 mt-0.5">Konsultasi &amp; Estimasi via WhatsApp</div>
                     </div>
                 </div>
-                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya mau pesan pelancaran Wastafel Cuci Piring mampet di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}"
+                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi saluran mampet untuk layanan Wastafel & Kitchen Sink di Kecamatan ' . $districtName . ', ' . $cityNameClean . '.') }}"
                    target="_blank" rel="noopener"
                    class="mt-6 w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg text-center transition-colors">
-                    Pesan Wastafel {{ $districtName }}
+                    Cek Biaya via WhatsApp
                 </a>
             </div>
 
@@ -417,14 +393,14 @@ $graphSchema = [
                         Penanganan WC tersumbat tisu, pembalut, atau benda asing meluap tanpa perlu sedot tinja. Pembersihan leher angsa aman untuk keramik.
                     </p>
                     <div class="mt-4 pt-4 border-t border-emerald-200">
-                        <div class="text-xs text-slate-500 font-medium">Estimasi Biaya</div>
-                        <div class="text-2xl font-extrabold text-emerald-700">Rp 400.000-an</div>
+                        <div class="text-xs text-slate-500 font-medium">Penentuan Biaya</div>
+                        <div class="text-sm font-extrabold text-emerald-700 mt-0.5">Konsultasi &amp; Estimasi via WhatsApp</div>
                     </div>
                 </div>
-                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya mau pesan pelancaran Kloset WC mampet di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}"
+                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi saluran mampet untuk layanan Kloset WC & Toilet di Kecamatan ' . $districtName . ', ' . $cityNameClean . '.') }}"
                    target="_blank" rel="noopener"
                    class="mt-6 w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg text-center transition-colors">
-                    Pesan WC {{ $districtName }}
+                    Cek Biaya via WhatsApp
                 </a>
             </div>
 
@@ -439,14 +415,14 @@ $graphSchema = [
                         Evakuasi gumpalan rambut tersangkut, kerak sabun membeku, dan pasir kapur di perangkap bau (odor trap) floor drain kamar mandi.
                     </p>
                     <div class="mt-4 pt-4 border-t border-slate-100">
-                        <div class="text-xs text-slate-500 font-medium">Estimasi Biaya</div>
-                        <div class="text-2xl font-extrabold text-slate-900">Rp 400.000-an</div>
+                        <div class="text-xs text-slate-500 font-medium">Penentuan Biaya</div>
+                        <div class="text-sm font-extrabold text-slate-900 mt-0.5">Konsultasi &amp; Estimasi via WhatsApp</div>
                     </div>
                 </div>
-                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya mau pesan pelancaran Floor Drain kamar mandi di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}"
+                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi saluran mampet untuk layanan Floor Drain Kamar Mandi di Kecamatan ' . $districtName . ', ' . $cityNameClean . '.') }}"
                    target="_blank" rel="noopener"
                    class="mt-6 w-full py-3 bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs rounded-lg text-center transition-colors">
-                    Pesan Kamar Mandi
+                    Cek Biaya via WhatsApp
                 </a>
             </div>
 
@@ -461,14 +437,14 @@ $graphSchema = [
                         Pembersihan pipa drainase utama, saluran got luar, dan talang atap dari endapan tanah, pasir, daun gugur, dan sampah plastik.
                     </p>
                     <div class="mt-4 pt-4 border-t border-slate-100">
-                        <div class="text-xs text-slate-500 font-medium">Estimasi Biaya</div>
-                        <div class="text-2xl font-extrabold text-slate-900">Rp 400.000-an</div>
+                        <div class="text-xs text-slate-500 font-medium">Penentuan Biaya</div>
+                        <div class="text-sm font-extrabold text-slate-900 mt-0.5">Konsultasi &amp; Estimasi via WhatsApp</div>
                     </div>
                 </div>
-                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera, saya mau pesan pelancaran Pipa Utama / Got / Talang mampet di Kecamatan ' . $districtName . ', ' . $cityNameClean) }}"
+                <a href="https://wa.me/{{ $cityPhone }}?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi saluran mampet untuk layanan Pipa Utama, Got & Talang di Kecamatan ' . $districtName . ', ' . $cityNameClean . '.') }}"
                    target="_blank" rel="noopener"
                    class="mt-6 w-full py-3 bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs rounded-lg text-center transition-colors">
-                    Pesan Pipa Utama &amp; Got
+                    Cek Biaya via WhatsApp
                 </a>
             </div>
 

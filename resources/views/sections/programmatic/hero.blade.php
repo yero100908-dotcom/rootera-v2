@@ -2,8 +2,7 @@
 @php
     $catH = strtolower((string) (($category->slug ?? '') . ' ' . ($category->name ?? '')));
     $isCctvHero = str_contains($catH, 'cctv') || str_contains($catH, 'kamera') || str_contains($catH, 'inspeksi');
-    $rawHeroWa = preg_replace('/[^0-9]/', '', (string) ($city->whatsapp_number ?? ''));
-    $heroWa = ($rawHeroWa !== '' && $rawHeroWa !== '6281300000000') ? $rawHeroWa : '6281385404000';
+    $heroWa = (string) config('rootera.whatsapp_number', '6281385404000');
 @endphp
 <section class="bg-white text-slate-900 pt-24 pb-14 lg:pt-28 lg:pb-16 border-b border-slate-200">
     <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

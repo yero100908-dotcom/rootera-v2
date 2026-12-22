@@ -106,14 +106,15 @@
             @php
                 $catTag = $categoriesTagMap[$i % 3];
                 $isCctvCard = \Illuminate\Support\Str::contains(strtolower(($category->slug ?? '') . ' ' . ($category->name ?? '')), ['cctv', 'kamera', 'inspeksi', 'deteksi']);
-                $formattedHome = is_numeric($category->price_home) ? 'Rp ' . number_format((float) $category->price_home, 0, ',', '.') : ($category->price_home ?: 'Hubungi CS');
-                $formattedCorp = is_numeric($category->price_corporate) ? 'Rp ' . number_format((float) $category->price_corporate, 0, ',', '.') : ($category->price_corporate ?: 'Wajib Survey / Hubungi CS');
+                $waNum = config('rootera.whatsapp_number', '6281385404000');
+                $displayEstimateHome = 'Konsultasi & Estimasi via WhatsApp';
+                $displayEstimateCorp = 'Survei & Estimasi B2B via WhatsApp';
             @endphp
             <article class="js-service-card-item group bg-[#FFFFFF] rounded-xl border border-[#E2E8F0] hover:border-[#059669] transition-colors flex flex-col justify-between overflow-hidden cursor-pointer"
                      data-category-type="{{ $catTag }}"
                      data-name="{{ $category->name }}"
-                     data-home="{{ $formattedHome }}"
-                     data-corporate="{{ $formattedCorp }}"
+                     data-home="{{ $displayEstimateHome }}"
+                     data-corporate="{{ $displayEstimateCorp }}"
                      data-desc="{{ $category->price_description }}">
 
                 <div class="p-6 flex flex-col flex-grow">
@@ -135,9 +136,9 @@
                         {{ $category->description }}
                     </p>
 
-                    <div class="mb-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] text-xs font-bold w-fit">
-                        <span>{{ $formattedHome }}</span>
-                        <span class="text-[11px] text-[#475569] font-medium">({{ $category->slug === 'pipa-industri-pabrik' ? 'Komersial' : 'Rumah Hunian' }})</span>
+                    <div class="mb-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#059669] text-xs font-bold w-fit">
+                        <span>Cek Biaya via WhatsApp</span>
+                        <span class="text-[11px] text-[#475569] font-medium">({{ $category->slug === 'pipa-industri-pabrik' ? 'Komersial' : 'Hunian & Usaha' }})</span>
                     </div>
 
                     <div class="mt-auto space-y-1.5 pt-4 border-t border-[#E2E8F0]">
@@ -259,9 +260,9 @@
         </button>
 
         <div class="bg-[#F8FAFC] border-b border-[#E2E8F0] py-8 px-6 sm:px-8 text-center">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#059669] mb-1">Estimasi Biaya</p>
-            <div id="pm-title" class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight mb-2">Detail Harga</div>
-            <p class="text-[#475569] text-xs sm:text-sm max-w-lg mx-auto">Estimasi biaya transparan untuk layanan saluran pipa Rootera Plumbing.</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#059669] mb-1">Informasi Layanan</p>
+            <div id="pm-title" class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight mb-2">Detail Penanganan</div>
+            <p class="text-[#475569] text-xs sm:text-sm max-w-lg mx-auto">Estimasi biaya disesuaikan kondisi saluran di lokasi dan disepakati terbuka di awal sebelum pengerjaan dimulai.</p>
         </div>
 
         <div class="p-6 sm:p-8 space-y-6">
@@ -269,13 +270,13 @@
                 <div class="bg-[#F8FAFC] rounded-xl p-5 border border-[#E2E8F0]">
                     <div class="font-bold text-[#0F172A] text-sm mb-1">Rumah Hunian</div>
                     <p class="text-xs text-[#475569] mb-2">Skala residensial &amp; rumah tinggal</p>
-                    <p id="pm-home" class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl font-extrabold text-[#059669]">Mulai Rp 400.000</p>
+                    <p id="pm-home" class="font-['Plus_Jakarta_Sans',sans-serif] text-base sm:text-lg font-extrabold text-[#059669]">Konsultasi &amp; Estimasi via WhatsApp</p>
                 </div>
 
                 <div class="bg-[#F8FAFC] rounded-xl p-5 border border-[#E2E8F0]">
                     <div class="font-bold text-[#0F172A] text-sm mb-1">Komersial / Gedung</div>
                     <p class="text-xs text-[#475569] mb-2">Resto, ruko, kantor &amp; pabrik</p>
-                    <p id="pm-corporate" class="font-['Plus_Jakarta_Sans',sans-serif] text-2xl font-extrabold text-[#0F172A]">Wajib Survey / Hubungi CS</p>
+                    <p id="pm-corporate" class="font-['Plus_Jakarta_Sans',sans-serif] text-base sm:text-lg font-extrabold text-[#0F172A]">Survei &amp; Estimasi B2B via WhatsApp</p>
                 </div>
             </div>
 
@@ -285,15 +286,15 @@
                     <div id="pm-services" class="flex flex-wrap gap-2"></div>
                 </div>
                 <p id="pm-desc" class="text-xs text-[#475569] leading-relaxed border-t border-[#E2E8F0] pt-3">
-                    Untuk tempat usaha, resto, ruko, kantor, atau gedung komersial, biaya disesuaikan kondisi lapangan dan estimasi disepakati sebelum pengerjaan.
+                    Untuk hunian, resto, ruko, kantor, maupun gedung komersial, estimasi biaya disesuaikan kondisi titik sumbatan dan disepakati bersama sebelum pengerjaan.
                 </p>
             </div>
 
             <div class="flex justify-center">
-                <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi dan tanya estimasi harga layanan saluran mampet.') }}"
+                <a id="pm-wa-link" href="https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi & estimasi layanan saluran mampet.') }}"
                    target="_blank" rel="noopener"
                    class="w-full sm:w-auto min-h-[44px] bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm py-3 px-8 rounded-lg inline-flex items-center justify-center transition-colors">
-                    <span>Konsultasi Gratis via WhatsApp</span>
+                    <span>Konsultasi &amp; Estimasi via WhatsApp</span>
                 </a>
             </div>
         </div>
@@ -338,11 +339,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function openPriceModal(title, home, corporate, desc, services) {
     document.getElementById('pm-title').textContent = title;
-    document.getElementById('pm-home').textContent = home ? home : 'Mulai Rp 400.000';
-    document.getElementById('pm-corporate').textContent = corporate ? corporate : 'Wajib Survey / Hubungi CS';
+    document.getElementById('pm-home').textContent = home ? home : 'Konsultasi & Estimasi via WhatsApp';
+    document.getElementById('pm-corporate').textContent = corporate ? corporate : 'Survei & Estimasi B2B via WhatsApp';
+
+    const waBtn = document.getElementById('pm-wa-link');
+    if (waBtn && title) {
+        waBtn.href = 'https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text=' + encodeURIComponent('Halo Rootera Plumbing, saya ingin konsultasi saluran mampet untuk layanan ' + title + '.');
+    }
 
     const descEl = document.getElementById('pm-desc');
-    descEl.textContent = desc ? desc : 'Untuk tempat usaha, resto, ruko, kantor, atau gedung komersial, biaya disesuaikan kondisi lapangan dan estimasi disepakati sebelum pengerjaan.';
+    descEl.textContent = desc ? desc : 'Estimasi biaya disesuaikan kondisi saluran di lapangan dan disepakati terbuka sebelum pengerjaan dimulai.';
 
     const servicesContainer = document.getElementById('pm-services');
     servicesContainer.innerHTML = '';

@@ -142,7 +142,7 @@
                 <div class="bg-[#FFFFFF] rounded-xl p-6 border border-[#E2E8F0]">
                     <div class="text-[#475569] text-xs uppercase font-bold tracking-wider mb-1">Corporate Account Manager</div>
                     <h3 class="font-['Plus_Jakarta_Sans',sans-serif] text-lg font-bold text-[#0F172A] mb-3">Butuh Konsultasi Langsung?</h3>
-                    <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera Corporate Manager, kami dari perusahaan mau konsultasi kontrak maintenance plumbing ' . $sector->sector_name) }}"
+                    <a href="https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text={{ urlencode('Halo Rootera Corporate Manager, kami dari perusahaan mau konsultasi kontrak maintenance plumbing ' . $sector->sector_name) }}"
                        target="_blank" rel="noopener"
                        class="inline-flex items-center justify-center bg-[#0F172A] hover:bg-[#059669] text-white text-xs sm:text-sm font-semibold py-3 px-5 rounded-lg transition-colors w-full min-h-[44px]">
                         <span>Hubungi B2B Account Manager (24 Jam)</span>
@@ -184,7 +184,7 @@ async function handleB2bSubmit(e) {
                     (notes ? `• *Catatan Spesifikasi*: ${notes}\n\n` : `\n`) +
                     `Mohon dapat dikirimkan Surat Penawaran Resmi & Jadwal Survey Lokasi. Terima kasih.`;
 
-    const waUrl = `https://wa.me/6281385404000?text=${encodeURIComponent(message)}`;
+    const waUrl = `https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text=${encodeURIComponent(message)}`;
     const waWindow = window.open('about:blank', '_blank');
 
     if (submitBtn) {

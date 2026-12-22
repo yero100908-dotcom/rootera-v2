@@ -311,7 +311,7 @@ if ($excludeCctv && is_iterable($articlesToDisplay)) {
                         <a href="{{ $item['url'] }}" class="text-xs font-bold text-slate-800 hover:text-emerald-700 transition-colors no-underline flex items-center gap-1">
                             <span>Studi Kasus</span><span aria-hidden="true">-&gt;</span>
                         </a>
-                        <a href="https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text={{ urlencode('Halo Rootera, saya ingin konsultasi penanganan seperti ' . $item['title'] . ' di area ' . $locName) }}"
+                        <a href="https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text={{ urlencode('Halo Rootera, saya ingin konsultasi penanganan seperti ' . $item['title'] . ' di area ' . $locName) }}"
                            target="_blank"
                            rel="noopener noreferrer"
                            class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-lg transition-colors no-underline shrink-0">
@@ -382,7 +382,7 @@ if ($excludeCctv && is_iterable($articlesToDisplay)) {
                         <a :href="modalUrl" class="text-xs md:text-sm font-bold text-slate-800 hover:text-emerald-700 underline">
                             Lihat Halaman Detail Portofolio
                         </a>
-                        <a :href="'https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text=' + encodeURIComponent('Halo Rootera, saya ingin konsultasi penanganan seperti ' + modalTitle + ' di area {{ $locName }}')"
+                        <a :href="'https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text=' + encodeURIComponent('Halo Rootera, saya ingin konsultasi penanganan seperti ' + modalTitle + ' di area {{ $locName }}')"
                            target="_blank"
                            rel="noopener noreferrer"
                            class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs md:text-sm px-6 py-3 rounded-xl text-center transition-colors no-underline">
@@ -415,7 +415,7 @@ if ($excludeCctv && is_iterable($articlesToDisplay)) {
                 </p>
             </div>
             <div>
-                <a href="https://wa.me/{{ $city->whatsapp_number ?? '6281385404000' }}?text={{ urlencode('Halo Rootera, saya ingin pesan layanan pipa mampet untuk area ' . $locName) }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors no-underline">
+                <a href="https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text={{ urlencode('Halo Rootera, saya ingin pesan layanan pipa mampet untuk area ' . $locName) }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors no-underline">
                     <span>Panggil Teknisi (24 Jam)</span>
                 </a>
             </div>
