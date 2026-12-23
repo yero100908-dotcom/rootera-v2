@@ -12,11 +12,14 @@ class Contact extends Model
     protected $fillable = [
         'name', 'email', 'phone', 'service_type', 'area', 'message',
         'status', 'admin_notes', 'invoice_amount', 'completed_at', 'source',
+        'diagnostic_ref', 'utm_source', 'utm_medium', 'utm_campaign',
+        'utm_term', 'gclid', 'landing_page', 'attribution_meta',
     ];
 
     protected $casts = [
         'invoice_amount' => 'decimal:2',
         'completed_at' => 'datetime',
+        'attribution_meta' => 'array',
     ];
 
     public function scopeNew($query)

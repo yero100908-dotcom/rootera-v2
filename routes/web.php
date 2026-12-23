@@ -33,6 +33,7 @@ use App\Http\Controllers\DiagnosticController;
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/cek-kondisi-pipa', [DiagnosticController::class, 'index'])->name('diagnostic.index');
+Route::get('/cek-kondisi-pipa/kecamatan/{city:slug}', [DiagnosticController::class, 'districts'])->middleware('throttle:60,1')->name('diagnostic.districts');
 Route::post('/diagnosa-pipa/capture-lead', [DiagnosticController::class, 'captureLead'])->middleware('throttle:10,1')->name('diagnostic.capture-lead');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::redirect('/sitemap-index.xml', '/sitemap.xml', 301)->name('sitemap.index');
