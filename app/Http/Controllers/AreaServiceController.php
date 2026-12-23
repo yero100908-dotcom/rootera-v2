@@ -33,7 +33,7 @@ class AreaServiceController extends Controller
      */
     public function indexDirectory()
     {
-        $html = Cache::remember('area_directory_index_v4', 86400, function () {
+        $html = Cache::remember('area_directory_index_v5', 86400, function () {
             $provinces = Province::where('is_active', true)
                 ->with(['cities' => function ($q) {
                     $q->where('is_active', true)->with(['districts' => function ($dq) {
@@ -41,6 +41,7 @@ class AreaServiceController extends Controller
                     }])->orderBy('sort_order')->orderBy('name');
                 }])
                 ->orderBy('sort_order')
+                ->orderBy('id')
                 ->get();
 
             $services = ServiceCategory::where('is_active', true)
@@ -52,8 +53,8 @@ class AreaServiceController extends Controller
                 : collect();
 
             $seo = [
-                'title'       => 'Jasa Saluran Pipa Mampet 24 Jam | Rootera Plumbing',
-                'description' => 'Direktori resmi wilayah operasional Rootera Plumbing. Jasa pipa mampet tanpa bongkar di Jabodetabek, Jabar, Jateng, DIY, Jatim, Lampung, & Palembang (Sumsel). CS 24 Jam!',
+                'title'       => 'Jasa Saluran Pipa Mampet Se-Pulau Jawa, Lampung & Palembang 24 Jam | Rootera Plumbing',
+                'description' => 'Direktori resmi wilayah operasional Rootera Plumbing (PT Jawa Jaya Group). Cabang aktif & teknisi standby 24 jam di 6 Provinsi Pulau Jawa (Ujung Kulon hingga Banyuwangi), Lampung, & Palembang.',
                 'canonical'   => route('area-layanan'),
                 'og_image'    => asset('images/JnJ.webp'),
             ];
@@ -215,7 +216,7 @@ class AreaServiceController extends Controller
      */
     public function showRegion(string $regionSlug)
     {
-        $html = Cache::remember("area_region_v4_{$regionSlug}", 86400, function () use ($regionSlug) {
+        $html = Cache::remember("area_region_v5_{$regionSlug}", 86400, function () use ($regionSlug) {
             $province = Province::where('slug', $regionSlug)
                 ->where('is_active', true)
                 ->with(['cities' => function ($q) {
@@ -227,20 +228,78 @@ class AreaServiceController extends Controller
 
             $allCategories = ServiceCategory::where('is_active', true)->orderBy('sort_order')->get();
 
+            $regionProfiles = [
+                'dki-jakarta' => [
+                    'badge' => 'Hub Pulau Jawa · Metropolitan Pusat',
+                    'corridor' => '5 Kota Administrasi & Kepulauan Seribu',
+                    'eta' => '20–40 Menit',
+                    'summary' => 'Teknisi siaga 24 jam di seluruh DKI Jakarta termasuk kantor pusat operasional Cijantung (Jakarta Timur), kawasan bisnis Sudirman–SCBD, kompleks hunian, hingga layanan terjadwal Kepulauan Seribu.',
+                ],
+                'banten' => [
+                    'badge' => 'Hub Pulau Jawa · Koridor Barat hingga Ujung Kulon',
+                    'corridor' => 'Tangerang Raya, Serang–Cilegon hingga Pandeglang (Sumur / Ujung Kulon)',
+                    'eta' => '25–60 Menit',
+                    'summary' => 'Melayani seluruh 8 kota dan kabupaten di Provinsi Banten: mulai dari klaster Tangerang Selatan (BSD/Bintaro), industri Cilegon–Serang, hingga koridor pesisir barat Pandeglang dan kawasan Ujung Kulon.',
+                ],
+                'jawa-barat' => [
+                    'badge' => 'Hub Pulau Jawa · 27 Kota & Kabupaten Lengkap',
+                    'corridor' => 'Bodetabek, Bandung Raya, Pantura Cirebon hingga Priangan & Pangandaran',
+                    'eta' => '25–60 Menit',
+                    'summary' => 'Jaringan lengkap di seluruh 27 kota dan kabupaten Jawa Barat, mencakup hunian padat Bekasi–Depok–Bogor, cabang Bandung, koridor industri Karawang–Purwakarta, hingga Garut, Tasikmalaya, dan pesisir Pangandaran.',
+                ],
+                'jawa-tengah' => [
+                    'badge' => 'Hub Pulau Jawa · 35 Kota & Kabupaten Lengkap',
+                    'corridor' => 'Semarang–Demak, Solo Raya, Pantura Tegal–Pati hingga Banyumas–Cilacap',
+                    'eta' => '25–60 Menit',
+                    'summary' => 'Operasional penuh di seluruh 35 kota dan kabupaten Jawa Tengah dari cabang Semarang dan Tegal hingga Surakarta, Magelang, Kudus, Pekalongan, Purwokerto, dan pesisir selatan Kebumen–Cilacap.',
+                ],
+                'di-yogyakarta' => [
+                    'badge' => 'Hub Pulau Jawa · Daerah Istimewa Yogyakarta',
+                    'corridor' => 'Kota Yogyakarta, Sleman, Bantul, Kulon Progo (YIA) & Gunungkidul',
+                    'eta' => '20–55 Menit',
+                    'summary' => 'Cabang Yogyakarta dan teknisi siaga di seluruh 5 kota/kabupaten DIY: penanganan saluran kafe/hotel Malioboro, kos kampus Sleman, endapan pasir merapi Bantul, koridor Bandara YIA, hingga pipa berkerak kapur karst Gunungkidul.',
+                ],
+                'jawa-timur' => [
+                    'badge' => 'Hub Pulau Jawa · Koridor Timur hingga Alas Purwo',
+                    'corridor' => 'Gerbangkertosusila, Malang Raya, Madura hingga Banyuwangi (Alas Purwo)',
+                    'eta' => '25–60 Menit',
+                    'summary' => 'Jangkauan menyeluruh 38 kota dan kabupaten Jawa Timur: cabang Surabaya, Sidoarjo–Gresik, Malang Raya & Batu, kawasan industri Pasuruan–Mojokerto, 4 kabupaten Madura, hingga ujung timur Banyuwangi dan koridor Taman Nasional Alas Purwo.',
+                ],
+                'lampung' => [
+                    'badge' => 'Hub Sumatera · 15 Kota & Kabupaten Lengkap',
+                    'corridor' => 'Bandar Lampung, Metro hingga Lampung Barat & Pesisir Barat',
+                    'eta' => '25–60 Menit',
+                    'summary' => 'Cabang operasional di seluruh 2 kota dan 13 kabupaten Provinsi Lampung dengan penanganan mekanis saluran pipa, kitchen sink, floor drain, dan talang air tanpa membongkar keramik.',
+                ],
+                'sumatera-selatan' => [
+                    'badge' => 'Hub Sumatera · Palembang Raya',
+                    'corridor' => 'Kota Palembang (18 Kecamatan), Kab. Banyuasin & Kab. Ogan Ilir',
+                    'eta' => '45–60 Menit',
+                    'summary' => 'Service Area Hub 24 jam khusus pelancaran saluran pipa & drainase mampet tanpa bongkar untuk hunian, ruko, dan restoran di Palembang, Banyuasin, serta Ogan Ilir (non-sedot WC).',
+                ],
+            ];
+
+            $regionProfile = $regionProfiles[$province->slug] ?? [
+                'badge' => 'Regional Hub Resmi PT Jawa Jaya Group',
+                'corridor' => $province->cities->count() . ' Kota & Kabupaten Aktif',
+                'eta' => '25–60 Menit',
+                'summary' => "Armada teknisi siap melayani seluruh {$province->cities->count()} kota dan kabupaten aktif di Provinsi {$province->name} tanpa membongkar lantai.",
+            ];
+
             $canonical = url("/area-jasa-pipa-mampet/{$province->slug}");
 
             $seo = [
-                'title'       => "Jasa Pipa Mampet {$province->name} 24 Jam | Rootera",
-                'description' => "Layanan panggil teknisi pipa mampet profesional untuk seluruh kota & kabupaten di provinsi {$province->name}. Pengerjaan tanpa bongkar & bergaransi. WA 24 Jam!",
+                'title'       => "Jasa Saluran Pipa Mampet {$province->name} 24 Jam Tanpa Bongkar | Rootera",
+                'description' => "Layanan panggil teknisi saluran pipa mampet untuk seluruh {$province->cities->count()} kota & kabupaten di Provinsi {$province->name}. Pengerjaan mekanis tanpa bongkar lantai (bukan sedot WC). WA 24 Jam!",
                 'canonical'   => $canonical,
                 'og_image'    => asset('images/JnJ.webp'),
             ];
 
             $seedKey = "region_hub_" . md5($canonical);
-            $heroHeadline = $this->spintaxService->generateHeroHeadline("Pipa Mampet", "Provinsi " . $province->name, $seedKey);
-            $heroSubtitle = $this->spintaxService->generateHeroSubtitle("Pipa Mampet", "Provinsi " . $province->name, "25–45 Menit", $seedKey);
+            $heroHeadline = $this->spintaxService->generateHeroHeadline("Saluran Pipa Mampet", "Provinsi " . $province->name, $seedKey);
+            $heroSubtitle = $this->spintaxService->generateHeroSubtitle("Saluran Pipa Mampet", "Provinsi " . $province->name, $regionProfile['eta'], $seedKey);
 
-            return view('pages.area-region', compact('province', 'allCategories', 'seo', 'heroHeadline', 'heroSubtitle'))->render();
+            return view('pages.area-region', compact('province', 'allCategories', 'regionProfile', 'seo', 'heroHeadline', 'heroSubtitle'))->render();
         });
 
         return response($html);

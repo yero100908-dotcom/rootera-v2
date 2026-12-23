@@ -2,6 +2,15 @@
 
 @section('schema-markup')
 <?php
+$javaProvinceSlugs = ['dki-jakarta', 'banten', 'jawa-barat', 'jawa-tengah', 'di-yogyakarta', 'jawa-timur'];
+$provincesCol = isset($areaProvinces) ? $areaProvinces : collect();
+$javaProvinceCount = $provincesCol->whereIn('slug', $javaProvinceSlugs)->count() ?: 6;
+$javaCityCount = $provincesCol->whereIn('slug', $javaProvinceSlugs)->sum('cities_count') ?: 119;
+$lampungCityCount = (int) (optional($provincesCol->firstWhere('slug', 'lampung'))->cities_count ?? 15);
+$sumselCityCount = (int) (optional($provincesCol->firstWhere('slug', 'sumatera-selatan'))->cities_count ?? 3);
+$totalProvincesCount = $provincesCol->count() ?: 8;
+$totalActiveCitiesCount = $provincesCol->sum('cities_count') ?: ($javaCityCount + $lampungCityCount + $sumselCityCount);
+
 $homeSchema = [
   "@context" => "https://schema.org",
   "@graph" => [
@@ -13,7 +22,7 @@ $homeSchema = [
       "url" => url('/'),
       "logo" => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
       "image" => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
-      "description" => "Divisi spesialis pelancaran saluran pipa mampet & gutter tanpa bongkar di bawah naungan resmi PT Jawa Jaya Group (J&J Group). Melayani seluruh Pulau Jawa, Provinsi Lampung, dan Palembang Raya dengan mesin spiral RIDGID & hydro-jetting (bukan sedot WC).",
+      "description" => "Divisi spesialis pelancaran saluran pipa mampet & gutter tanpa bongkar di bawah naungan resmi PT Jawa Jaya Group (J&J Group). Cabang aktif & teknisi standby 24 jam se-Pulau Jawa (6 Provinsi, {$javaCityCount} Kota/Kabupaten dari Ujung Kulon hingga Banyuwangi), {$lampungCityCount} Kota/Kabupaten Lampung, dan Palembang Raya dengan mesin spiral RIDGID & hydro-jetting (bukan sedot WC).",
       "telephone" => config('rootera.telephone', '+6281385404000'),
       "paymentAccepted" => "Cash, Bank Transfer, QRIS",
       "parentOrganization" => [
@@ -52,21 +61,15 @@ $homeSchema = [
         ]
       ],
       "areaServed" => [
-        ["@type" => "Place", "name" => "Pulau Jawa"],
-        ["@type" => "AdministrativeArea", "name" => "DKI Jakarta"],
-        ["@type" => "AdministrativeArea", "name" => "Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi)"],
-        ["@type" => "AdministrativeArea", "name" => "Jawa Barat (Bandung, Cirebon, Karawang)"],
-        ["@type" => "AdministrativeArea", "name" => "Jawa Tengah (Semarang, Demak, Surakarta)"],
-        ["@type" => "AdministrativeArea", "name" => "DI Yogyakarta (Yogyakarta, Sleman)"],
-        ["@type" => "AdministrativeArea", "name" => "Jawa Timur (Surabaya, Sidoarjo, Malang)"],
+        ["@type" => "Place", "name" => "Pulau Jawa (Ujung Kulon hingga Banyuwangi)"],
+        ["@type" => "AdministrativeArea", "name" => "DKI Jakarta (6 Wilayah)"],
+        ["@type" => "AdministrativeArea", "name" => "Banten (8 Kota & Kabupaten)"],
+        ["@type" => "AdministrativeArea", "name" => "Jawa Barat (27 Kota & Kabupaten)"],
+        ["@type" => "AdministrativeArea", "name" => "Jawa Tengah (35 Kota & Kabupaten)"],
+        ["@type" => "AdministrativeArea", "name" => "D.I. Yogyakarta (5 Kota & Kabupaten)"],
+        ["@type" => "AdministrativeArea", "name" => "Jawa Timur (38 Kota & Kabupaten hingga Banyuwangi)"],
         ["@type" => "AdministrativeArea", "name" => "Provinsi Lampung (15 Kota & Kabupaten)"],
-        ["@type" => "AdministrativeArea", "name" => "Bandar Lampung"],
-        ["@type" => "AdministrativeArea", "name" => "Metro"],
-        ["@type" => "AdministrativeArea", "name" => "Lampung Selatan"],
-        ["@type" => "AdministrativeArea", "name" => "Provinsi Sumatera Selatan"],
-        ["@type" => "AdministrativeArea", "name" => "Palembang"],
-        ["@type" => "AdministrativeArea", "name" => "Banyuasin"],
-        ["@type" => "AdministrativeArea", "name" => "Ogan Ilir"]
+        ["@type" => "AdministrativeArea", "name" => "Provinsi Sumatera Selatan (Palembang, Banyuasin, Ogan Ilir)"]
       ],
       "sameAs" => [
         "https://www.youtube.com/@RooteraPlumbing",
@@ -116,9 +119,9 @@ $homeSchema = [
         "@id" => url('/') . '#organization'
       ],
       "areaServed" => [
-        "Pulau Jawa (Jabodetabek, Jawa Barat, Jawa Tengah, DIY, Jawa Timur)",
-        "Provinsi Lampung (15 Kota/Kabupaten)",
-        "Palembang Raya (Sumatera Selatan)"
+        "Pulau Jawa (6 Provinsi, {$javaCityCount} Kota & Kabupaten)",
+        "Provinsi Lampung ({$lampungCityCount} Kota & Kabupaten)",
+        "Palembang Raya ({$sumselCityCount} Wilayah Sumatera Selatan)"
       ],
       "description" => "Layanan pelancaran saluran pipa mampet & gutter tanpa bongkar keramik menggunakan mesin Spiral Rotary RIDGID & Hydro-Jetting 300 Bar dengan garansi pengerjaan pelancaran 30 hari. Bukan layanan sedot WC."
     ],
@@ -138,7 +141,7 @@ $homeSchema = [
           "name" => "Berapa estimasi kedatangan teknisi Rootera Plumbing ke lokasi?",
           "acceptedAnswer" => [
             "@type" => "Answer",
-            "text" => "Untuk area cabang siaga harian (Jabodetabek, Semarang–Demak, dan Provinsi Lampung), teknisi ditargetkan tiba rata-rata di bawah 30 menit, serta 45–60 menit untuk Palembang Raya (Sumatera Selatan). Untuk kota lain di Pulau Jawa, penjadwalan dikoordinasikan oleh jaringan operasional PT Jawa Jaya Group."
+            "text" => "Armada cabang aktif Rootera Plumbing standby 24 jam di {$javaProvinceCount} provinsi Pulau Jawa ({$javaCityCount} kota dan kabupaten dari Ujung Kulon hingga Banyuwangi), {$lampungCityCount} kota/kabupaten Lampung, dan Palembang Raya dengan estimasi kedatangan 20–60 menit sesuai jarak titik lokasi."
           ]
         ],
         [
@@ -191,7 +194,7 @@ $homeSchema = [
 
                 {{-- Direct, Technical Subheadline --}}
                 <p class="text-sm sm:text-base text-[#475569] leading-relaxed max-w-2xl">
-                    Layanan pelancaran wastafel berlemak, kloset WC tersumbat, floor drain kamar mandi, bak kontrol, dan talang gutter menggunakan mesin <strong class="text-[#0F172A] font-semibold">Spiral Rotary RIDGID</strong> dan <strong class="text-[#0F172A] font-semibold">Hydro-Jetting</strong> tanpa bongkar lantai. Di bawah naungan <strong class="text-[#0F172A] font-semibold">PT Jawa Jaya Group (J&amp;J Group)</strong> untuk seluruh <strong class="text-[#0F172A] font-semibold">Pulau Jawa</strong>, cabang <strong class="text-[#0F172A] font-semibold">Lampung</strong>, dan <strong class="text-[#0F172A] font-semibold">Palembang</strong> (khusus pelancaran saluran—bukan sedot WC).
+                    Layanan pelancaran wastafel berlemak, kloset WC tersumbat, floor drain kamar mandi, bak kontrol, dan talang gutter menggunakan mesin <strong class="text-[#0F172A] font-semibold">Spiral Rotary RIDGID</strong> dan <strong class="text-[#0F172A] font-semibold">Hydro-Jetting</strong> tanpa bongkar lantai. Cabang aktif &amp; teknisi standby 24 jam di bawah naungan <strong class="text-[#0F172A] font-semibold">PT Jawa Jaya Group</strong> mencakup seluruh <strong class="text-[#0F172A] font-semibold">Pulau Jawa ({{ $javaProvinceCount }} Provinsi, {{ $javaCityCount }} Kota/Kabupaten)</strong> dari Ujung Kulon hingga Banyuwangi, <strong class="text-[#0F172A] font-semibold">{{ $lampungCityCount }} wilayah Lampung</strong>, dan <strong class="text-[#0F172A] font-semibold">Palembang Raya</strong> (khusus pelancaran saluran—bukan sedot WC).
                 </p>
 
                 {{-- Primary & Secondary CTAs (Preserve GTM wa.me format) --}}
@@ -212,16 +215,16 @@ $homeSchema = [
                 {{-- Technical Operational Facts Strip --}}
                 <div class="pt-4 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div class="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
-                        <div class="text-xs font-bold text-[#0F172A]">Siaga Harian 4 Hub</div>
-                        <div class="text-[11px] text-[#475569] mt-0.5">Jabodetabek, Semarang, Lampung &amp; Palembang</div>
+                        <div class="text-xs font-bold text-[#0F172A]">{{ $javaProvinceCount }} Provinsi Se-Pulau Jawa</div>
+                        <div class="text-[11px] text-[#475569] mt-0.5">{{ $javaCityCount }} Kota/Kab aktif (Ujung Kulon – Alas Purwo)</div>
                     </div>
                     <div class="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
-                        <div class="text-xs font-bold text-[#0F172A]">Jaringan Se-Pulau Jawa</div>
-                        <div class="text-[11px] text-[#475569] mt-0.5">Operasional resmi PT Jawa Jaya Group</div>
+                        <div class="text-xs font-bold text-[#0F172A]">Cabang Lampung &amp; Palembang</div>
+                        <div class="text-[11px] text-[#475569] mt-0.5">{{ $lampungCityCount }} wilayah Lampung &amp; {{ $sumselCityCount }} wilayah Palembang Raya</div>
                     </div>
                     <div class="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
-                        <div class="text-xs font-bold text-[#0F172A]">Garansi Pengerjaan</div>
-                        <div class="text-[11px] text-[#475569] mt-0.5">30 hari pelancaran saluran &amp; bebas kimia</div>
+                        <div class="text-xs font-bold text-[#0F172A]">Teknisi Standby 24 Jam</div>
+                        <div class="text-[11px] text-[#475569] mt-0.5">Garansi pelancaran 30 hari &amp; bebas soda api</div>
                     </div>
                 </div>
             </div>
@@ -275,7 +278,7 @@ $homeSchema = [
 {{-- ========================================================================= --}}
 {{-- 4. AREA JANGKAUAN LAYANAN (CABANG HARIAN & JARINGAN PULAU JAWA) --}}
 {{-- ========================================================================= --}}
-@include('sections.home.areas', ['serviceAreas' => $serviceAreas, 'cities' => $cities ?? null])
+@include('sections.home.areas', ['serviceAreas' => $serviceAreas, 'cities' => $cities ?? null, 'areaProvinces' => $areaProvinces ?? null])
 
 {{-- ========================================================================= --}}
 {{-- 5. MITRA & KLIEN B2B --}}

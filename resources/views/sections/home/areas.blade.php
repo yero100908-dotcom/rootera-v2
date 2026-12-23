@@ -1,86 +1,89 @@
 <section id="area-jangkauan" aria-labelledby="area-heading" class="bg-[#F8FAFC] text-[#0F172A] py-12 sm:py-16 lg:py-20 border-b border-[#E2E8F0]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {{-- SECTION HEADER --}}
-        <div class="max-w-3xl mx-auto text-center mb-8 sm:mb-12">
-            <span class="inline-block px-3 py-1 rounded-md bg-white border border-[#E2E8F0] text-[#059669] text-[11px] font-bold uppercase tracking-wider mb-3">
-                Jangkauan Wilayah Operasional
-            </span>
-            <h2 id="area-heading" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A] leading-tight tracking-tight mb-3">
-                Cabang Siaga Harian &amp; Jaringan PT Jawa Jaya Group
-            </h2>
-            <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
-                Armada teknisi kami siap merespon cepat di 4 pusat cabang siaga harian, serta didukung jaringan operasional <strong class="text-[#0F172A] font-semibold">PT Jawa Jaya Group</strong> untuk layanan terjadwal &amp; kontrak B2B di seluruh <strong class="text-[#0F172A] font-semibold">Pulau Jawa</strong>.
-            </p>
-        </div>
-
         @php
-            $coverageHubs = [
-                [
-                    'province'    => 'Jabodetabek',
-                    'cities'      => 'Jakarta, Bogor, Depok, Tangerang, BSD & Bekasi',
-                    'status'      => 'Siaga Harian 24 Jam',
-                    'image'       => asset('assets/wilayah/jakarta/jasa-saluran-pipa-mampet-jakarta-indonesia-city-jakarta-rootera-plumbing-6.webp'),
-                    'highlights'  => ['Jakarta Selatan & Timur', 'Jakarta Barat, Pusat & Utara', 'Bogor & Depok', 'Tangerang & Bekasi'],
-                    'service'     => 'Unit teknisi standby 24 jam untuk hunian perumahan, restoran, perkantoran, apartemen, dan kawasan industri.',
-                    'slug'        => 'jakarta-selatan',
-                    'cta'         => 'Area Jabodetabek'
+            $mediaService = app(\App\Services\MediaService::class);
+            $javaSlugs = ['dki-jakarta', 'banten', 'jawa-barat', 'jawa-tengah', 'di-yogyakarta', 'jawa-timur'];
+            $provincesList = isset($areaProvinces) ? $areaProvinces : collect();
+            $javaProvincesCount = $provincesList->whereIn('slug', $javaSlugs)->count();
+            $javaCitiesCount = $provincesList->whereIn('slug', $javaSlugs)->sum('cities_count');
+            $lampungCitiesCount = (int) optional($provincesList->firstWhere('slug', 'lampung'))->cities_count;
+            $sumselCitiesCount = (int) optional($provincesList->firstWhere('slug', 'sumatera-selatan'))->cities_count;
+            $totalAllProvinces = $provincesList->count();
+            $totalAllCities = $provincesList->sum('cities_count');
+
+            $provinceMeta = [
+                'dki-jakarta' => [
+                    'badge' => 'Pulau Jawa · Pusat Operasional',
+                    'corridor' => 'Jakarta Pusat, Selatan, Timur, Barat, Utara & Kep. Seribu',
+                    'highlights' => ['Kantor Pusat Cijantung (Jaktim)', 'SCBD, Kemang, Kelapa Gading', 'Kepulauan Seribu terjadwal'],
                 ],
-                [
-                    'province'    => 'Semarang – Demak (Jateng)',
-                    'cities'      => 'Kota Semarang, Demak & Sekitarnya',
-                    'status'      => 'Cabang Jawa Tengah',
-                    'image'       => asset('assets/wilayah/jawa-tengah/jasa-saluran-pipa-mampet-kota-lama-semarang-jawa-tengah-rootera-plumbing-16.webp'),
-                    'highlights'  => ['Semarang Tengah & Selatan', 'Tembalang & Banyumanik', 'Semarang Barat & Pedurungan', 'Demak'],
-                    'service'     => 'Pelancaran pipa mampet, grease trap restoran, hotel, dan saluran drainase pabrik di wilayah Semarang–Demak.',
-                    'slug'        => 'semarang',
-                    'cta'         => 'Area Semarang'
+                'banten' => [
+                    'badge' => 'Pulau Jawa · Koridor Ujung Barat',
+                    'corridor' => 'Tangerang Raya, Serang–Cilegon hingga Ujung Kulon',
+                    'highlights' => ['BSD, Bintaro & Tangerang Kota', 'Industri Cilegon & Serang', 'Pandeglang hingga Sumur / Ujung Kulon'],
                 ],
-                [
-                    'province'    => 'Provinsi Lampung (15 Wilayah)',
-                    'cities'      => 'Bandar Lampung, Metro, Lamsel, Pringsewu & 11 Kab.',
-                    'status'      => 'Cabang Aktif Lampung',
-                    'image'       => asset('assets/wilayah/lampung/jasa-saluran-pipa-mampet-menara-siger-lampung-selatan-lampung-rootera-plumbing-6.webp'),
-                    'highlights'  => ['Bandar Lampung', 'Kota Metro', 'Lampung Selatan & Pesawaran', 'Pringsewu & Lamteng'],
-                    'service'     => 'Layanan resmi di 2 kota dan 13 kabupaten se-Provinsi Lampung khusus perbaikan & pelancaran pipa mampet tanpa bongkar.',
-                    'slug'        => 'lampung',
-                    'url'         => route('area.region', 'lampung'),
-                    'cta'         => 'Area Lampung'
+                'jawa-barat' => [
+                    'badge' => 'Pulau Jawa · Cakupan Penuh',
+                    'corridor' => 'Bekasi, Depok, Bogor, Bandung Raya hingga Pangandaran',
+                    'highlights' => ['Cabang Kota Bandung', 'Bekasi, Depok, Bogor & Karawang', 'Cirebon, Garut & Tasikmalaya'],
                 ],
-                [
-                    'province'    => 'Palembang Raya (Sumsel)',
-                    'cities'      => 'Kota Palembang (18 Kec.), Banyuasin & Ogan Ilir',
-                    'status'      => 'Service Hub 24 Jam',
-                    'image'       => asset('assets/wilayah/sumatera-selatan/jasa-saluran-pipa-mampet-palembang-sumatera-selatan-rootera-plumbing.webp'),
-                    'highlights'  => ['Palembang (18 Kecamatan)', 'Talang Kelapa & Banyuasin', 'Jakabaring & Sukarami', 'Indralaya (Ogan Ilir)'],
-                    'service'     => 'Layanan panggilan darurat pelancaran saluran & drainase pipa mampet tanpa bongkar untuk Palembang, Banyuasin, dan Ogan Ilir.',
-                    'slug'        => 'palembang',
-                    'url'         => route('area.region', 'sumatera-selatan'),
-                    'cta'         => 'Area Palembang'
+                'jawa-tengah' => [
+                    'badge' => 'Pulau Jawa · Cakupan Penuh',
+                    'corridor' => 'Semarang–Demak, Solo Raya, Pantura hingga Cilacap',
+                    'highlights' => ['Cabang Semarang & Tegal', 'Surakarta, Kudus & Magelang', 'Purwokerto, Kebumen & Cilacap'],
+                ],
+                'di-yogyakarta' => [
+                    'badge' => 'Pulau Jawa · Cakupan Penuh',
+                    'corridor' => 'Kota Yogyakarta, Sleman, Bantul, Kulon Progo & Gunungkidul',
+                    'highlights' => ['Cabang Kota Yogyakarta', 'Kafe & Kos Sleman–Bantul', 'Koridor YIA & Karst Gunungkidul'],
+                ],
+                'jawa-timur' => [
+                    'badge' => 'Pulau Jawa · Koridor Ujung Timur',
+                    'corridor' => 'Surabaya, Malang Raya, Madura hingga Banyuwangi (Alas Purwo)',
+                    'highlights' => ['Cabang Surabaya & Sidoarjo', 'Malang, Batu, Kediri & Jember', 'Banyuwangi hingga Tegaldlimo (Alas Purwo)'],
+                ],
+                'lampung' => [
+                    'badge' => 'Sumatera · Cabang Aktif',
+                    'corridor' => 'Bandar Lampung, Metro hingga Pesisir Barat',
+                    'highlights' => ['2 Kota & 13 Kabupaten lengkap', 'Bandar Lampung & Metro', 'Lampung Selatan, Pringsewu, Lamteng'],
+                ],
+                'sumatera-selatan' => [
+                    'badge' => 'Sumatera · Service Area Hub',
+                    'corridor' => 'Kota Palembang (18 Kec.), Banyuasin & Ogan Ilir',
+                    'highlights' => ['Palembang (18 Kecamatan)', 'Talang Kelapa & Banyuasin', 'Indralaya (Ogan Ilir)'],
                 ],
             ];
         @endphp
 
-        {{-- TIER 1 SUBHEADING --}}
-        <div class="flex items-center justify-between gap-4 mb-4">
-            <div>
-                <h3 class="text-sm sm:text-base font-extrabold text-[#0F172A]">1. Cabang &amp; Tim Siaga Harian (Quick Response)</h3>
-                <p class="text-xs text-[#475569]">Teknisi siaga langsung di wilayah cabang operasional aktif:</p>
-            </div>
+        {{-- SECTION HEADER --}}
+        <div class="max-w-3xl mx-auto text-center mb-8 sm:mb-12">
+            <span class="inline-block px-3 py-1 rounded-md bg-white border border-[#E2E8F0] text-[#059669] text-[11px] font-bold uppercase tracking-wider mb-3">
+                Jangkauan Wilayah Operasional Resmi
+            </span>
+            <h2 id="area-heading" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A] leading-tight tracking-tight mb-3">
+                {{ $totalAllProvinces }} Provinsi &amp; {{ $totalAllCities }} Kota/Kabupaten Aktif
+            </h2>
+            <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+                Cabang aktif dan teknisi standby 24 jam di bawah operasional <strong class="text-[#0F172A] font-semibold">PT Jawa Jaya Group</strong> mencakup <strong class="text-[#0F172A] font-semibold">seluruh Pulau Jawa ({{ $javaProvincesCount }} Provinsi, {{ $javaCitiesCount }} Kota/Kabupaten dari Ujung Kulon hingga Banyuwangi)</strong>, <strong class="text-[#0F172A] font-semibold">{{ $lampungCitiesCount }} wilayah Provinsi Lampung</strong>, dan <strong class="text-[#0F172A] font-semibold">Palembang Raya ({{ $sumselCitiesCount }} wilayah)</strong>.
+            </p>
         </div>
 
-        {{-- TIER 1 CARDS: GRID ON DESKTOP/TABLET, HORIZONTAL SNAP ON MOBILE --}}
-        <div id="areas-slider-container"
-             class="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar touch-pan-x touch-pan-y pb-3 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0"
-             style="touch-action: pan-x pan-y; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;">
-
-            @foreach($coverageHubs as $hub)
-            <div class="w-[82vw] min-w-[82vw] sm:min-w-0 max-w-[330px] sm:max-w-none sm:w-auto shrink-0 snap-center sm:snap-align-none flex flex-col">
+        {{-- 8 PROVINCE HUB CARDS GRID --}}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            @foreach($provincesList as $prov)
+                @php
+                    $meta = $provinceMeta[$prov->slug] ?? [
+                        'badge' => 'Cabang Aktif 24 Jam',
+                        'corridor' => $prov->cities_count . ' Kota & Kabupaten Aktif',
+                        'highlights' => $prov->cities->take(3)->pluck('name')->all(),
+                    ];
+                    $provImg = $mediaService->getRegionalImage($prov->slug, $prov->slug, 1);
+                @endphp
                 <div class="bg-white border border-[#E2E8F0] hover:border-slate-300 rounded-xl overflow-hidden flex flex-col h-full transition-colors">
-
-                    <div class="relative overflow-hidden h-40 sm:h-44 bg-slate-100">
-                        <img src="{{ $hub['image'] }}"
-                             alt="Jasa Saluran Pipa Mampet {{ $hub['province'] }} Rootera Plumbing"
+                    <div class="relative overflow-hidden h-36 bg-slate-100">
+                        <img src="{{ $provImg }}"
+                             alt="Jasa Saluran Pipa Mampet Provinsi {{ $prov->name }} — Rootera Plumbing"
                              width="600"
                              height="400"
                              class="w-full h-full object-cover"
@@ -89,20 +92,23 @@
                     </div>
 
                     <div class="p-4 sm:p-5 flex flex-col flex-grow">
-                        <div class="mb-2">
+                        <div class="mb-2.5">
                             <span class="inline-block px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[#059669] text-[10px] font-bold uppercase tracking-wide mb-1.5">
-                                {{ $hub['status'] }}
+                                {{ $meta['badge'] }}
                             </span>
-                            <h4 class="text-base font-extrabold text-[#0F172A] leading-snug">
-                                {{ $hub['province'] }}
-                            </h4>
-                            <p class="text-[11px] font-medium text-[#475569] mt-0.5">
-                                {{ $hub['cities'] }}
+                            <h3 class="text-base font-extrabold text-[#0F172A] leading-snug flex items-center justify-between gap-2">
+                                <span>{{ $prov->name }}</span>
+                                <span class="text-xs font-bold text-[#0F172A] bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-0.5 rounded shrink-0">
+                                    {{ $prov->cities_count }} Wilayah
+                                </span>
+                            </h3>
+                            <p class="text-[11px] font-medium text-[#475569] mt-1 leading-snug">
+                                {{ $meta['corridor'] }}
                             </p>
                         </div>
 
-                        <ul class="space-y-1 text-xs text-[#475569] mb-4 mt-2">
-                            @foreach($hub['highlights'] as $chip)
+                        <ul class="space-y-1 text-xs text-[#475569] mb-4 mt-1">
+                            @foreach($meta['highlights'] as $chip)
                                 <li class="flex items-center gap-1.5">
                                     <span class="w-1 h-1 rounded-full bg-[#059669] shrink-0" aria-hidden="true"></span>
                                     <span class="truncate">{{ $chip }}</span>
@@ -110,69 +116,45 @@
                             @endforeach
                         </ul>
 
-                        <p class="text-xs text-[#475569] leading-relaxed mb-4">
-                            {{ $hub['service'] }}
-                        </p>
-
                         <div class="mt-auto pt-3 border-t border-[#E2E8F0] flex items-center gap-2">
-                            <a href="{{ $hub['url'] ?? url('/jasa-saluran-mampet/' . $hub['slug']) }}"
+                            <a href="{{ route('area.region', $prov->slug) }}"
                                class="flex-1 bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] text-[#0F172A] text-xs font-bold py-2 px-3 rounded-lg inline-flex items-center justify-center gap-1 transition-colors min-h-[38px]">
-                                <span>{{ $hub['cta'] }}</span>
+                                <span>Lihat {{ $prov->cities_count }} Kota/Kab</span>
                                 <span>&rarr;</span>
                             </a>
 
-                            <a href="https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text={{ urlencode('Halo Rootera Plumbing, saya butuh panggil teknisi untuk wilayah ' . $hub['province']) }}"
+                            <a href="https://wa.me/{{ config('rootera.whatsapp_number', '6281385404000') }}?text={{ urlencode('Halo Rootera Plumbing, saya butuh panggil teknisi untuk wilayah Provinsi ' . $prov->name) }}"
                                target="_blank"
                                rel="noopener noreferrer"
                                class="bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold py-2 px-3 rounded-lg inline-flex items-center justify-center gap-1 transition-colors min-h-[38px]"
-                               title="Panggil Teknisi WA {{ $hub['province'] }}">
+                               title="Panggil Teknisi WA {{ $prov->name }}">
                                 <span>WA</span>
                             </a>
                         </div>
                     </div>
-
                 </div>
-            </div>
-            @endforeach
-
-        </div>
-
-        {{-- Mobile Carousel Dots --}}
-        <div id="areas-dots-container" class="flex justify-center items-center gap-1.5 sm:hidden mt-3 mb-2">
-            @foreach($coverageHubs as $idx => $h)
-                <button type="button"
-                        onclick="scrollToSliderItem('areas-slider-container', {{ $idx }})"
-                        aria-label="Geser ke wilayah {{ $idx + 1 }}"
-                        class="transition-all duration-300 rounded-full h-1.5 {{ $idx === 0 ? 'w-5 bg-[#059669]' : 'w-1.5 bg-slate-300' }}">
-                </button>
             @endforeach
         </div>
 
-        {{-- TIER 2: JARINGAN OPERASIONAL PT JAWA JAYA GROUP (SELURUH PULAU JAWA) --}}
+        {{-- DIRECTORY & B2B SUMMARY BAR --}}
         <div class="mt-8 bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-6">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div class="space-y-2 max-w-2xl">
+                <div class="space-y-1.5 max-w-2xl">
                     <span class="inline-block px-2.5 py-0.5 rounded bg-[#0F172A] text-white text-[10px] font-bold uppercase tracking-wider">
-                        Operasional PT Jawa Jaya Group
+                        Direktori Terpadu PT Jawa Jaya Group
                     </span>
                     <h3 class="text-base sm:text-lg font-extrabold text-[#0F172A]">
-                        2. Jaringan Proyek &amp; Layanan Regional Seluruh Pulau Jawa
+                        Cari Kecamatan atau Kota Spesifik di {{ $totalAllCities }} Wilayah Aktif
                     </h3>
                     <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                        Selain cabang siaga harian, <strong class="text-[#0F172A]">PT Jawa Jaya Group</strong> melayani pengerjaan terjadwal, proyek komersial, restoran jaringan, pabrik, dan kontrak maintenance B2B di seluruh koridor Pulau Jawa.
+                        Seluruh jaringan cabang lokal kami dari ujung barat Banten (Ujung Kulon), Jabodetabek, Jawa Barat, Jawa Tengah, D.I. Yogyakarta, ujung timur Jawa Timur (Alas Purwo, Banyuwangi), Lampung, hingga Palembang siap melayani hunian dan kontrak B2B.
                     </p>
-                    <div class="flex flex-wrap gap-2 pt-1 text-xs">
-                        <a href="{{ url('/jasa-saluran-mampet/bandung') }}" class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] hover:border-[#059669] hover:text-[#059669] font-medium transition-colors">Jawa Barat (Bandung, Cirebon, Karawang)</a>
-                        <a href="{{ url('/jasa-saluran-mampet/semarang') }}" class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] hover:border-[#059669] hover:text-[#059669] font-medium transition-colors">Jawa Tengah (Semarang, Solo)</a>
-                        <a href="{{ url('/jasa-saluran-mampet/yogyakarta') }}" class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] hover:border-[#059669] hover:text-[#059669] font-medium transition-colors">D.I. Yogyakarta &amp; Sleman</a>
-                        <a href="{{ url('/jasa-saluran-mampet/surabaya') }}" class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] hover:border-[#059669] hover:text-[#059669] font-medium transition-colors">Jawa Timur (Surabaya, Sidoarjo, Malang)</a>
-                    </div>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3 shrink-0">
                     <a href="{{ route('area-layanan') }}"
                        class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm rounded-lg transition-colors">
-                        <span>Direktori Seluruh Wilayah &rarr;</span>
+                        <span>Lihat Semua {{ $totalAllCities }} Kota &amp; Kabupaten &rarr;</span>
                     </a>
                     <a href="{{ route('b2b.index') }}"
                        class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] text-[#0F172A] font-semibold text-xs sm:text-sm rounded-lg transition-colors">

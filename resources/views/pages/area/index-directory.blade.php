@@ -2,6 +2,7 @@
 
 @section('schema-markup')
 <?php
+$totalCitiesSchema = $provinces->sum(fn($p) => $p->cities->count());
 $directorySchema = [
   "@context" => "https://schema.org",
   "@graph" => [
@@ -24,12 +25,12 @@ $directorySchema = [
     ],
     [
       "@type" => "CollectionPage",
-      "name" => "Pusat Wilayah Operasional Jasa Saluran Pipa Mampet - Rootera Plumbing",
-      "description" => "Direktori resmi wilayah operasional pelancaran pipa mampet di Jabodetabek, Semarang, seluruh Provinsi Lampung (15 Kota & Kabupaten), dan Palembang Raya (Sumatera Selatan).",
+      "name" => "Direktori Wilayah Operasional Jasa Saluran Pipa Mampet — Rootera Plumbing",
+      "description" => "Direktori resmi {$provinces->count()} provinsi dan {$totalCitiesSchema} kota/kabupaten operasional Rootera Plumbing (PT Jawa Jaya Group) di seluruh Pulau Jawa (Ujung Kulon hingga Banyuwangi), Lampung, dan Palembang Raya.",
       "url" => route('area-layanan'),
       "provider" => [
         "@type" => "Plumber",
-        "name" => "Rootera Plumbing (J&J Group)",
+        "name" => "Rootera Plumbing (PT Jawa Jaya Group)",
         "telephone" => config('rootera.telephone', '+6281385404000'),
         "url" => url('/')
       ]
@@ -38,489 +39,357 @@ $directorySchema = [
 ];
 ?>
 <script type="application/ld+json">
-{!! json_encode($directorySchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+{!! json_encode($directorySchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
 </script>
 @endsection
 
 @section('content')
-<div class="w-full overflow-x-hidden bg-slate-50 font-['Plus_Jakarta_Sans',sans-serif]">
+<?php
+    $mediaService = app(\App\Services\MediaService::class);
+    $waNumber = config('rootera.whatsapp_number', '6281385404000');
+    $displayPhone = config('rootera.display_phone', '0813-8540-4000');
+    $totalProvincesCount = $provinces->count();
+    $totalCitiesCount = $provinces->sum(fn($p) => $p->cities->count());
+    $totalDistrictsCount = $provinces->sum(fn($p) => $p->cities->sum(fn($c) => $c->districts->count()));
+    $totalIndexableDistrictsCount = $provinces->sum(fn($p) => $p->cities->sum(fn($c) => $c->districts->where('is_indexable', true)->count()));
 
-    {{-- 1. HERO SECTION --}}
-    <section class="bg-white text-slate-900 pt-24 pb-12 sm:pt-28 sm:pb-16 border-b border-slate-200" aria-labelledby="hero-title">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    $provinceIndexPayload = $provinces->map(function ($prov) {
+        return [
+            'slug' => $prov->slug,
+            'name' => $prov->name,
+            'cities' => $prov->cities->map(function ($c) use ($prov) {
+                return [
+                    'slug' => $c->slug,
+                    'haystack' => strtolower(trim($c->name . ' ' . $c->full_name . ' ' . $prov->name . ' ' . $c->districts->pluck('name')->implode(' '))),
+                ];
+            })->values()->all(),
+        ];
+    })->values()->all();
+?>
 
-            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wider mb-4">
-                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-                <span>Master Hub Direktori Wilayah &amp; Kecamatan Operasional</span>
-            </span>
+<div class="w-full overflow-x-hidden bg-[#F8FAFC] text-[#0F172A]"
+     x-data='{
+        search: "",
+        activeTab: "all",
+        provincesMeta: @json($provinceIndexPayload),
+        norm(v) { return (v || "").toString().toLowerCase().trim(); },
+        matchesCity(provSlug, haystack) {
+            if (this.activeTab !== "all" && this.activeTab !== provSlug) return false;
+            const q = this.norm(this.search);
+            if (!q) return true;
+            return haystack.includes(q);
+        },
+        matchesProvince(provSlug) {
+            if (this.activeTab !== "all" && this.activeTab !== provSlug) return false;
+            const q = this.norm(this.search);
+            if (!q) return true;
+            const prov = this.provincesMeta.find(p => p.slug === provSlug);
+            if (!prov) return false;
+            return prov.cities.some(c => c.haystack.includes(q));
+        },
+        visibleCitiesInProvince(provSlug) {
+            if (this.activeTab !== "all" && this.activeTab !== provSlug) return 0;
+            const q = this.norm(this.search);
+            const prov = this.provincesMeta.find(p => p.slug === provSlug);
+            if (!prov) return 0;
+            if (!q) return prov.cities.length;
+            return prov.cities.filter(c => c.haystack.includes(q)).length;
+        },
+        get visibleCityCount() {
+            const q = this.norm(this.search);
+            let total = 0;
+            for (const p of this.provincesMeta) {
+                if (this.activeTab !== "all" && this.activeTab !== p.slug) continue;
+                if (!q) {
+                    total += p.cities.length;
+                } else {
+                    total += p.cities.filter(c => c.haystack.includes(q)).length;
+                }
+            }
+            return total;
+        },
+        resetFilters() {
+            this.search = "";
+            this.activeTab = "all";
+        }
+     }'>
 
-            <h1 id="hero-title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-snug tracking-tight mb-3 font-['Plus_Jakarta_Sans',sans-serif]">
-                Pusat Wilayah Operasional Jasa Saluran Pipa Mampet &mdash; Rootera Plumbing
-            </h1>
-
-            <p class="text-xs sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 font-normal">
-                Temukan teknisi ahli pelancaran pipa mampet terdekat di kota dan kecamatan Anda di bawah operasional PT Jawa Jaya Group. Penanganan rotary spiral &amp; hydro-jetting tanpa bongkar (bukan sedot WC).
-            </p>
-
-            <div class="max-w-xl mx-auto relative px-1">
-                <div class="flex items-center bg-white rounded-xl p-1.5 sm:p-2 border border-slate-300 focus-within:border-emerald-600 transition-colors">
-                    <span class="pl-3 pr-2 text-slate-400 shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    </span>
-                    <input type="text"
-                           id="directorySearchInput"
-                           onkeyup="filterDirectory()"
-                           placeholder="Cari nama kota atau kecamatan Anda..."
-                           class="w-full py-2.5 sm:py-3 pr-4 bg-white text-slate-900 placeholder:text-slate-500 text-xs sm:text-sm font-semibold outline-none rounded-xl">
-                </div>
-                <div id="searchCounter" class="mt-2 text-xs sm:text-sm text-emerald-700 font-semibold min-h-[20px]"></div>
-            </div>
-
-        </div>
-    </section>
-
-    {{-- 2. SILO DIRECTORY GRID SECTION --}}
-    <?php
-      $mediaService = app(\App\Services\MediaService::class);
-
-      // Extract all active cities across active provinces
-      $allCities = $provinces->flatMap(function($prov) {
-          return $prov->cities;
-      });
-
-      $jabodetabekSlugs = [
-          'jakarta-selatan', 'jakarta-timur', 'jakarta-barat', 'jakarta-pusat', 'jakarta-utara',
-          'bogor', 'kabupaten-bogor', 'depok', 'tangerang', 'tangerang-selatan', 'kabupaten-tangerang',
-          'bekasi', 'kabupaten-bekasi'
-      ];
-
-      $jabodetabekCities = $allCities->filter(fn($c) => in_array($c->slug, $jabodetabekSlugs))->values();
-      $semarangCity = $allCities->firstWhere('slug', 'semarang');
-      $lampungCities = $allCities->filter(fn($c) => $c->province && $c->province->slug === 'lampung')->values();
-      $lampungSlugs = $lampungCities->pluck('slug')->all();
-      $sumselCities = $allCities->filter(fn($c) => $c->province && $c->province->slug === 'sumatera-selatan')->values();
-      $sumselSlugs = $sumselCities->pluck('slug')->all();
-      $otherCities = $allCities->reject(fn($c) => in_array($c->slug, $jabodetabekSlugs) || $c->slug === 'semarang' || in_array($c->slug, $lampungSlugs) || in_array($c->slug, $sumselSlugs))->values();
-    ?>
-    <section class="py-10 sm:py-16 bg-slate-50 relative" aria-labelledby="network-heading">
+    {{-- 1. HERO & INSTANT SEARCH SECTION --}}
+    <section class="bg-white text-[#0F172A] pt-10 pb-10 sm:pt-14 sm:pb-12 border-b border-[#E2E8F0]" aria-labelledby="hero-title">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">4 Master Hub Siaga Harian &amp; Jaringan Pulau Jawa</span>
-                <h2 id="network-heading" class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1 font-['Plus_Jakarta_Sans',sans-serif]">
-                    Jaringan Cabang &amp; Teknisi Terdekat
-                </h2>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    Pilih kota atau kecamatan Anda di 4 Master Hub Siaga Harian kami. Untuk proyek komersial &amp; panggilan terjadwal, PT Jawa Jaya Group juga melayani seluruh wilayah Pulau Jawa.
+
+            {{-- Breadcrumb --}}
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs mb-6">
+                <a href="{{ url('/') }}" class="text-slate-600 hover:text-slate-900 font-medium transition-colors">Beranda</a>
+                <span class="text-slate-400" aria-hidden="true">/</span>
+                <span class="text-slate-900 font-semibold">Direktori Wilayah Layanan</span>
+            </nav>
+
+            <div class="max-w-4xl">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] text-xs font-bold uppercase tracking-wider mb-4">
+                    <span class="w-2 h-2 rounded-full bg-[#059669]" aria-hidden="true"></span>
+                    <span>Direktori Nasional PT Jawa Jaya Group · Pulau Jawa, Lampung &amp; Palembang</span>
+                </span>
+
+                <h1 id="hero-title" class="text-2xl sm:text-4xl font-extrabold text-[#0F172A] leading-tight tracking-tight mb-3">
+                    Direktori Wilayah Jasa Saluran Pipa Mampet {{ $totalCitiesCount }} Kota &amp; Kabupaten
+                </h1>
+
+                <p class="text-sm sm:text-base text-[#475569] max-w-3xl leading-relaxed mb-6">
+                    Jaringan teknisi standby 24 jam mencakup seluruh <strong class="text-[#0F172A]">Pulau Jawa</strong> (dari koridor Ujung Kulon, Banten hingga Alas Purwo, Banyuwangi), seluruh <strong class="text-[#0F172A]">Provinsi Lampung</strong>, dan <strong class="text-[#0F172A]">Palembang Raya</strong>. Pelancaran pipa mekanis tanpa bongkar lantai (bukan sedot WC).
                 </p>
             </div>
 
-            <div class="space-y-8 sm:space-y-12">
-
-                {{-- HUB 1: METROPOLITAN JABODETABEK --}}
-                @if($jabodetabekCities->isNotEmpty())
-                <?php
-                    $jktHeroImg = asset('assets/wilayah/jakarta/jasa-saluran-pipa-mampet-jakarta-indonesia-city-jakarta-rootera-plumbing-6.webp');
-                ?>
-                <div class="province-card-block bg-white rounded-xl border border-slate-200 overflow-hidden">
-
-                    <div class="relative min-h-[140px] sm:min-h-[160px] bg-slate-900 overflow-hidden p-4 sm:p-6 flex flex-col justify-center">
-                        <img src="{{ $jktHeroImg }}" alt="Jasa Saluran Pipa Mampet Metropolitan Jabodetabek - Rootera Plumbing" class="absolute inset-0 w-full h-full object-cover opacity-25" width="1200" height="400" loading="lazy" decoding="async">
-                        <div class="relative z-10 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full">
-                            <div class="space-y-1 max-w-xl">
-                                <span class="inline-flex items-center gap-1 bg-slate-800 border border-slate-700 text-emerald-400 text-[10px] sm:text-xs font-bold px-3 py-0.5 rounded-full uppercase">
-                                    Master Hub 1: Metropolitan Jabodetabek
-                                </span>
-                                <h3 class="text-lg sm:text-2xl font-bold text-white leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
-                                    Jasa Saluran Pipa Mampet Jabodetabek
-                                </h3>
-                                <p class="text-xs sm:text-sm text-slate-300 font-medium">
-                                    {{ $jabodetabekCities->count() }} Kota &amp; Kabupaten Tercover SLA Respon Standby 24 Jam
-                                </p>
-                            </div>
-
-                            <div class="mt-1 sm:mt-0 shrink-0">
-                                <a href="{{ route('area.city', 'jakarta-selatan') }}" class="w-full sm:w-auto min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors">
-                                    <span>Pusat Jabodetabek</span>
-                                    <span>&rarr;</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 bg-slate-50/50">
-                        @foreach($jabodetabekCities as $cIdx => $city)
-                        <?php
-                            $provSlug = $city->province ? $city->province->slug : 'jakarta';
-                            $cityThumbImg = $mediaService->getRegionalImage($provSlug, $city->slug, $cIdx + 1);
-                        ?>
-                        <div class="city-search-item bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-emerald-600 transition-colors flex flex-col justify-between"
-                             data-city-name="{{ strtolower($city->name . ' ' . $city->full_name) }}"
-                             data-districts="{{ strtolower($city->districts->pluck('name')->implode(' ')) }}">
-
-                            <div class="relative h-36 sm:h-40 bg-slate-900 overflow-hidden">
-                                <img src="{{ $cityThumbImg }}" alt="Jasa Saluran Pipa Mampet {{ $city->full_name }} - Rootera Plumbing" class="w-full h-full object-cover" width="400" height="240" loading="lazy" decoding="async">
-                                <div class="absolute inset-0 bg-slate-950/60"></div>
-
-                                <span class="absolute top-2.5 right-2.5 bg-slate-900/90 text-emerald-400 border border-slate-700 text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full">
-                                    {{ $city->estimated_arrival ?? '25-40 Mnt' }}
-                                </span>
-
-                                <div class="absolute bottom-2.5 left-3 right-3 text-white text-sm sm:text-base font-bold truncate">
-                                    {{ $city->full_name }}
-                                </div>
-                            </div>
-
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <p class="text-xs text-slate-600 leading-relaxed">
-                                    Disiagakan di <strong class="text-slate-900">{{ $city->districts->count() }} Kecamatan</strong> untuk respon cepat tanpa bongkar pipa.
-                                </p>
-
-                                <details class="group border-t border-slate-100 pt-2.5">
-                                    <summary class="text-xs font-bold text-emerald-700 hover:text-emerald-800 cursor-pointer flex items-center justify-between select-none py-1 min-h-[40px] break-words pr-1">
-                                        <span class="pr-2">Lihat {{ $city->districts->count() }} Kecamatan di {{ $city->name }}</span>
-                                        <span class="group-open:rotate-180 transition-transform text-emerald-700 font-bold text-sm shrink-0">&darr;</span>
-                                    </summary>
-
-                                    <div class="flex flex-wrap gap-1.5 mt-2 pt-2 border-t border-slate-100 max-h-44 overflow-y-auto pr-1">
-                                        @forelse($city->districts as $dist)
-                                            <a href="{{ url('/jasa-saluran-mampet/' . $city->slug . '/' . $dist->slug) }}"
-                                               class="bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-400 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors break-words max-w-full">
-                                                {{ $dist->name }}
-                                            </a>
-                                        @empty
-                                            <span class="text-[11px] text-slate-400 italic">Kecamatan Utama {{ $city->name }}</span>
-                                        @endforelse
-                                    </div>
-                                </details>
-
-                                <a href="{{ route('area.city', $city->slug) }}"
-                                   class="w-full min-h-[44px] bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-lg text-center flex items-center justify-center gap-1.5 transition-colors mt-2">
-                                    <span>Landing Page {{ $city->name }}</span>
-                                    <span>&rarr;</span>
-                                </a>
-                            </div>
-
-                        </div>
-                        @endforeach
-                    </div>
-
+            {{-- Coverage Metrics Strip --}}
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+                <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4">
+                    <div class="text-xs font-semibold text-[#475569]">Cakupan Provinsi</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-0.5">{{ $totalProvincesCount }} Provinsi</div>
+                    <div class="text-[11px] text-[#059669] font-semibold mt-0.5">6 Provinsi Jawa + 2 Sumatera</div>
                 </div>
-                @endif
-
-                {{-- HUB 2: KOTA SEMARANG & SEKITARNYA --}}
-                @if($semarangCity)
-                <?php
-                    $smgHeroImg = asset('assets/wilayah/jawa-tengah/jasa-saluran-pipa-mampet-kota-lama-semarang-jawa-tengah-rootera-plumbing-16.webp');
-                ?>
-                <div class="province-card-block bg-white rounded-xl border border-slate-200 overflow-hidden">
-
-                    <div class="relative min-h-[160px] sm:min-h-[180px] bg-slate-900 overflow-hidden p-5 sm:p-8 flex flex-col justify-center">
-                        <img src="{{ $smgHeroImg }}" alt="Jasa Saluran Pipa Mampet Kota Semarang - Rootera Plumbing" class="absolute inset-0 w-full h-full object-cover opacity-25" width="1200" height="400" loading="lazy" decoding="async">
-
-                        <div class="relative z-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 w-full">
-                            <div class="space-y-1.5 max-w-2xl">
-                                <span class="inline-flex items-center gap-1 bg-slate-800 border border-slate-700 text-emerald-400 text-[10px] sm:text-xs font-bold px-3 py-0.5 rounded-full uppercase">
-                                    Master Hub 2: Semarang &amp; Jawa Tengah
-                                </span>
-                                <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
-                                    Jasa Saluran Pipa Mampet Kota Semarang
-                                </h3>
-                                <p class="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
-                                    Cabang operasional utama Jawa Tengah. Disiagakan di <strong>{{ $semarangCity->districts->count() }} Kecamatan Utama</strong> (Simpang Lima, Tembalang, Banyumanik, Pedurungan, Gajahmungkur, Semarang Barat, &amp; sekitarnya) dengan armada pelancaran rotary spiral &amp; hydro-jetting.
-                                </p>
-                            </div>
-
-                            <div class="mt-2 md:mt-0 shrink-0">
-                                <a href="{{ route('area.city', $semarangCity->slug) }}" class="w-full md:w-auto min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-lg inline-flex items-center justify-center gap-2 transition-colors">
-                                    <span>Halaman Cabang Semarang</span>
-                                    <span>&rarr;</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="city-search-item p-5 sm:p-6 bg-slate-50/50"
-                         data-city-name="{{ strtolower($semarangCity->name . ' ' . $semarangCity->full_name) }}"
-                         data-districts="{{ strtolower($semarangCity->districts->pluck('name')->implode(' ')) }}">
-
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b border-slate-200 pb-3">
-                            <div>
-                                <h4 class="font-bold text-sm sm:text-base text-slate-900">
-                                    Cakupan {{ $semarangCity->districts->count() }} Kecamatan Operasional di {{ $semarangCity->full_name }}
-                                </h4>
-                                <p class="text-xs text-slate-500">Pilih kecamatan untuk estimasi teknisi meluncur 30-90 menit:</p>
-                            </div>
-                            <span class="bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full self-start sm:self-auto">
-                                SLA Respon: {{ $semarangCity->estimated_arrival ?? '30-45 Mnt' }}
-                            </span>
-                        </div>
-
-                        <div class="flex flex-wrap gap-2 max-h-60 overflow-y-auto pr-1">
-                            @forelse($semarangCity->districts as $dist)
-                                <a href="{{ url('/jasa-saluran-mampet/' . $semarangCity->slug . '/' . $dist->slug) }}"
-                                   class="bg-white hover:bg-emerald-50 text-slate-800 hover:text-emerald-700 border border-slate-200 hover:border-emerald-400 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors flex items-center gap-1.5">
-                                    <span>{{ $dist->name }}</span>
-                                </a>
-                            @empty
-                                <span class="text-xs text-slate-400 italic">Seluruh Kecamatan di Kota Semarang</span>
-                            @endforelse
-                        </div>
-
-                        <div class="mt-5 pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-                            <span class="text-xs text-slate-600">
-                                Membutuhkan penanganan instan di kawasan rumah, ruko, restoran, atau industri Semarang?
-                            </span>
-                            <a href="{{ route('area.city', $semarangCity->slug) }}" class="w-full sm:w-auto bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-5 rounded-lg text-center transition-colors">
-                                Selengkapnya Cabang Semarang &rarr;
-                            </a>
-                        </div>
-                    </div>
-
+                <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4">
+                    <div class="text-xs font-semibold text-[#475569]">Kota &amp; Kabupaten Aktif</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-0.5">{{ $totalCitiesCount }} Wilayah</div>
+                    <div class="text-[11px] text-[#475569] mt-0.5">Ujung Kulon hingga Banyuwangi</div>
                 </div>
-                @endif
-
-
-                {{-- HUB 3: SELURUH PROVINSI LAMPUNG (15 KOTA & KABUPATEN) --}}
-                @if($lampungCities->isNotEmpty())
-                <?php
-                    $lampHeroImg = asset('assets/wilayah/lampung/jasa-saluran-pipa-mampet-menara-siger-lampung-selatan-lampung-rootera-plumbing-6.webp');
-                    $totalLampungDistricts = $lampungCities->sum(fn($c) => $c->districts->count());
-                ?>
-                <div class="province-card-block bg-white rounded-xl border border-slate-200 overflow-hidden">
-
-                    <div class="relative min-h-[160px] sm:min-h-[180px] bg-slate-900 overflow-hidden p-5 sm:p-8 flex flex-col justify-center">
-                        <img src="{{ $lampHeroImg }}" alt="Jasa Saluran Pipa Mampet Provinsi Lampung - Rootera Plumbing" class="absolute inset-0 w-full h-full object-cover opacity-25" width="1200" height="400" loading="lazy" decoding="async">
-
-                        <div class="relative z-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 w-full">
-                            <div class="space-y-1.5 max-w-2xl">
-                                <span class="inline-flex items-center gap-1 bg-slate-800 border border-slate-700 text-emerald-400 text-[10px] sm:text-xs font-bold px-3 py-0.5 rounded-full uppercase">
-                                    Master Hub 3: Provinsi Lampung ({{ $lampungCities->count() }} Kota/Kabupaten)
-                                </span>
-                                <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
-                                    Jasa Saluran Pipa Mampet Seluruh Provinsi Lampung
-                                </h3>
-                                <p class="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
-                                    Cabang lokal resmi di seluruh <strong>{{ $lampungCities->count() }} Kota &amp; Kabupaten Lampung</strong> mencakup <strong>{{ $totalLampungDistricts }} Kecamatan Operasional</strong> (Bandar Lampung, Metro, Lampung Selatan, Pesawaran, Pringsewu, Lampung Tengah, Lampung Timur, Tanggamus, Lampung Utara, hingga Pesisir Barat).
-                                </p>
-                            </div>
-
-                            <div class="mt-2 md:mt-0 shrink-0">
-                                <a href="{{ route('area.region', 'lampung') }}" class="w-full md:w-auto min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-lg inline-flex items-center justify-center gap-2 transition-colors">
-                                    <span>Hub Provinsi Lampung</span>
-                                    <span>&rarr;</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 bg-slate-50/50">
-                        @foreach($lampungCities as $city)
-                        <div class="city-search-item bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-emerald-600 transition-colors flex flex-col justify-between"
-                             data-city-name="{{ strtolower($city->name . ' ' . $city->full_name) }}"
-                             data-districts="{{ strtolower($city->districts->pluck('name')->implode(' ')) }}">
-
-                            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div>
-                                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">{{ $city->type }}</span>
-                                        <h4 class="font-bold text-sm sm:text-base text-slate-900 leading-snug">
-                                            {{ $city->full_name }}
-                                        </h4>
-                                    </div>
-                                    <span class="bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0">
-                                        {{ $city->estimated_arrival ?? '25-45 Mnt' }}
-                                    </span>
-                                </div>
-
-                                <p class="text-xs text-slate-500">
-                                    Cabang aktif melayani pelancaran saluran &amp; drainase mampet di {{ $city->districts->count() }} kecamatan prioritas.
-                                </p>
-
-                                <details class="group border-t border-slate-100 pt-2.5">
-                                    <summary class="text-xs font-bold text-emerald-700 hover:text-emerald-800 cursor-pointer flex items-center justify-between select-none py-1 min-h-[40px] break-words pr-1">
-                                        <span class="pr-2">Lihat {{ $city->districts->count() }} Kecamatan di {{ $city->name }}</span>
-                                        <span class="group-open:rotate-180 transition-transform text-emerald-700 font-bold text-sm shrink-0">&darr;</span>
-                                    </summary>
-
-                                    <div class="flex flex-wrap gap-1.5 mt-2 pt-2 border-t border-slate-100 max-h-44 overflow-y-auto pr-1">
-                                        @forelse($city->districts as $dist)
-                                            <a href="{{ url('/jasa-saluran-mampet/' . $city->slug . '/' . $dist->slug) }}"
-                                               class="bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-400 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors break-words max-w-full">
-                                                {{ $dist->name }}
-                                            </a>
-                                        @empty
-                                            <span class="text-[11px] text-slate-400 italic">Kecamatan Utama {{ $city->name }}</span>
-                                        @endforelse
-                                    </div>
-                                </details>
-
-                                <a href="{{ route('area.city', $city->slug) }}"
-                                   class="w-full min-h-[44px] bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-lg text-center flex items-center justify-center gap-1.5 transition-colors mt-2">
-                                    <span>Landing Page {{ $city->name }}</span>
-                                    <span>&rarr;</span>
-                                </a>
-                            </div>
-
-                        </div>
-                        @endforeach
-                    </div>
-
+                <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4">
+                    <div class="text-xs font-semibold text-[#475569]">Kecamatan Prioritas</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-0.5">{{ $totalIndexableDistrictsCount }} Kec.</div>
+                    <div class="text-[11px] text-[#475569] mt-0.5">Dari total {{ $totalDistrictsCount }} titik tercatat</div>
                 </div>
-                @endif
-
-                {{-- HUB 4: PALEMBANG RAYA & PROVINSI SUMATERA SELATAN --}}
-                @if($sumselCities->isNotEmpty())
-                <?php
-                    $sumselHeroImg = asset('assets/wilayah/sumatera-selatan/jasa-saluran-pipa-mampet-palembang-sumatera-selatan-rootera-plumbing.webp');
-                    $totalSumselDistricts = $sumselCities->sum(fn($c) => $c->districts->count());
-                ?>
-                <div class="province-card-block bg-white rounded-xl border border-slate-200 overflow-hidden">
-
-                    <div class="relative min-h-[160px] sm:min-h-[180px] bg-slate-900 overflow-hidden p-5 sm:p-8 flex flex-col justify-center">
-                        <img src="{{ $sumselHeroImg }}" alt="Jasa Saluran Pipa Mampet Palembang & Sumatera Selatan - Rootera Plumbing" class="absolute inset-0 w-full h-full object-cover opacity-25" width="1200" height="400" loading="lazy" decoding="async">
-
-                        <div class="relative z-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 w-full">
-                            <div class="space-y-1.5 max-w-2xl">
-                                <span class="inline-flex items-center gap-1 bg-slate-800 border border-slate-700 text-emerald-400 text-[10px] sm:text-xs font-bold px-3 py-0.5 rounded-full uppercase">
-                                    Master Hub 4: Palembang Raya &amp; Sumatera Selatan
-                                </span>
-                                <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
-                                    Jasa Saluran Pipa Mampet Palembang &amp; Sumatera Selatan
-                                </h3>
-                                <p class="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
-                                    Service Area Hub resmi melayani pelancaran saluran pipa &amp; drainase mampet tanpa bongkar di <strong>{{ $sumselCities->count() }} Wilayah ({{ $totalSumselDistricts }} Kecamatan)</strong>: Kota Palembang (18 Kecamatan), Kab. Banyuasin, &amp; Kab. Ogan Ilir.
-                                </p>
-                            </div>
-
-                            <div class="mt-2 md:mt-0 shrink-0">
-                                <a href="{{ route('area.region', 'sumatera-selatan') }}" class="w-full md:w-auto min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-lg inline-flex items-center justify-center gap-2 transition-colors">
-                                    <span>Hub Sumatera Selatan</span>
-                                    <span>&rarr;</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 bg-slate-50/50">
-                        @foreach($sumselCities as $dirCity)
-                        <div class="city-search-item bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-emerald-600 transition-colors flex flex-col justify-between"
-                             data-city-name="{{ strtolower($dirCity->name . ' ' . $dirCity->full_name) }}"
-                             data-districts="{{ strtolower($dirCity->districts->pluck('name')->implode(' ')) }}">
-
-                            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div>
-                                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">{{ $dirCity->type }}</span>
-                                        <h4 class="font-bold text-sm sm:text-base text-slate-900 leading-snug">
-                                            {{ $dirCity->full_name }}
-                                        </h4>
-                                    </div>
-                                    <span class="bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0">
-                                        {{ $dirCity->estimated_arrival ?? '45-60 Menit' }}
-                                    </span>
-                                </div>
-
-                                <p class="text-xs text-slate-500">
-                                    Service Area Hub 24 jam melayani pelancaran saluran &amp; drainase mampet di {{ $dirCity->districts->count() }} kecamatan prioritas.
-                                </p>
-
-                                <details class="group border-t border-slate-100 pt-2.5">
-                                    <summary class="text-xs font-bold text-emerald-700 hover:text-emerald-800 cursor-pointer flex items-center justify-between select-none py-1 min-h-[40px] break-words pr-1">
-                                        <span class="pr-2">Lihat {{ $dirCity->districts->count() }} Kecamatan di {{ $dirCity->name }}</span>
-                                        <span class="group-open:rotate-180 transition-transform text-emerald-700 font-bold text-sm shrink-0">&darr;</span>
-                                    </summary>
-
-                                    <div class="flex flex-wrap gap-1.5 mt-2 pt-2 border-t border-slate-100 max-h-44 overflow-y-auto pr-1">
-                                        @forelse($dirCity->districts as $dist)
-                                            <a href="{{ url('/jasa-saluran-mampet/' . $dirCity->slug . '/' . $dist->slug) }}"
-                                               class="bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-400 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors break-words max-w-full">
-                                                {{ $dist->name }}
-                                            </a>
-                                        @empty
-                                            <span class="text-[11px] text-slate-400 italic">Kecamatan Utama {{ $dirCity->name }}</span>
-                                        @endforelse
-                                    </div>
-                                </details>
-
-                                <a href="{{ route('area.city', $dirCity->slug) }}"
-                                   class="w-full min-h-[44px] bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-lg text-center flex items-center justify-center gap-1.5 transition-colors mt-2">
-                                    <span>Landing Page {{ $dirCity->name }}</span>
-                                    <span>&rarr;</span>
-                                </a>
-                            </div>
-
-                        </div>
-                        @endforeach
-                    </div>
-
+                <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4">
+                    <div class="text-xs font-semibold text-[#475569]">Armada &amp; Hotline Pusat</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-[#059669] mt-0.5">Siaga 24 Jam</div>
+                    <div class="text-[11px] text-[#475569] mt-0.5">WA Terpusat {{ $displayPhone }}</div>
                 </div>
-                @endif
+            </div>
 
-                {{-- OTHER ACTIVE CITIES (FALLBACK IF ANY) --}}
-                @if($otherCities->isNotEmpty())
-                <div class="province-card-block bg-white rounded-xl border border-slate-200 overflow-hidden">
-                    <div class="p-4 sm:p-6 bg-slate-900 text-white font-bold text-lg">
-                        Area Cabang Lainnya
+            {{-- Search Box + Province Tabs --}}
+            <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                    <div class="relative flex-1">
+                        <label for="directorySearchInput" class="sr-only">Cari kota, kabupaten, kecamatan, atau provinsi</label>
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </span>
+                        <input type="text"
+                               id="directorySearchInput"
+                               x-model="search"
+                               placeholder="Cari nama kota, kabupaten, kecamatan, atau provinsi (mis. Banyuwangi, Sumur, Bekasi, Bandung)..."
+                               class="w-full pl-11 pr-10 py-3 bg-white border border-[#E2E8F0] focus:border-[#059669] rounded-lg text-sm font-medium text-[#0F172A] placeholder:text-slate-400 outline-none transition-colors">
+                        <button type="button"
+                                x-show="search.length > 0"
+                                x-cloak
+                                @click="search = ''"
+                                aria-label="Hapus pencarian"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
                     </div>
-                    <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 bg-slate-50/50">
-                        @foreach($otherCities as $cIdx => $city)
-                        <div class="city-search-item bg-white rounded-xl border border-slate-200 overflow-hidden p-4 flex flex-col justify-between"
-                             data-city-name="{{ strtolower($city->name . ' ' . $city->full_name) }}"
-                             data-districts="{{ strtolower($city->districts->pluck('name')->implode(' ')) }}">
-                            <h4 class="font-bold text-sm text-slate-900 mb-2">{{ $city->full_name }}</h4>
-                            <a href="{{ route('area.city', $city->slug) }}" class="bg-slate-900 hover:bg-emerald-600 text-white text-xs font-bold py-2 px-3 rounded-lg text-center transition-colors">
-                                Landing Page {{ $city->name }} &rarr;
-                            </a>
-                        </div>
-                        @endforeach
+
+                    <div class="text-xs font-semibold text-[#475569] shrink-0 px-1">
+                        Menampilkan <span class="text-[#0F172A] font-extrabold" x-text="visibleCityCount">{{ $totalCitiesCount }}</span> dari {{ $totalCitiesCount }} wilayah
                     </div>
                 </div>
-                @endif
 
+                {{-- Province Filter Tabs --}}
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter wilayah provinsi">
+                    <button type="button"
+                            @click="activeTab = 'all'"
+                            :class="activeTab === 'all' ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-[#475569] border-[#E2E8F0] hover:border-slate-300 hover:text-[#0F172A]'"
+                            class="px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors cursor-pointer">
+                        Semua Wilayah ({{ $totalCitiesCount }})
+                    </button>
+                    @foreach($provinces as $provTab)
+                        <button type="button"
+                                @click="activeTab = '{{ $provTab->slug }}'"
+                                :class="activeTab === '{{ $provTab->slug }}' ? 'bg-[#059669] text-white border-[#059669]' : 'bg-white text-[#475569] border-[#E2E8F0] hover:border-[#059669] hover:text-[#0F172A]'"
+                                class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer">
+                            {{ $provTab->name }} ({{ $provTab->cities->count() }})
+                        </button>
+                    @endforeach
+                </div>
             </div>
 
         </div>
     </section>
 
-    {{-- 3. CATEGORIES DIRECTORY HUB --}}
-    <section class="py-10 sm:py-16 bg-white border-t border-slate-200 overflow-hidden" aria-labelledby="categories-heading">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
-            
+    {{-- 2. ALL 8 PROVINCES SSR DIRECTORY GRID --}}
+    <section class="py-10 sm:py-14 bg-[#F8FAFC]" aria-labelledby="network-heading">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#059669]">Daftar Wilayah Terverifikasi</span>
+                    <h2 id="network-heading" class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight mt-1">
+                        Jaringan Cabang per Provinsi ({{ $totalProvincesCount }} Hub Regional)
+                    </h2>
+                </div>
+                <p class="text-xs text-[#475569] max-w-md">
+                    Klik nama provinsi untuk membuka hub regional, atau buka dropdown kecamatan di tiap kartu kota/kabupaten.
+                </p>
+            </div>
+
+            {{-- Empty State --}}
+            <div x-show="visibleCityCount === 0"
+                 x-cloak
+                 class="bg-white border border-[#E2E8F0] rounded-xl p-8 text-center max-w-2xl mx-auto mb-8">
+                <h3 class="text-lg font-extrabold text-[#0F172A] mb-2">Wilayah Tidak Ditemukan dalam Pencarian</h3>
+                <p class="text-sm text-[#475569] mb-5 leading-relaxed">
+                    Tidak ada kota atau kecamatan yang cocok dengan kata kunci "<span class="font-bold text-[#0F172A]" x-text="search"></span>". Tim CS kami siap mengecek ketersediaan teknisi terdekat untuk lokasi Anda.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button type="button"
+                            @click="resetFilters()"
+                            class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] text-[#0F172A] text-xs font-bold transition-colors cursor-pointer">
+                        Tampilkan Semua {{ $totalCitiesCount }} Wilayah
+                    </button>
+                    <a :href="'https://wa.me/{{ $waNumber }}?text=' + encodeURIComponent('Halo Rootera Plumbing, saya ingin cek ketersediaan teknisi saluran mampet untuk lokasi: ' + (search || 'wilayah saya'))"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold transition-colors">
+                        Konsultasi via WhatsApp ({{ $displayPhone }})
+                    </a>
+                </div>
+            </div>
+
+            {{-- All Province Blocks (SSR Rendered — Never Removed from DOM) --}}
+            <div class="space-y-8">
+                @foreach($provinces as $province)
+                @php
+                    $provTotalDistricts = $province->cities->sum(fn($c) => $c->districts->count());
+                @endphp
+                <div x-show="matchesProvince('{{ $province->slug }}')"
+                     class="bg-white rounded-xl border border-[#E2E8F0] overflow-hidden">
+
+                    {{-- Province Header --}}
+                    <div class="bg-[#0F172A] text-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">
+                                    Hub Provinsi
+                                </span>
+                                <span class="text-xs text-slate-300 font-medium">
+                                    {{ $province->cities->count() }} Kota/Kabupaten &middot; {{ $provTotalDistricts }} Kecamatan Terpetakan
+                                </span>
+                            </div>
+                            <h3 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+                                <a href="{{ route('area.region', $province->slug) }}" class="hover:text-emerald-400 transition-colors">
+                                    Provinsi {{ $province->name }}
+                                </a>
+                            </h3>
+                        </div>
+
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <a href="{{ route('area.region', $province->slug) }}"
+                               class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold transition-colors">
+                                <span>Buka Hub {{ $province->name }}</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    {{-- Cities Grid inside Province --}}
+                    <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-[#F8FAFC]">
+                        @foreach($province->cities as $city)
+                        @php
+                            $cityHaystack = strtolower(trim($city->name . ' ' . $city->full_name . ' ' . $province->name . ' ' . $city->districts->pluck('name')->implode(' ')));
+                            $indexableCount = $city->districts->where('is_indexable', true)->count();
+                            $displayDistricts = $city->districts;
+                        @endphp
+                        <div x-show="matchesCity('{{ $province->slug }}', @js($cityHaystack))"
+                             class="bg-white rounded-xl border border-[#E2E8F0] hover:border-[#059669] p-4 flex flex-col justify-between transition-colors">
+                            <div class="space-y-2.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#059669]">{{ $city->type }}</span>
+                                        <h4 class="text-sm sm:text-base font-extrabold text-[#0F172A] leading-snug truncate" title="{{ $city->full_name }}">
+                                            <a href="{{ route('area.city', $city->slug) }}" class="hover:text-[#059669] transition-colors">
+                                                {{ $city->full_name }}
+                                            </a>
+                                        </h4>
+                                    </div>
+                                    <span class="shrink-0 bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] text-[10px] font-bold px-2 py-0.5 rounded-md">
+                                        {{ $city->estimated_arrival ?? '25-60 Mnt' }}
+                                    </span>
+                                </div>
+
+                                <p class="text-xs text-[#475569] leading-relaxed">
+                                    Melayani {{ $displayDistricts->count() }} kecamatan {{ $indexableCount > 0 ? "({$indexableCount} prioritas)" : '' }} tanpa bongkar lantai.
+                                </p>
+
+                                @if($displayDistricts->isNotEmpty())
+                                <details class="group border-t border-[#E2E8F0] pt-2">
+                                    <summary class="text-xs font-bold text-[#059669] hover:text-[#047857] cursor-pointer flex items-center justify-between select-none py-1">
+                                        <span>Lihat {{ $displayDistricts->count() }} Kecamatan</span>
+                                        <span class="group-open:rotate-180 transition-transform text-xs shrink-0">&darr;</span>
+                                    </summary>
+
+                                    <div class="flex flex-wrap gap-1.5 mt-2 pt-2 border-t border-slate-100 max-h-40 overflow-y-auto pr-1">
+                                        @foreach($displayDistricts as $dist)
+                                            <a href="{{ url('/jasa-saluran-mampet/' . $city->slug . '/' . $dist->slug) }}"
+                                               class="bg-[#F8FAFC] hover:bg-emerald-50 text-[#475569] hover:text-[#059669] border border-[#E2E8F0] hover:border-[#059669] rounded-md px-2 py-1 text-[11px] font-medium transition-colors">
+                                                {{ $dist->name }}
+                                            </a>
+                                        @endforeach
+                                    </div>
+                                </details>
+                                @endif
+                            </div>
+
+                            <a href="{{ route('area.city', $city->slug) }}"
+                               class="mt-3 w-full bg-[#0F172A] hover:bg-[#059669] text-white font-bold text-xs py-2.5 px-3 rounded-lg text-center inline-flex items-center justify-center gap-1.5 transition-colors">
+                                <span>Halaman {{ $city->name }}</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </div>
+                        @endforeach
+                    </div>
+
+                </div>
+                @endforeach
+            </div>
+
+        </div>
+    </section>
+
+    {{-- 3. CATEGORIES & PROPERTY DIRECTORY HUB --}}
+    <section class="py-12 sm:py-16 bg-white border-t border-[#E2E8F0]" aria-labelledby="categories-heading">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
             <div>
-                <div class="mb-4 sm:mb-6">
-                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">KATEGORI PENGERJAAN</span>
-                    <h2 id="categories-heading" class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-0.5 font-['Plus_Jakarta_Sans',sans-serif]">
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#059669]">Kategori Pengerjaan</span>
+                    <h2 id="categories-heading" class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-1">
                         Layanan Spesialis Pipa &amp; Drainase
                     </h2>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     @foreach($services as $srv)
                         <a href="{{ route('layanan.show', $srv->slug) }}"
-                           class="bg-slate-50 hover:bg-emerald-50/40 border border-slate-200 hover:border-emerald-600 rounded-xl p-4 transition-colors text-slate-900 flex items-center gap-3.5 group">
-                            <span class="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-emerald-700">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                           class="bg-[#F8FAFC] hover:bg-emerald-50/40 border border-[#E2E8F0] hover:border-[#059669] rounded-xl p-4 transition-colors text-[#0F172A] flex items-center gap-3.5 group">
+                            <span class="w-10 h-10 rounded-lg bg-white border border-[#E2E8F0] flex items-center justify-center shrink-0 text-[#059669]">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                             </span>
                             <div>
-                                <h3 class="font-bold text-sm sm:text-base text-slate-900 group-hover:text-emerald-700 transition-colors">{{ $srv->name }}</h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Pengerjaan Tanpa Bongkar</p>
+                                <h3 class="font-bold text-sm sm:text-base text-[#0F172A] group-hover:text-[#059669] transition-colors">{{ $srv->name }}</h3>
+                                <p class="text-xs text-[#475569] mt-0.5">Pengerjaan Mekanis Tanpa Bongkar</p>
                             </div>
                         </a>
                     @endforeach
                 </div>
             </div>
 
-            {{-- 8 Property Types Visual Grid Showcase --}}
             @if(isset($propertyTypes) && $propertyTypes->isNotEmpty())
             <div>
-                <div class="mb-4 sm:mb-6">
-                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">TIPE PROPERTI USAHA &amp; HUNIAN</span>
-                    <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-0.5 font-['Plus_Jakarta_Sans',sans-serif]">
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#059669]">Tipe Properti Usaha &amp; Hunian</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-1">
                         Solusi Pelancaran Pipa Berdasarkan Jenis Bangunan
                     </h2>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                        Layanan penanganan pipa mampet terspesialisasi untuk hunian pribadi, tempat usaha, hingga fasilitas komersial.
+                    <p class="text-xs sm:text-sm text-[#475569] mt-1">
+                        Penanganan pipa tersumbat untuk hunian pribadi, tempat usaha kuliner, hingga fasilitas industri komersial.
                     </p>
                 </div>
 
@@ -530,19 +399,16 @@ $directorySchema = [
                         $propWebpImg = $mediaService->getPropertyImage($prop->slug, $pIdx);
                     ?>
                     <a href="{{ route('property.show', $prop->slug) }}"
-                       class="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden hover:border-emerald-600 transition-colors flex flex-col justify-between group">
+                       class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl overflow-hidden hover:border-[#059669] transition-colors flex flex-col justify-between group">
                         <div class="relative h-36 bg-slate-900 overflow-hidden">
                             <img src="{{ $propWebpImg }}" alt="Jasa Saluran Pipa Mampet {{ $prop->name }} - Rootera Plumbing" class="w-full h-full object-cover" width="400" height="240" loading="lazy" decoding="async">
-                            <span class="absolute top-2.5 right-2.5 bg-slate-900/85 text-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded-full">
-                                30-90 Mnt
-                            </span>
                         </div>
                         <div class="p-4 flex-1 flex flex-col justify-between">
-                            <h3 class="font-bold text-sm text-slate-900 group-hover:text-emerald-700 transition-colors mb-1">
+                            <h3 class="font-bold text-sm text-[#0F172A] group-hover:text-[#059669] transition-colors mb-1">
                                 {{ $prop->name }}
                             </h3>
-                            <p class="text-xs text-slate-500 leading-relaxed">
-                                Penanganan pipa tersumbat non-destruktif &amp; tuntas tanpa bongkar keramik.
+                            <p class="text-xs text-[#475569] leading-relaxed">
+                                Penanganan pipa tersumbat non-destruktif tanpa bongkar keramik.
                             </p>
                         </div>
                     </a>
@@ -555,66 +421,27 @@ $directorySchema = [
     </section>
 
     {{-- 4. EMERGENCY BOTTOM CTA BANNER --}}
-    <section class="bg-slate-900 text-white py-12 sm:py-16 pb-28 sm:pb-32 text-center border-b border-slate-800">
+    <section class="bg-[#0F172A] text-white py-12 sm:py-16 text-center border-t border-slate-800">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-            <h2 class="text-xl sm:text-3xl font-extrabold text-white leading-snug font-['Plus_Jakarta_Sans',sans-serif]">
-                Kota Anda Belum Terdaftar atau Butuh Panggilan Darurat?
+            <h2 class="text-xl sm:text-3xl font-extrabold text-white leading-snug">
+                Butuh Konsultasi atau Panggilan Teknisi 24 Jam?
             </h2>
             <p class="text-xs sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                Tim teknisi Rootera Plumbing (PT Jawa Jaya Group) siap meluncur 24 jam nonstop ke seluruh Pulau Jawa serta cabang Lampung &amp; Palembang (khusus pipa mampet, bukan sedot WC).
+                Tim teknisi Rootera Plumbing (PT Jawa Jaya Group) siap meluncur ke seluruh {{ $totalCitiesCount }} kota dan kabupaten di Pulau Jawa, Lampung, dan Palembang (khusus pelancaran saluran, bukan sedot WC).
             </p>
 
             <div class="pt-2">
-                <a href="https://wa.me/6281385404000?text={{ urlencode('Halo Rootera, saya ingin menanyakan jangkauan teknisi pipa mampet untuk lokasi saya.') }}"
+                <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Halo Rootera Plumbing, saya ingin konsultasi jadwal teknisi saluran pipa mampet.') }}"
                    target="_blank"
-                   rel="noopener"
-                   class="w-full sm:w-auto min-h-[48px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base py-3.5 px-8 rounded-lg inline-flex items-center justify-center gap-2.5 transition-colors">
-                    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                    <span>Hubungi Customer Service WhatsApp (24 Jam)</span>
+                   rel="noopener noreferrer"
+                   class="w-full sm:w-auto min-h-[48px] bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm sm:text-base py-3.5 px-8 rounded-lg inline-flex items-center justify-center gap-2.5 transition-colors">
+                    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+                    <span>Konsultasi via WhatsApp ({{ $displayPhone }})</span>
                 </a>
             </div>
         </div>
     </section>
 
 </div>
-
-{{-- Real-Time Search Vanilla JS --}}
-<script>
-function filterDirectory() {
-    const input = document.getElementById('directorySearchInput');
-    const filter = input.value.toLowerCase().trim();
-    const items = document.querySelectorAll('.city-search-item');
-    const provinceBlocks = document.querySelectorAll('.province-card-block');
-    let visibleCount = 0;
-
-    items.forEach(item => {
-        const cityName = item.getAttribute('data-city-name') || '';
-        const districts = item.getAttribute('data-districts') || '';
-
-        if (cityName.includes(filter) || districts.includes(filter)) {
-            item.style.display = filter === '' ? '' : 'flex';
-            visibleCount++;
-        } else {
-            item.style.display = 'none';
-        }
-    });
-
-    provinceBlocks.forEach(block => {
-        const visibleItems = block.querySelectorAll('.city-search-item:not([style*="display: none"])');
-        if (visibleItems.length === 0 && filter !== '') {
-            block.style.display = 'none';
-        } else {
-            block.style.display = 'block';
-        }
-    });
-
-    const counter = document.getElementById('searchCounter');
-    if (filter !== '') {
-        counter.textContent = `Menampilkan ${visibleCount} hasil pencarian untuk "${filter}"`;
-    } else {
-        counter.textContent = '';
-    }
-}
-</script>
 @php unset($city, $district); @endphp
 @endsection

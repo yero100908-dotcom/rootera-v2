@@ -111,27 +111,68 @@
                 </ul>
             </div>
 
-            {{-- KOLOM 3: CABANG SIAGA HARIAN & JARINGAN PULAU JAWA --}}
+            {{-- KOLOM 3: HUB PROVINSI PULAU JAWA & SUMATERA --}}
+            @php
+                $footerCoverageData = \Illuminate\Support\Facades\Cache::remember('navbar_province_hubs_v1', 3600, function () {
+                    $provinces = \App\Models\Province::where('is_active', true)
+                        ->withCount(['cities' => fn($q) => $q->where('is_active', true)])
+                        ->orderBy('sort_order')
+                        ->orderBy('id')
+                        ->get(['id', 'name', 'slug']);
+
+                    return [
+                        'provinces' => $provinces->map(fn($p) => [
+                            'name' => $p->name,
+                            'slug' => $p->slug,
+                            'cities_count' => (int) $p->cities_count,
+                        ])->all(),
+                        'total_cities' => (int) $provinces->sum('cities_count'),
+                    ];
+                });
+                $footerTotalCities = (int) ($footerCoverageData['total_cities'] ?? 137);
+                $footerJavaSlugs = ['dki-jakarta', 'banten', 'jawa-barat', 'jawa-tengah', 'di-yogyakarta', 'jawa-timur'];
+                $footerJavaProvinces = array_values(array_filter($footerCoverageData['provinces'] ?? [], fn($p) => in_array($p['slug'], $footerJavaSlugs, true)));
+                $footerSumateraProvinces = array_values(array_filter($footerCoverageData['provinces'] ?? [], fn($p) => !in_array($p['slug'], $footerJavaSlugs, true)));
+            @endphp
             <div class="space-y-3">
                 <p class="font-bold text-white text-xs uppercase tracking-wider border-b border-slate-800 pb-2.5">
                     Cakupan Wilayah Operasional
                 </p>
                 <div class="space-y-2.5">
                     <div>
-                        <p class="text-[11px] font-bold text-emerald-400 uppercase tracking-wide mb-1">Cabang &amp; Tim Siaga Harian</p>
-                        <ul class="space-y-1.5 text-xs text-slate-300">
-                            <li><a href="{{ url('/jasa-saluran-mampet/jakarta-selatan') }}" class="hover:text-white transition-colors inline-block">Jabodetabek (DKI, Bogor, Depok, Tangerang, Bekasi)</a></li>
-                            <li><a href="{{ url('/jasa-saluran-mampet/semarang') }}" class="hover:text-white transition-colors inline-block">Semarang – Demak (Jawa Tengah)</a></li>
-                            <li><a href="{{ route('area.region', 'lampung') }}" class="hover:text-white transition-colors inline-block">Provinsi Lampung (15 Kota &amp; Kabupaten)</a></li>
-                            <li><a href="{{ route('area.region', 'sumatera-selatan') }}" class="hover:text-white transition-colors inline-block">Palembang Raya (Palembang, Banyuasin, Ogan Ilir)</a></li>
+                        <p class="text-[11px] font-bold text-emerald-400 uppercase tracking-wide mb-1.5">Hub 6 Provinsi Pulau Jawa</p>
+                        <ul class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs text-slate-300">
+                            @foreach($footerJavaProvinces as $fProv)
+                                <li>
+                                    <a href="{{ route('area.region', $fProv['slug']) }}" class="hover:text-white transition-colors inline-block">
+                                        {{ $fProv['name'] }} ({{ $fProv['cities_count'] }})
+                                    </a>
+                                </li>
+                            @endforeach
                         </ul>
+                        <p class="text-[11px] text-slate-400 leading-relaxed mt-2">
+                            Jangkar: <a href="{{ url('/jasa-saluran-mampet/jakarta-selatan') }}" class="hover:text-white underline">Jakarta</a>,
+                            <a href="{{ url('/jasa-saluran-mampet/bandung') }}" class="hover:text-white underline">Bandung</a>,
+                            <a href="{{ url('/jasa-saluran-mampet/semarang') }}" class="hover:text-white underline">Semarang</a>,
+                            <a href="{{ url('/jasa-saluran-mampet/yogyakarta') }}" class="hover:text-white underline">Jogja</a>,
+                            <a href="{{ url('/jasa-saluran-mampet/surabaya') }}" class="hover:text-white underline">Surabaya</a>.
+                        </p>
                     </div>
                     <div class="pt-2 border-t border-slate-800/80">
-                        <p class="text-[11px] font-bold text-slate-200 uppercase tracking-wide mb-1">Jaringan PT Jawa Jaya Group</p>
-                        <p class="text-[11px] text-slate-400 leading-relaxed mb-1.5">
-                            Melayani seluruh Pulau Jawa (Jawa Barat, Jawa Tengah, D.I. Yogyakarta, &amp; Jawa Timur) untuk proyek regional &amp; kontrak B2B terjadwal.
-                        </p>
-                        <a href="{{ route('area-layanan') }}" class="text-emerald-400 font-semibold hover:text-emerald-300 transition-colors inline-block">Direktori Seluruh Wilayah &rarr;</a>
+                        <p class="text-[11px] font-bold text-slate-200 uppercase tracking-wide mb-1.5">Hub Sumatera</p>
+                        <ul class="space-y-1 text-xs text-slate-300 mb-2.5">
+                            @foreach($footerSumateraProvinces as $fsProv)
+                                <li>
+                                    <a href="{{ route('area.region', $fsProv['slug']) }}" class="hover:text-white transition-colors inline-block">
+                                        {{ $fsProv['name'] }} ({{ $fsProv['cities_count'] }} Wilayah)
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                        <a href="{{ route('area-layanan') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#059669] hover:bg-[#047857] text-white font-semibold text-xs transition-colors">
+                            <span>Lihat Semua {{ $footerTotalCities }}+ Kota &amp; Kabupaten</span>
+                            <span>&rarr;</span>
+                        </a>
                     </div>
                 </div>
             </div>

@@ -12,6 +12,7 @@ use App\Models\Partner;
 use App\Models\GalleryPhoto;
 use App\Models\Gallery;
 use App\Models\City;
+use App\Models\Province;
 
 use Illuminate\Support\Facades\Cache;
 
@@ -19,7 +20,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $html = Cache::remember('home_page_html_v6', 86400, function () {
+        $html = Cache::remember('home_page_html_v7', 86400, function () {
             $serviceCategories = ServiceCategory::where('is_active', true)
                 ->orderBy('sort_order')
                 ->get();
@@ -31,6 +32,20 @@ class HomeController extends Controller
 
             $cities = City::where('is_active', true)
                 ->orderBy('sort_order')
+                ->get();
+
+            $areaProvinces = Province::where('is_active', true)
+                ->withCount(['cities' => function ($q) {
+                    $q->where('is_active', true);
+                }])
+                ->with(['cities' => function ($q) {
+                    $q->where('is_active', true)
+                        ->select('id', 'province_id', 'name', 'type', 'slug')
+                        ->orderBy('sort_order')
+                        ->orderBy('name');
+                }])
+                ->orderBy('sort_order')
+                ->orderBy('id')
                 ->get();
 
             $latestArticles = Article::published()
@@ -86,8 +101,8 @@ class HomeController extends Controller
                 ->get();
 
             $seo = [
-                'title'       => 'Rootera Plumbing — Jasa Saluran Pipa Mampet Jakarta, Jabodetabek, Lampung & Palembang 24 Jam',
-                'description' => 'Spesialis jasa saluran mampet & tukang perbaikan pipa tersumbat di Jabodetabek, Semarang, Lampung, & Palembang (Sumsel). Tanpa bongkar, garansi 30 hari. Hubungi WA 24 jam!',
+                'title'       => 'Rootera Plumbing — Jasa Saluran Pipa Mampet Pulau Jawa, Lampung & Palembang 24 Jam',
+                'description' => 'Spesialis jasa saluran pipa mampet & tukang perbaikan drainase tersumbat tanpa bongkar di seluruh Pulau Jawa (Jabodetabek, Jabar, Jateng, DIY, Jatim), Lampung, & Palembang (Sumsel). Hubungi WA 24 jam!',
                 'canonical'   => url('/'),
                 'og_image'    => secure_url('images/og/rootera-default.jpg'),
             ];
@@ -96,6 +111,7 @@ class HomeController extends Controller
                 'serviceCategories',
                 'serviceAreas',
                 'cities',
+                'areaProvinces',
                 'latestArticles',
                 'faqs',
                 'technologies',

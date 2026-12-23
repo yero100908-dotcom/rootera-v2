@@ -91,24 +91,26 @@
 </style>
 
 @php
-    $navLampungCities = \Illuminate\Support\Facades\Cache::remember('navbar_lampung_cities_v2', 3600, function () {
-        return \App\Models\City::where('is_active', true)
-            ->whereHas('province', fn($q) => $q->where('slug', 'lampung'))
+    $navCoverageData = \Illuminate\Support\Facades\Cache::remember('navbar_province_hubs_v1', 3600, function () {
+        $provinces = \App\Models\Province::where('is_active', true)
+            ->withCount(['cities' => fn($q) => $q->where('is_active', true)])
             ->orderBy('sort_order')
-            ->orderBy('name')
-            ->get(['name', 'type', 'slug'])
-            ->map(fn($c) => ['name' => $c->name, 'type' => $c->type, 'slug' => $c->slug])
-            ->all();
+            ->orderBy('id')
+            ->get(['id', 'name', 'slug']);
+
+        return [
+            'provinces' => $provinces->map(fn($p) => [
+                'name' => $p->name,
+                'slug' => $p->slug,
+                'cities_count' => (int) $p->cities_count,
+            ])->all(),
+            'total_cities' => (int) $provinces->sum('cities_count'),
+        ];
     });
-    $navSumselCities = \Illuminate\Support\Facades\Cache::remember('navbar_sumsel_cities_v1', 3600, function () {
-        return \App\Models\City::where('is_active', true)
-            ->whereHas('province', fn($q) => $q->where('slug', 'sumatera-selatan'))
-            ->orderBy('sort_order')
-            ->orderBy('name')
-            ->get(['name', 'type', 'slug'])
-            ->map(fn($c) => ['name' => $c->name, 'type' => $c->type, 'slug' => $c->slug])
-            ->all();
-    });
+    $navJavaSlugs = ['dki-jakarta', 'banten', 'jawa-barat', 'jawa-tengah', 'di-yogyakarta', 'jawa-timur'];
+    $navJavaProvinces = array_values(array_filter($navCoverageData['provinces'] ?? [], fn($p) => in_array($p['slug'], $navJavaSlugs, true)));
+    $navSumateraProvinces = array_values(array_filter($navCoverageData['provinces'] ?? [], fn($p) => !in_array($p['slug'], $navJavaSlugs, true)));
+    $navTotalCities = (int) ($navCoverageData['total_cities'] ?? 137);
 @endphp
 
 <header id="navbar" class="sticky top-0 z-[999] bg-white/95 backdrop-blur-sm border-b border-[#E2E8F0] transition-shadow duration-200">
@@ -309,86 +311,75 @@
                     <svg class="dropdown-chevron w-4 h-4 text-[#475569] transition-transform duration-200 ease-out group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                 </a>
 
-                {{-- Mega Menu Dropdown Area Layanan --}}
+                {{-- Mega Menu Dropdown Area Layanan (Hub-Based Anti Link Bloat) --}}
                 <div class="dropdown-menu-box dropdown-menu-area text-[#0F172A]">
-                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#E2E8F0]">
+                    <div class="flex items-center justify-between gap-4 pb-3 mb-4 border-b border-[#E2E8F0]">
                         <div>
-                            <div class="text-sm font-bold text-[#0F172A]">Jangkauan Operasional PT Jawa Jaya Group</div>
-                            <div class="text-xs text-[#475569]">Tim siaga harian di Jabodetabek, Semarang, Lampung &amp; Palembang + jaringan proyek se-Pulau Jawa</div>
+                            <div class="text-sm font-bold text-[#0F172A]">Jangkauan Cabang Aktif PT Jawa Jaya Group</div>
+                            <div class="text-xs text-[#475569]">Teknisi standby 24 jam di {{ count($navCoverageData['provinces'] ?? []) }} Provinsi &amp; {{ $navTotalCities }} Kota/Kabupaten (Ujung Kulon – Banyuwangi, Lampung &amp; Palembang)</div>
                         </div>
-                        <a href="{{ route('area-layanan') }}" class="text-xs font-bold text-[#059669] hover:text-[#047857] hover:underline shrink-0">Direktori Wilayah &rarr;</a>
+                        <a href="{{ route('area-layanan') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold transition-colors shrink-0">
+                            <span>Lihat Semua {{ $navTotalCities }}+ Kota &amp; Kabupaten</span>
+                            <span>&rarr;</span>
+                        </a>
                     </div>
 
                     <div class="grid grid-cols-12 gap-5">
-                        {{-- DKI Jakarta --}}
-                        <div class="col-span-3">
+                        {{-- Col 1: Hub 6 Provinsi Pulau Jawa --}}
+                        <div class="col-span-5">
                             <div class="text-[11px] font-bold text-[#0F172A] uppercase tracking-wider mb-2 pb-1 border-b border-[#E2E8F0]">
-                                DKI Jakarta (Siaga Harian)
+                                Hub 6 Provinsi Pulau Jawa
                             </div>
                             <ul class="space-y-1 text-xs">
-                                <li><a href="{{ url('/jasa-saluran-mampet/jakarta-selatan') }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium">Jakarta Selatan</a></li>
-                                <li><a href="{{ url('/jasa-saluran-mampet/jakarta-timur') }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium">Jakarta Timur</a></li>
-                                <li><a href="{{ url('/jasa-saluran-mampet/jakarta-barat') }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium">Jakarta Barat</a></li>
-                                <li><a href="{{ url('/jasa-saluran-mampet/jakarta-pusat') }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium">Jakarta Pusat</a></li>
-                                <li><a href="{{ url('/jasa-saluran-mampet/jakarta-utara') }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium">Jakarta Utara</a></li>
+                                @foreach($navJavaProvinces as $jProv)
+                                    <li>
+                                        <a href="{{ route('area.region', $jProv['slug']) }}" class="flex items-center justify-between py-1.5 px-2 rounded-md hover:bg-[#F8FAFC] text-[#475569] hover:text-[#059669] font-semibold transition-colors">
+                                            <span>{{ $jProv['name'] }}</span>
+                                            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A]">{{ $jProv['cities_count'] }} Wil.</span>
+                                        </a>
+                                    </li>
+                                @endforeach
                             </ul>
                         </div>
 
-                        {{-- Bodetabek, Pulau Jawa & Sumatera Selatan --}}
+                        {{-- Col 2: Kota Jangkar Utama Pulau Jawa --}}
                         <div class="col-span-4">
                             <div class="text-[11px] font-bold text-[#0F172A] uppercase tracking-wider mb-2 pb-1 border-b border-[#E2E8F0]">
-                                Bodetabek &amp; Pulau Jawa
+                                Kota Jangkar Utama
                             </div>
-                            <ul class="space-y-1 text-xs">
-                                <li><a href="{{ url('/jasa-saluran-mampet/bogor') }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium">Bogor (Kota &amp; Kab)</a></li>
-                                <li><a href="{{ url('/jasa-saluran-mampet/depok') }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium">Depok &amp; Cinere</a></li>
-                                <li><a href="{{ url('/jasa-saluran-mampet/tangerang') }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium">Tangerang &amp; Tangsel (BSD)</a></li>
-                                <li><a href="{{ url('/jasa-saluran-mampet/bekasi') }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium">Bekasi &amp; Cikarang</a></li>
-                                <li><a href="{{ url('/jasa-saluran-mampet/semarang') }}" class="hover:text-[#059669] text-[#0F172A] block py-0.5 font-semibold">Kota Semarang (Cabang Jateng)</a></li>
-                            </ul>
-
-                            <div class="text-[11px] font-bold text-[#0F172A] uppercase tracking-wider mt-3 mb-1.5 pb-1 border-b border-[#E2E8F0]">
-                                Sumatera Selatan
-                            </div>
-                            <ul class="space-y-1 text-xs">
-                                @forelse($navSumselCities as $sCity)
-                                    <li>
-                                        <a href="{{ url('/jasa-saluran-mampet/' . $sCity['slug']) }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium">
-                                            {{ $sCity['type'] === 'Kabupaten' ? 'Kab. ' . $sCity['name'] : 'Kota ' . $sCity['name'] }}
-                                        </a>
-                                    </li>
-                                @empty
-                                    <li><a href="{{ url('/jasa-saluran-mampet/palembang') }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium">Kota Palembang</a></li>
-                                @endforelse
-                                <li>
-                                    <a href="{{ route('area.region', 'sumatera-selatan') }}" class="text-[11px] font-bold text-[#059669] hover:text-[#047857] inline-flex items-center gap-1 pt-0.5">
-                                        <span>Hub Sumatera Selatan &rarr;</span>
-                                    </a>
-                                </li>
+                            <ul class="grid grid-cols-2 gap-x-2 gap-y-1 text-xs">
+                                <li><a href="{{ url('/jasa-saluran-mampet/jakarta-selatan') }}" class="hover:text-[#059669] text-[#475569] block py-1 font-medium">Jakarta Selatan</a></li>
+                                <li><a href="{{ url('/jasa-saluran-mampet/jakarta-timur') }}" class="hover:text-[#059669] text-[#475569] block py-1 font-medium">Jakarta Timur</a></li>
+                                <li><a href="{{ url('/jasa-saluran-mampet/tangerang-selatan') }}" class="hover:text-[#059669] text-[#475569] block py-1 font-medium">Tangsel (BSD)</a></li>
+                                <li><a href="{{ url('/jasa-saluran-mampet/bekasi') }}" class="hover:text-[#059669] text-[#475569] block py-1 font-medium">Kota Bekasi</a></li>
+                                <li><a href="{{ url('/jasa-saluran-mampet/bandung') }}" class="hover:text-[#059669] text-[#475569] block py-1 font-medium">Kota Bandung</a></li>
+                                <li><a href="{{ url('/jasa-saluran-mampet/semarang') }}" class="hover:text-[#059669] text-[#475569] block py-1 font-medium">Kota Semarang</a></li>
+                                <li><a href="{{ url('/jasa-saluran-mampet/yogyakarta') }}" class="hover:text-[#059669] text-[#475569] block py-1 font-medium">Kota Yogyakarta</a></li>
+                                <li><a href="{{ url('/jasa-saluran-mampet/surabaya') }}" class="hover:text-[#059669] text-[#475569] block py-1 font-medium">Kota Surabaya</a></li>
                             </ul>
                         </div>
 
-                        {{-- Provinsi Lampung (15 Kota & Kabupaten) --}}
-                        <div class="col-span-5">
-                            <div class="flex items-center justify-between mb-2 pb-1 border-b border-[#E2E8F0]">
-                                <a href="{{ route('area.region', 'lampung') }}" class="text-[11px] font-bold text-[#0F172A] hover:text-[#059669] uppercase tracking-wider">
-                                    Provinsi Lampung ({{ count($navLampungCities) }} Wilayah)
-                                </a>
+                        {{-- Col 3: Hub Sumatera (Lampung & Palembang) --}}
+                        <div class="col-span-3">
+                            <div class="text-[11px] font-bold text-[#0F172A] uppercase tracking-wider mb-2 pb-1 border-b border-[#E2E8F0]">
+                                Hub Sumatera
                             </div>
-                            <ul class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11px] max-h-52 overflow-y-auto pr-1">
-                                @forelse($navLampungCities as $lCity)
+                            <ul class="space-y-1.5 text-xs">
+                                @foreach($navSumateraProvinces as $sProv)
                                     <li>
-                                        <a href="{{ url('/jasa-saluran-mampet/' . $lCity['slug']) }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium truncate" title="{{ $lCity['type'] }} {{ $lCity['name'] }}">
-                                            {{ $lCity['type'] === 'Kabupaten' ? 'Kab. ' . $lCity['name'] : 'Kota ' . $lCity['name'] }}
+                                        <a href="{{ route('area.region', $sProv['slug']) }}" class="flex items-center justify-between py-1.5 px-2 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#059669] text-[#0F172A] hover:text-[#059669] font-semibold transition-colors">
+                                            <span class="truncate">{{ $sProv['name'] }}</span>
+                                            <span class="text-[10px] font-bold text-[#059669] shrink-0">{{ $sProv['cities_count'] }} Wil.</span>
                                         </a>
                                     </li>
-                                @empty
-                                    <li><a href="{{ url('/jasa-saluran-mampet/bandar-lampung') }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium">Kota Bandar Lampung</a></li>
-                                @endforelse
+                                @endforeach
+                                <li class="pt-1">
+                                    <a href="{{ url('/jasa-saluran-mampet/bandar-lampung') }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium">Kota Bandar Lampung</a>
+                                </li>
+                                <li>
+                                    <a href="{{ url('/jasa-saluran-mampet/palembang') }}" class="hover:text-[#059669] text-[#475569] block py-0.5 font-medium">Kota Palembang</a>
+                                </li>
                             </ul>
-                            <a href="{{ route('area.region', 'lampung') }}" class="mt-2.5 inline-flex items-center gap-1 text-[11px] font-bold text-[#059669] hover:text-[#047857]">
-                                <span>Semua Cabang Provinsi Lampung &rarr;</span>
-                            </a>
                         </div>
                     </div>
                 </div>
@@ -504,49 +495,35 @@
             </button>
             <div id="mobile-accordion-area" class="mobile-accordion-content pl-3 pr-2 space-y-1 bg-[#F8FAFC] rounded-lg my-1 border border-[#E2E8F0]/70">
                 <div class="py-2 space-y-1 text-sm">
-                    <div class="text-[11px] font-bold text-[#475569] uppercase tracking-wider px-3 mb-1">DKI Jakarta</div>
-                    <a href="{{ url('/jasa-saluran-mampet/jakarta-selatan') }}" class="block py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">Jakarta Selatan</a>
-                    <a href="{{ url('/jasa-saluran-mampet/jakarta-timur') }}" class="block py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">Jakarta Timur</a>
-                    <a href="{{ url('/jasa-saluran-mampet/jakarta-barat') }}" class="block py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">Jakarta Barat</a>
-                    <a href="{{ url('/jasa-saluran-mampet/jakarta-pusat') }}" class="block py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">Jakarta Pusat</a>
-                    <a href="{{ url('/jasa-saluran-mampet/jakarta-utara') }}" class="block py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">Jakarta Utara</a>
-
-                    <div class="text-[11px] font-bold text-[#475569] uppercase tracking-wider px-3 mt-3 mb-1">Bodetabek &amp; Jateng</div>
-                    <a href="{{ url('/jasa-saluran-mampet/bogor') }}" class="block py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">Bogor (Kota &amp; Kab)</a>
-                    <a href="{{ url('/jasa-saluran-mampet/depok') }}" class="block py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">Depok &amp; Cinere</a>
-                    <a href="{{ url('/jasa-saluran-mampet/tangerang') }}" class="block py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">Tangerang Kota</a>
-                    <a href="{{ url('/jasa-saluran-mampet/tangerang-selatan') }}" class="block py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">Tangerang Selatan / BSD</a>
-                    <a href="{{ url('/jasa-saluran-mampet/bekasi') }}" class="block py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">Bekasi &amp; Cikarang</a>
-                    <a href="{{ url('/jasa-saluran-mampet/semarang') }}" class="block py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">Kota Semarang</a>
-
-                    <div class="text-[11px] font-bold text-[#475569] uppercase tracking-wider px-3 mt-3 mb-1 flex items-center justify-between">
-                        <span>Sumatera Selatan</span>
-                        <a href="{{ route('area.region', 'sumatera-selatan') }}" class="text-[#059669] font-bold">Semua &rarr;</a>
-                    </div>
-                    @forelse($navSumselCities as $sCity)
-                        <a href="{{ url('/jasa-saluran-mampet/' . $sCity['slug']) }}" class="block py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">
-                            {{ $sCity['type'] === 'Kabupaten' ? 'Kab. ' . $sCity['name'] : 'Kota ' . $sCity['name'] }}
+                    <div class="text-[11px] font-bold text-[#475569] uppercase tracking-wider px-3 mb-1">Hub Provinsi Pulau Jawa</div>
+                    @foreach($navJavaProvinces as $jProv)
+                        <a href="{{ route('area.region', $jProv['slug']) }}" class="flex items-center justify-between py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">
+                            <span>{{ $jProv['name'] }}</span>
+                            <span class="text-[10px] font-bold text-[#475569]">{{ $jProv['cities_count'] }} Wil.</span>
                         </a>
-                    @empty
-                        <a href="{{ url('/jasa-saluran-mampet/palembang') }}" class="block py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">Kota Palembang</a>
-                    @endforelse
+                    @endforeach
 
-                    <div class="text-[11px] font-bold text-[#475569] uppercase tracking-wider px-3 mt-3 mb-1 flex items-center justify-between">
-                        <span>Provinsi Lampung ({{ count($navLampungCities) }} Wilayah)</span>
-                        <a href="{{ route('area.region', 'lampung') }}" class="text-[#059669] font-bold">Semua &rarr;</a>
-                    </div>
-                    <div class="grid grid-cols-2 gap-1 px-1 max-h-56 overflow-y-auto">
-                        @forelse($navLampungCities as $lCity)
-                            <a href="{{ url('/jasa-saluran-mampet/' . $lCity['slug']) }}" class="block py-1.5 px-2 text-xs text-[#0F172A] hover:text-[#059669] font-medium truncate">
-                                {{ $lCity['type'] === 'Kabupaten' ? 'Kab. ' . $lCity['name'] : 'Kota ' . $lCity['name'] }}
-                            </a>
-                        @empty
-                            <a href="{{ url('/jasa-saluran-mampet/bandar-lampung') }}" class="block py-1.5 px-2 text-xs text-[#0F172A] hover:text-[#059669] font-medium">Kota Bandar Lampung</a>
-                        @endforelse
+                    <div class="text-[11px] font-bold text-[#475569] uppercase tracking-wider px-3 mt-3 mb-1">Hub Sumatera</div>
+                    @foreach($navSumateraProvinces as $sProv)
+                        <a href="{{ route('area.region', $sProv['slug']) }}" class="flex items-center justify-between py-1.5 px-3 text-[#0F172A] hover:text-[#059669] font-medium">
+                            <span>{{ $sProv['name'] }}</span>
+                            <span class="text-[10px] font-bold text-[#475569]">{{ $sProv['cities_count'] }} Wil.</span>
+                        </a>
+                    @endforeach
+
+                    <div class="text-[11px] font-bold text-[#475569] uppercase tracking-wider px-3 mt-3 mb-1">Kota Jangkar Utama</div>
+                    <div class="grid grid-cols-2 gap-1 px-1">
+                        <a href="{{ url('/jasa-saluran-mampet/jakarta-selatan') }}" class="block py-1.5 px-2 text-xs text-[#0F172A] hover:text-[#059669] font-medium truncate">Jakarta Selatan</a>
+                        <a href="{{ url('/jasa-saluran-mampet/bandung') }}" class="block py-1.5 px-2 text-xs text-[#0F172A] hover:text-[#059669] font-medium truncate">Kota Bandung</a>
+                        <a href="{{ url('/jasa-saluran-mampet/semarang') }}" class="block py-1.5 px-2 text-xs text-[#0F172A] hover:text-[#059669] font-medium truncate">Kota Semarang</a>
+                        <a href="{{ url('/jasa-saluran-mampet/yogyakarta') }}" class="block py-1.5 px-2 text-xs text-[#0F172A] hover:text-[#059669] font-medium truncate">Kota Yogyakarta</a>
+                        <a href="{{ url('/jasa-saluran-mampet/surabaya') }}" class="block py-1.5 px-2 text-xs text-[#0F172A] hover:text-[#059669] font-medium truncate">Kota Surabaya</a>
+                        <a href="{{ url('/jasa-saluran-mampet/bandar-lampung') }}" class="block py-1.5 px-2 text-xs text-[#0F172A] hover:text-[#059669] font-medium truncate">Bandar Lampung</a>
+                        <a href="{{ url('/jasa-saluran-mampet/palembang') }}" class="block py-1.5 px-2 text-xs text-[#0F172A] hover:text-[#059669] font-medium truncate">Kota Palembang</a>
                     </div>
 
                     <a href="{{ route('area-layanan') }}" class="flex items-center justify-between py-2.5 px-3 rounded-md text-xs font-bold text-[#059669] bg-emerald-50 border border-emerald-200 mt-2">
-                        <span>Lihat Semua Wilayah Layanan</span>
+                        <span>Lihat Semua {{ $navTotalCities }}+ Kota &amp; Kabupaten</span>
                         <span>&rarr;</span>
                     </a>
                 </div>

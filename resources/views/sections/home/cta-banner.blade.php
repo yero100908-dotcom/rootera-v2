@@ -13,7 +13,7 @@
                 </h2>
 
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Hubungi dispatch Rootera Plumbing untuk pengerjaan cepat tanpa membongkar keramik. Melayani siaga harian di Jabodetabek, Semarang, Lampung, &amp; Palembang, serta jaringan operasional PT Jawa Jaya Group se-Pulau Jawa.
+                    Hubungi dispatch Rootera Plumbing untuk pengerjaan cepat tanpa membongkar keramik. Melayani cabang aktif 24 jam di seluruh Pulau Jawa (6 Provinsi, 119 Kota/Kabupaten), Provinsi Lampung (15 wilayah), dan Palembang Raya.
                 </p>
             </div>
 

@@ -26,6 +26,10 @@ class RegionalAssetResolver
             $folder = 'jawa-barat';
         } elseif (str_contains($provSlug, 'jawa-tengah') || str_contains($citySlug, 'semarang') || str_contains($citySlug, 'surakarta') || str_contains($citySlug, 'solo') || str_contains($citySlug, 'kudus') || str_contains($citySlug, 'tegal') || str_contains($citySlug, 'brebes') || str_contains($citySlug, 'pati')) {
             $folder = 'jawa-tengah';
+        } elseif (str_contains($provSlug, 'yogyakarta') || str_contains($citySlug, 'yogyakarta') || str_contains($citySlug, 'sleman') || str_contains($citySlug, 'bantul') || str_contains($citySlug, 'kulon-progo') || str_contains($citySlug, 'gunungkidul')) {
+            $folder = 'yogyakarta';
+        } elseif (str_contains($provSlug, 'jawa-timur') || str_contains($citySlug, 'surabaya') || str_contains($citySlug, 'malang') || str_contains($citySlug, 'sidoarjo') || str_contains($citySlug, 'banyuwangi') || str_contains($citySlug, 'kediri') || str_contains($citySlug, 'jember')) {
+            $folder = 'jawa-timur';
         } elseif (str_contains($provSlug, 'lampung') || str_contains($citySlug, 'lampung') || $citySlug === 'metro') {
             $folder = 'lampung';
         } elseif (str_contains($provSlug, 'sumatera-selatan') || str_contains($citySlug, 'palembang') || str_contains($citySlug, 'banyuasin') || str_contains($citySlug, 'ogan-ilir')) {
