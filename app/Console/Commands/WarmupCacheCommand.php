@@ -6,8 +6,10 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use App\Models\City;
+use App\Models\Province;
 use App\Models\ServiceCategory;
 use App\Models\ResidentialCluster;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProgrammaticSeoController;
 use App\Http\Controllers\AreaServiceController;
 use App\Http\Controllers\ClusterSeoController;
@@ -20,14 +22,14 @@ class WarmupCacheCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'seo:warmup-cache {--limit=1000 : Maximum number of URLs to warmup in one run}';
+    protected $signature = 'seo:warmup-cache {--limit=600 : Maximum number of URLs to warmup in one run}';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Pre-render and cache programmatic landing pages (Services, Cities, Districts, Clusters) for <100ms TTFB';
+    protected $description = 'Pre-render and cache programmatic landing pages prioritized by business region (Homepage/Hub -> DKI Jakarta -> Bodetabek -> Java -> Rest)';
 
     /**
      * Execute the console command.
@@ -36,8 +38,8 @@ class WarmupCacheCommand extends Command
      */
     public function handle(): int
     {
-        $limit = (int) $this->option('limit');
-        $this->info("🔥 Memulai Cache Warmup Programmatic SEO (Limit: {$limit})...");
+        $limit = max(1, (int) $this->option('limit'));
+        $this->info("🔥 Memulai Cache Warmup Prioritas (Limit: {$limit})...");
 
         $aliasSlugs = [
             'tangerang-kota', 'kab-tangerang', 'cikarang', 'karawang',
@@ -50,21 +52,55 @@ class WarmupCacheCommand extends Command
             'inspeksi-pipa-kamera', 'pipa-industri-pabrik',
         ];
 
+        $bodetabekSlugs = [
+            'bogor', 'kabupaten-bogor', 'depok', 'tangerang', 'tangerang-selatan',
+            'kabupaten-tangerang', 'bekasi', 'kabupaten-bekasi',
+        ];
+
+        $majorJavaSlugs = [
+            'bandung', 'semarang', 'yogyakarta', 'surabaya', 'surakarta',
+            'malang', 'cirebon', 'sidoarjo', 'kabupaten-sidoarjo', 'kabupaten-sleman',
+        ];
+
+        $javaProvinces = ['dki-jakarta', 'banten', 'jawa-barat', 'jawa-tengah', 'di-yogyakarta', 'jawa-timur'];
+
         $categories = ServiceCategory::where('is_active', true)
             ->whereNotIn('slug', $pipeServices)
             ->orderBy('sort_order')
             ->get();
-        $cities = City::where('is_active', true)
+
+        $provinces = Province::where('is_active', true)
+            ->orderBy('sort_order')
+            ->get(['id', 'slug']);
+
+        $allCities = City::where('is_active', true)
             ->whereNotIn('slug', $aliasSlugs)
-            ->with(['districts' => fn($q) => $q->where('is_active', true)->where('is_indexable', true)])
+            ->with([
+                'province:id,slug',
+                'districts' => fn ($q) => $q->where('is_active', true)->where('is_indexable', true)->orderBy('sort_order')->orderBy('name'),
+            ])
             ->get();
+
+        // Partition cities by strategic battle priority
+        $dkiCities = $allCities->filter(fn ($c) => ($c->province?->slug === 'dki-jakarta') || str_starts_with($c->slug, 'jakarta-'))->values();
+        $bodetabekCities = $allCities->filter(fn ($c) => !$dkiCities->contains('id', $c->id) && in_array($c->slug, $bodetabekSlugs, true))->values();
+        $majorJavaCities = $allCities->filter(fn ($c) => !$dkiCities->contains('id', $c->id) && !$bodetabekCities->contains('id', $c->id) && in_array($c->slug, $majorJavaSlugs, true))->values();
+        $otherJavaCities = $allCities->filter(fn ($c) => !$dkiCities->contains('id', $c->id) && !$bodetabekCities->contains('id', $c->id) && !$majorJavaCities->contains('id', $c->id) && in_array($c->province?->slug, $javaProvinces, true))->values();
+        $nonJavaCities = $allCities->filter(fn ($c) => !in_array($c->province?->slug, $javaProvinces, true))->values();
+
+        $orderedCities = $dkiCities
+            ->concat($bodetabekCities)
+            ->concat($majorJavaCities)
+            ->concat($otherJavaCities)
+            ->concat($nonJavaCities);
 
         $clusters = class_exists(ResidentialCluster::class)
             ? ResidentialCluster::indexable()->take(100)->get()
             : collect();
 
-        $progController    = app(ProgrammaticSeoController::class);
+        $homeController    = app(HomeController::class);
         $areaController    = app(AreaServiceController::class);
+        $progController    = app(ProgrammaticSeoController::class);
         $clusterController = app(ClusterSeoController::class);
 
         $totalProcessed = 0;
@@ -74,83 +110,109 @@ class WarmupCacheCommand extends Command
         $bar = $this->output->createProgressBar($limit);
         $bar->start();
 
-        // 1. Warmup Canonical Service × City Hub (/layanan/{service}/{city})
-        foreach ($categories as $category) {
-            foreach ($cities as $city) {
-                if ($totalProcessed >= $limit) break 2;
-                $totalProcessed++;
-                try {
-                    $progController->showService($category->slug, $city->slug);
-                    $successCount++;
-                } catch (Exception $e) {
-                    $failCount++;
-                }
-                $bar->advance();
+        $run = function (callable $fn) use (&$totalProcessed, &$successCount, &$failCount, $limit, $bar): bool {
+            if ($totalProcessed >= $limit) {
+                return false;
             }
-        }
-
-        // 2. Warmup City Hubs (/jasa-saluran-mampet/{city})
-        foreach ($cities as $city) {
-            if ($totalProcessed >= $limit) break;
             $totalProcessed++;
             try {
-                $areaController->showCity($city->slug);
+                $fn();
                 $successCount++;
             } catch (Exception $e) {
                 $failCount++;
             }
             $bar->advance();
+            return true;
+        };
+
+        // 1. Homepage, Master Directory, & Province Hubs
+        $run(fn () => $homeController->index());
+        $run(fn () => $areaController->indexDirectory());
+        foreach ($provinces as $province) {
+            if (!$run(fn () => $areaController->showRegion($province->slug))) {
+                break;
+            }
         }
 
-        // 3. Warmup District Spokes (/jasa-saluran-mampet/{city}/{district})
-        foreach ($cities as $city) {
+        // 2. DKI Jakarta (Cities + All Indexable Districts)
+        foreach ($dkiCities as $city) {
+            if (!$run(fn () => $areaController->showCity($city->slug))) {
+                break;
+            }
             foreach ($city->districts as $district) {
-                if ($totalProcessed >= $limit) break 2;
-                $totalProcessed++;
-                try {
-                    $areaController->showDistrict($city->slug, $district->slug);
-                    $successCount++;
-                } catch (Exception $e) {
-                    $failCount++;
+                if (!$run(fn () => $areaController->showDistrict($city->slug, $district->slug))) {
+                    break 2;
                 }
-                $bar->advance();
             }
         }
 
-        // 4. Warmup Hyper-Local Residential Clusters (/area-perumahan/{cluster})
+        // 3. Bodetabek (Cities + All Indexable Districts)
+        foreach ($bodetabekCities as $city) {
+            if (!$run(fn () => $areaController->showCity($city->slug))) {
+                break;
+            }
+            foreach ($city->districts as $district) {
+                if (!$run(fn () => $areaController->showDistrict($city->slug, $district->slug))) {
+                    break 2;
+                }
+            }
+        }
+
+        // 4. Major Java Cities (City Hubs + Districts)
+        foreach ($majorJavaCities as $city) {
+            if (!$run(fn () => $areaController->showCity($city->slug))) {
+                break;
+            }
+            foreach ($city->districts as $district) {
+                if (!$run(fn () => $areaController->showDistrict($city->slug, $district->slug))) {
+                    break 2;
+                }
+            }
+        }
+
+        // 5. Remaining City Hubs (Java then outside Java)
+        foreach ($otherJavaCities->concat($nonJavaCities) as $city) {
+            if (!$run(fn () => $areaController->showCity($city->slug))) {
+                break;
+            }
+        }
+
+        // 6. Residential Clusters (Jabodetabek pilot)
         foreach ($clusters as $cluster) {
-            if ($totalProcessed >= $limit) break;
-            $totalProcessed++;
-            try {
-                $clusterController->show($cluster->slug);
-                $successCount++;
-            } catch (Exception $e) {
-                $failCount++;
+            if (!$run(fn () => $clusterController->show($cluster->slug))) {
+                break;
             }
-            $bar->advance();
-
-            // Intersect dengan Top 2 Category
             foreach ($categories->take(2) as $category) {
-                if ($totalProcessed >= $limit) break 2;
-                $totalProcessed++;
-                try {
-                    $clusterController->service($cluster->slug, $category->slug);
-                    $successCount++;
-                } catch (Exception $e) {
-                    $failCount++;
+                if (!$run(fn () => $clusterController->service($cluster->slug, $category->slug))) {
+                    break 2;
                 }
-                $bar->advance();
             }
         }
 
-        // Garbage collection untuk mencegah memory leak
+        // 7. Remaining Districts & Non-Pipe Service × City
+        foreach ($otherJavaCities->concat($nonJavaCities) as $city) {
+            foreach ($city->districts as $district) {
+                if (!$run(fn () => $areaController->showDistrict($city->slug, $district->slug))) {
+                    break 2;
+                }
+            }
+        }
+
+        foreach ($categories as $category) {
+            foreach ($orderedCities as $city) {
+                if (!$run(fn () => $progController->showService($category->slug, $city->slug))) {
+                    break 2;
+                }
+            }
+        }
+
         if (function_exists('gc_collect_cycles')) {
             gc_collect_cycles();
         }
 
         $bar->finish();
         $this->newLine(2);
-        $this->info("✅ Cache Warmup Berhasil Diselesaikan!");
+        $this->info("✅ Cache Warmup Prioritas Selesai!");
         $this->info("📊 Berhasil Dipanaskan: {$successCount}/{$totalProcessed} Halaman (Gagal: {$failCount})");
 
         return Command::SUCCESS;

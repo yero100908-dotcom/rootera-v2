@@ -112,8 +112,8 @@ class GenerateSitemapCommand extends Command
         // ── Build the requested sitemap(s) ───────────────────────────────────
         $generatedFiles = [];
 
-        if ($only === 'all' || $only === 'static') {
-            $generatedFiles[] = $this->buildStaticSitemap($dryRun);
+        if ($only === 'static') {
+            $this->warn('ℹ️  sitemap-static.xml dinonaktifkan karena 4 URL di dalamnya sudah dicakup sitemap-pages.xml, sitemap-cities.xml, dan sitemap-gallery.xml.');
         }
 
         if ($only === 'all' || $only === 'services') {
@@ -125,7 +125,7 @@ class GenerateSitemapCommand extends Command
             $generatedFiles = array_merge($generatedFiles, $pseoFiles);
         }
 
-        if ($only === 'all' || $only === 'articles') {
+        if ($only === 'articles') {
             $generatedFiles[] = $this->buildArticlesSitemap($dryRun);
         }
 
@@ -210,6 +210,8 @@ class GenerateSitemapCommand extends Command
 
         $aliases = \App\Models\ServiceAlias::active()
             ->landingPage()
+            ->where('slug', 'not like', '%kuras-toren%')
+            ->where('slug', 'not like', '%cuci-toren%')
             ->with('serviceCategory')
             ->get();
 

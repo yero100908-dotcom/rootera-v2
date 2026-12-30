@@ -98,47 +98,18 @@ class PilotResidentialClusterSeeder extends Seeder
 
     private function seedGallery(ResidentialCluster $cluster, array $data): void
     {
-        $entries = [
-            [
-                'title'                  => "Bongkar Pipa Mampet di {$cluster->name} — Proyek 1",
-                'slug'                   => Str::slug("proyek-pipa-mampet-{$cluster->slug}-1"),
-                'description'            => "Penanganan saluran tersumbat parah di kawasan {$cluster->name}. "
-                    . "Tim teknisi Rootera berhasil mengatasi mampet pada pipa utama diameter 4 inci "
-                    . "menggunakan metode tembak air bertekanan tinggi (hydro-jetting).",
-                'before_image'           => null,
-                'after_image'            => null,
-                'residential_cluster_id' => $cluster->id,
-                'city_id'                => $cluster->city_id,
-                'district_id'            => $cluster->district_id,
-                'tool_used'              => 'Hydro-Jetting Machine 4000 PSI',
-                'client_type'            => 'residential',
-                'is_active'              => true,
-                'sort_order'             => 1,
-            ],
-            [
-                'title'                  => "Instalasi Pipa PPR Rumah Mewah {$cluster->name} — Proyek 2",
-                'slug'                   => Str::slug("proyek-instalasi-pipa-{$cluster->slug}-2"),
-                'description'            => "Pemasangan jaringan pipa baru lengkap untuk rumah tapak mewah "
-                    . "di {$cluster->name}. Menggunakan pipa PPR standar SNI dengan fitting press, "
-                    . "termasuk instalasi hot & cold water lines dan uji tekanan 10 bar.",
-                'before_image'           => null,
-                'after_image'            => null,
-                'residential_cluster_id' => $cluster->id,
-                'city_id'                => $cluster->city_id,
-                'district_id'            => $cluster->district_id,
-                'tool_used'              => 'PPR Pipe Fusion Welder',
-                'client_type'            => 'residential',
-                'is_active'              => true,
-                'sort_order'             => 2,
-            ],
+        // Guardrail: Jangan membuat dummy ProjectGallery tanpa foto asli atau judul yang
+        // bertentangan dengan layanan inti tanpa bongkar (mis. "Bongkar Pipa" / "Instalasi PPR").
+        // Hapus catatan dummy lama bila masih ada di DB saat seeder dijalankan ulang.
+        $legacySlugs = [
+            Str::slug("proyek-pipa-mampet-{$cluster->slug}-1"),
+            Str::slug("proyek-instalasi-pipa-{$cluster->slug}-2"),
         ];
 
-        foreach ($entries as $entry) {
-            ProjectGallery::updateOrCreate(
-                ['slug' => $entry['slug']],
-                $entry
-            );
-        }
+        ProjectGallery::whereIn('slug', $legacySlugs)
+            ->whereNull('before_image')
+            ->whereNull('after_image')
+            ->delete();
     }
 
     /* ─────────────────────────────────────────────────────────────────────

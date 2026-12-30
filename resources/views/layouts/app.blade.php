@@ -142,7 +142,7 @@
         } elseif (!empty($seo['description'])) {
             $effectiveDescription = $seo['description'];
         } else {
-            $effectiveDescription = 'Layanan pelancaran pipa mampet, deteksi pipa bocor, dan inspeksi kamera CCTV 24 jam bergaransi.';
+            $effectiveDescription = 'Layanan pelancaran saluran pipa mampet tanpa bongkar keramik (bergaransi 30 hari) serta inspeksi visual kamera CCTV pipa 24 jam.';
         }
 
         // Resolve OG Image

@@ -27,7 +27,7 @@
 
 @props([
     'metaTitle'       => config('app.name', 'Rootera Plumbing'),
-    'metaDescription' => 'Layanan pelancaran pipa mampet, deteksi pipa bocor, dan inspeksi kamera CCTV 24 jam bergaransi.',
+    'metaDescription' => 'Layanan pelancaran saluran pipa mampet tanpa bongkar keramik (bergaransi 30 hari) serta inspeksi visual kamera CCTV pipa 24 jam.',
     'canonicalUrl'    => '',
     'schemas'         => [],
     'ogImage'         => '',

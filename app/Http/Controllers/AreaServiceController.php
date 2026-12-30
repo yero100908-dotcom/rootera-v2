@@ -157,14 +157,9 @@ class AreaServiceController extends Controller
             // TUGAS 2: Dispatcher Physical Hub Resolver
             $physicalHub = PhysicalHubResolver::resolveHub($city);
 
-            // Priority High-Intent Transactional SEO Meta Tags
-            $title = !empty($city->meta_title) && str_contains($city->meta_title, 'Jasa Perbaikan')
-                ? $city->meta_title
-                : "Jasa Perbaikan & Tukang Pipa Mampet {$city->name} 24 Jam Tanpa Bongkar — Rootera";
-
-            $description = !empty($city->meta_description) && str_contains($city->meta_description, 'Tukang')
-                ? $city->meta_description
-                : "Jasa perbaikan saluran pipa mampet di {$city->name} 24 jam. Panggil tukang pipa mampet profesional tanpa bongkar lantai untuk wastafel, kloset WC, & got. Garansi resmi 30 hari!";
+            // Priority High-Intent Transactional SEO Meta Tags (City Hub)
+            $title = $this->resolveCityMetaTitle($city);
+            $description = $this->resolveCityMetaDescription($city);
 
             $canonical = url("/jasa-saluran-mampet/{$city->slug}");
 
@@ -179,12 +174,9 @@ class AreaServiceController extends Controller
             // TUGAS 3: Dynamic JSON-LD Schema (AEO/GEO Ready)
             $schemas = LocalSchemaService::buildSchemas($city, null, $physicalHub, null, $canonical, $faqs->toArray());
 
-            // Spintax Dynamic Text Generation with Transactional Keywords (Anti-Duplicate & SXO Optimized)
+            // Natural, non-stuffed H1 & Dynamic Text Generation
             $seedKey = "city_hub_" . md5($canonical);
-            $heroHeadline = $this->spintaxService->parse(
-                "{Jasa Perbaikan & Tukang Pipa Mampet|Tukang Pipa Mampet & Jasa Perbaikan Saluran|Jasa Perbaikan Saluran & Tukang Pipa Mampet} <span class='text-emerald-700'>{$city->name}</span> — {Tanpa Bongkar Keramik|Solusi Tanpa Bongkar Lantai|Penanganan Tanpa Bongkar 24 Jam}",
-                $seedKey . '_h1'
-            );
+            $heroHeadline = "Jasa Saluran &amp; Pipa Mampet <span class='text-emerald-700'>" . e($city->name) . "</span> — Tanpa Bongkar";
             $heroSubtitle = $this->spintaxService->generateHeroSubtitle("Saluran Pipa Mampet", $city->full_name, $physicalHub['estimated_arrival'], $seedKey);
             $valueProps = $this->spintaxService->generateValueProps($city->name, $seedKey);
             $areaTechnicalIntro = $this->spintaxService->generateAreaTechnicalIntro("pipa mampet", $city->full_name, $seedKey, [], null, $isSumselArea);
@@ -413,13 +405,8 @@ class AreaServiceController extends Controller
             $dispatchHub = $physicalHub['name'] . " (" . $physicalHub['locality'] . ")";
 
             // Priority High-Intent Transactional SEO Meta Tags (District Hub)
-            $title = !empty($district->meta_title) && str_contains($district->meta_title, 'Jasa Perbaikan')
-                ? $district->meta_title
-                : "Jasa Perbaikan & Tukang Pipa Mampet {$district->name}, {$city->name} Tanpa Bongkar — Rootera";
-
-            $description = !empty($district->meta_description) && str_contains($district->meta_description, 'Tukang')
-                ? $district->meta_description
-                : "Cari tukang pipa mampet di {$district->name}, {$city->name}? Jasa perbaikan saluran pipa mampet 24 jam tanpa bongkar lantai untuk wastafel, WC, floor drain & got. Garansi tuntas 30 hari!";
+            $title = $this->resolveDistrictMetaTitle($district, $city);
+            $description = $this->resolveDistrictMetaDescription($district, $city);
 
             $canonical = url("/jasa-saluran-mampet/{$city->slug}/{$district->slug}");
 
@@ -434,12 +421,9 @@ class AreaServiceController extends Controller
             // TUGAS 3: Dynamic JSON-LD Schema (AEO/GEO Ready)
             $schemas = LocalSchemaService::buildSchemas($city, $district, $physicalHub, null, $canonical, $faqs->toArray());
 
-            // Spintax Dynamic Text Generation with Transactional Keywords (Anti-Duplicate & SXO Optimized)
+            // Natural, non-stuffed H1 & Dynamic Text Generation
             $seedKey = "district_hub_" . md5($canonical);
-            $heroHeadline = $this->spintaxService->parse(
-                "{Jasa Perbaikan & Tukang Pipa Mampet|Tukang Pipa Mampet & Jasa Perbaikan Saluran|Jasa Perbaikan Saluran & Tukang Pipa Mampet} <span class='text-emerald-700'>{$district->name}</span>, {$city->name} — {Tanpa Bongkar Keramik|Solusi Tanpa Bongkar Lantai|Penanganan Tanpa Bongkar}",
-                $seedKey . '_h1'
-            );
+            $heroHeadline = "Jasa Saluran &amp; Pipa Mampet <span class='text-emerald-700'>" . e($district->name) . "</span>, " . e($city->name) . " — Tanpa Bongkar";
             $heroSubtitle = $this->spintaxService->generateHeroSubtitle("Saluran Pipa Mampet", $district->name . ", " . $city->name, $estimatedArrival, $seedKey);
             $valueProps = $this->spintaxService->generateValueProps($district->name, $seedKey);
             $areaTechnicalIntro = $this->spintaxService->generateAreaTechnicalIntro("pipa mampet", $district->name, $seedKey, [], null, $isSumselArea);
@@ -471,6 +455,117 @@ class AreaServiceController extends Controller
         });
 
         return response($html);
+    }
+
+    /**
+     * Resolve Meta Title for City Hub (strictly <= 60 characters).
+     * Prefers valid custom DB meta_title when within safe SERP length.
+     */
+    protected function resolveCityMetaTitle(City $city): string
+    {
+        $custom = trim(strip_tags((string) ($city->meta_title ?? '')));
+        if ($custom !== '' && mb_strlen($custom) >= 20 && mb_strlen($custom) <= 60) {
+            return $custom;
+        }
+
+        return $this->buildShortMetaTitle($city->name);
+    }
+
+    /**
+     * Resolve Meta Title for District Hub (strictly <= 60 characters).
+     * Prefers valid custom DB meta_title when within safe SERP length.
+     */
+    protected function resolveDistrictMetaTitle(District $district, City $city): string
+    {
+        $custom = trim(strip_tags((string) ($district->meta_title ?? '')));
+        if ($custom !== '' && mb_strlen($custom) >= 20 && mb_strlen($custom) <= 60) {
+            return $custom;
+        }
+
+        return $this->buildShortMetaTitle($district->name);
+    }
+
+    /**
+     * Build CTR-optimized location Meta Title guaranteed <= 60 characters.
+     */
+    protected function buildShortMetaTitle(string $locationName): string
+    {
+        $locationName = trim($locationName);
+        $candidates = [
+            "Jasa Saluran Mampet {$locationName} Tanpa Bongkar | Rootera",
+            "Saluran Mampet {$locationName} Tanpa Bongkar | Rootera",
+            "Saluran Mampet {$locationName} 24 Jam | Rootera",
+            "Saluran Mampet {$locationName} | Rootera",
+        ];
+
+        foreach ($candidates as $candidate) {
+            if (mb_strlen($candidate) <= 60) {
+                return $candidate;
+            }
+        }
+
+        return mb_strimwidth("Saluran Mampet {$locationName} | Rootera", 0, 60, '');
+    }
+
+    /**
+     * Resolve Meta Description for City Hub (strictly 130–158 characters).
+     */
+    protected function resolveCityMetaDescription(City $city): string
+    {
+        $custom = trim(strip_tags((string) ($city->meta_description ?? '')));
+        if ($custom !== '' && mb_strlen($custom) >= 130 && mb_strlen($custom) <= 158) {
+            return $custom;
+        }
+
+        return $this->buildMetaDescription($city->name, null);
+    }
+
+    /**
+     * Resolve Meta Description for District Hub (strictly 130–158 characters).
+     */
+    protected function resolveDistrictMetaDescription(District $district, City $city): string
+    {
+        $custom = trim(strip_tags((string) ($district->meta_description ?? '')));
+        if ($custom !== '' && mb_strlen($custom) >= 130 && mb_strlen($custom) <= 158) {
+            return $custom;
+        }
+
+        return $this->buildMetaDescription($district->name, $city->name);
+    }
+
+    /**
+     * Build CTR-strong, guardrail-compliant Meta Description guaranteed 130–158 characters.
+     * Avoids sedot WC/septic claims, CCTV warranty claims, and nominal prices.
+     */
+    protected function buildMetaDescription(string $primaryLocation, ?string $parentCity = null): string
+    {
+        $loc = $parentCity ? "{$primaryLocation}, {$parentCity}" : $primaryLocation;
+
+        $candidates = [
+            "Jasa saluran & pipa mampet {$loc} tanpa bongkar keramik. Atasi wastafel, grease trap, WC & drainase pakai mesin spiral 24 jam. Hubungi kami!",
+            "Saluran & pipa mampet {$loc} tanpa bongkar keramik. Atasi wastafel, grease trap & drainase dengan mesin spiral/hydro-jetting 24 jam. Chat WA!",
+            "Saluran & pipa mampet di {$loc} tanpa bongkar lantai. Penanganan wastafel, grease trap & drainase mesin spiral 24 jam. Respon cepat!",
+            "Jasa saluran mampet {$loc} tanpa bongkar lantai. Penanganan pipa, wastafel & grease trap mesin spiral/hydro-jetting 24 jam.",
+            "Saluran mampet {$loc} tanpa bongkar. Pipa, wastafel & grease trap ditangani mesin spiral 24 jam. Respon cepat!",
+        ];
+
+        foreach ($candidates as $candidate) {
+            $len = mb_strlen($candidate);
+            if ($len >= 130 && $len <= 158) {
+                return $candidate;
+            }
+        }
+
+        // If the primary candidate is too short, append a natural CTA phrase.
+        $base = "Jasa saluran & pipa mampet di {$loc} tanpa bongkar keramik. Atasi wastafel, grease trap, WC & drainase pakai mesin spiral & hydro-jetting 24 jam.";
+        if (mb_strlen($base) < 130) {
+            $base .= ' Hubungi tim Rootera sekarang!';
+        }
+        if (mb_strlen($base) > 158) {
+            $base = mb_strimwidth($base, 0, 155, '...');
+        }
+
+        return $base;
     }
 }
 

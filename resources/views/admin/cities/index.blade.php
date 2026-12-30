@@ -222,7 +222,7 @@
                 tag.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 shadow-xs';
                 tag.innerHTML = `
                     <span>📍 ${d.name}</span>
-                    <form action="/admin/districts/${d.id}" method="POST" onsubmit="return confirm('Hapus kecamatan ini?')" style="display:inline;">
+                    <form action="/admin/cities/districts/${d.id}" method="POST" onsubmit="return confirm('Hapus kecamatan ini?')" style="display:inline;">
                         <input type="hidden" name="_token" value="${document.querySelector('meta[name="csrf-token"]').content}">
                         <input type="hidden" name="_method" value="DELETE">
                         <button type="submit" style="background:none;border:none;color:#e11d48;cursor:pointer;font-size:0.9rem;margin-left:4px;">✕</button>

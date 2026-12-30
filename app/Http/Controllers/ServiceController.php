@@ -51,6 +51,13 @@ class ServiceController extends Controller
 
     public function show(string $slug)
     {
+        if (str_contains(strtolower($slug), 'kuras-toren') || str_contains(strtolower($slug), 'cuci-toren')) {
+            return response()->view('errors.410', [
+                'title'   => 'Layanan Cuci / Kuras Toren Telah Dinonaktifkan Permanen',
+                'message' => 'Layanan Cuci / Kuras Toren Air telah dihentikan secara permanen. Rootera Plumbing berfokus pada pelancaran saluran pipa mampet & drainase tanpa bongkar.',
+            ], 410);
+        }
+
         $category = \App\Models\ServiceCategory::where('slug', $slug)
             ->where('is_active', true)
             ->with(['services' => function ($q) {
@@ -128,7 +135,7 @@ class ServiceController extends Controller
             $aliasFaqs = (!empty($alias->faq_overrides) && is_array($alias->faq_overrides)) ? $alias->faq_overrides : null;
         } elseif ($isCctv) {
             $title = "Jasa Inspeksi Kamera Pipa CCTV & Pelacak Saluran Air | Rootera";
-            $description = "Layanan inspeksi visual kamera pipa CCTV, deteksi pipa bocor/pecah & pelacak letak septic tank tersembunyi tanpa bongkar. Bukti rekaman video HD.";
+            $description = "Layanan inspeksi visual kamera pipa CCTV, deteksi pipa bocor/pecah & pelacakan titik sumbatan jalur pipa drainase tersembunyi tanpa bongkar. Rekaman HD.";
             $ogImage = secure_url('images/og/cctv.jpeg');
             $canonical = url('/layanan/' . $category->slug);
             $aliasFaqs = null;
