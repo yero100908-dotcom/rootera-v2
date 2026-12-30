@@ -11,10 +11,9 @@ $sumselCityCount = (int) (optional($provincesCol->firstWhere('slug', 'sumatera-s
 $totalProvincesCount = $provincesCol->count() ?: 8;
 $totalActiveCitiesCount = $provincesCol->sum('cities_count') ?: ($javaCityCount + $lampungCityCount + $sumselCityCount);
 
-$homeSchema = [
-  "@context" => "https://schema.org",
-  "@graph" => [
-    [
+$mapsCidUrl = (string) config('seo.google_maps_cid_url', 'https://maps.google.com/?cid=16012437648585635749');
+$ratingCfg = config('seo.aggregate_rating', []);
+$homeBusinessSchema = [
       "@type" => ["Plumber", "LocalBusiness"],
       "@id" => url('/') . '#organization',
       "name" => "Rootera Plumbing",
@@ -43,7 +42,7 @@ $homeSchema = [
         "latitude" => -6.3275278,
         "longitude" => 106.8627778
       ],
-      "hasMap" => "https://maps.app.goo.gl/gDmjvDa9RYJ66MvR8",
+      "hasMap" => $mapsCidUrl,
       "openingHoursSpecification" => [
         [
           "@type" => "OpeningHoursSpecification",
@@ -79,14 +78,7 @@ $homeSchema = [
         "https://www.linkedin.com/in/rooteraplumbing/",
         "https://id.pinterest.com/rooteraplumbing/",
         "https://www.facebook.com/people/Jasa-Saluran-Pipa-Mampet/61591857691922/",
-        "https://maps.google.com/?cid=16012437648585635749"
-      ],
-      "aggregateRating" => [
-        "@type" => "AggregateRating",
-        "ratingValue" => "5.0",
-        "reviewCount" => "120",
-        "bestRating" => "5",
-        "worstRating" => "1"
+        $mapsCidUrl
       ],
       "hasOfferCatalog" => [
         "@type" => "OfferCatalog",
@@ -110,7 +102,22 @@ $homeSchema = [
           ]
         ]
       ]
-    ],
+];
+
+if (!empty($ratingCfg['emit_on_home'])) {
+    $homeBusinessSchema['aggregateRating'] = [
+        "@type" => "AggregateRating",
+        "ratingValue" => (string) ($ratingCfg['rating_value'] ?? '4.9'),
+        "reviewCount" => (string) ($ratingCfg['review_count'] ?? '120'),
+        "bestRating" => (string) ($ratingCfg['best_rating'] ?? '5'),
+        "worstRating" => (string) ($ratingCfg['worst_rating'] ?? '1'),
+    ];
+}
+
+$homeSchema = [
+  "@context" => "https://schema.org",
+  "@graph" => [
+    $homeBusinessSchema,
     [
       "@type" => "Service",
       "serviceType" => "Jasa Saluran Pipa Mampet",

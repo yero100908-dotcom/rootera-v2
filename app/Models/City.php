@@ -56,6 +56,15 @@ class City extends Model
 
     public function getFullNameAttribute(): string
     {
-        return "{$this->type} {$this->name}";
+        $type = trim((string) $this->type);
+        $name = trim((string) $this->name);
+
+        // Defensive normalization: prevent "Kabupaten Kabupaten ..." or "Kota Kota ..."
+        if ($type !== '' && preg_match('/^' . preg_quote($type, '/') . '\s+/i', $name)) {
+            return preg_replace('/^(Kabupaten|Kota)\s+(Kabupaten|Kota)\s+/i', '$1 ', $name) ?? $name;
+        }
+
+        $combined = trim("{$type} {$name}");
+        return preg_replace('/^(Kabupaten|Kota)\s+(Kabupaten|Kota)\s+/i', '$1 ', $combined) ?? $combined;
     }
 }

@@ -152,8 +152,8 @@ class CommercialSectorController extends Controller
             $isIndexable = in_array($city->slug, $tier1Slugs, true);
 
             $seo = [
-                'title'        => "Jasa Plumbing {$sector->sector_name} di {$city->full_name} - Rootera B2B",
-                'description'  => "Spesialis pelancaran pipa tersumbat & kontrak maintenance {$sector->sector_name} di {$city->full_name}. Layanan darurat 24 Jam, Faktur Pajak PPN & garansi resmi.",
+                'title'        => $this->buildSectorCityTitle($sector->sector_name, $city->full_name),
+                'description'  => $this->buildSectorCityDescription($sector->sector_name, $city->full_name),
                 'canonical'    => url("/sektor-plumbing/{$sector->slug}/{$city->slug}"),
                 'og_image'     => $sector->image_url,
                 'is_indexable' => $isIndexable,
@@ -173,6 +173,44 @@ class CommercialSectorController extends Controller
         });
 
         return response($html);
+    }
+
+    protected function buildSectorCityTitle(string $sectorName, string $cityFullName): string
+    {
+        $shortSector = trim((string) preg_split('/[,&]/', $sectorName)[0]);
+        $candidates = [
+            "Plumbing B2B {$sectorName} {$cityFullName} | Rootera",
+            "Plumbing B2B {$shortSector} {$cityFullName} | Rootera",
+            "Plumbing {$shortSector} {$cityFullName} | Rootera",
+            "Plumbing {$shortSector} | Rootera",
+        ];
+
+        foreach ($candidates as $candidate) {
+            if (mb_strlen($candidate) <= 60) {
+                return $candidate;
+            }
+        }
+
+        return mb_strimwidth("Plumbing {$shortSector} {$cityFullName} | Rootera", 0, 60, '');
+    }
+
+    protected function buildSectorCityDescription(string $sectorName, string $cityFullName): string
+    {
+        $candidates = [
+            "Jasa pelancaran saluran & maintenance B2B {$sectorName} di {$cityFullName} 24 jam. Hydro-jetting, tanpa bongkar & e-Faktur PPN. Hubungi kami!",
+            "Plumbing & maintenance saluran {$sectorName} di {$cityFullName} 24 jam. Hydro-jetting tanpa bongkar, respon cepat & Faktur Pajak PPN.",
+            "Layanan saluran mampet B2B {$sectorName} di {$cityFullName}. Hydro-jetting & mesin spiral tanpa bongkar, siap kontrak & Faktur Pajak.",
+        ];
+
+        foreach ($candidates as $candidate) {
+            $len = mb_strlen($candidate);
+            if ($len >= 130 && $len <= 158) {
+                return $candidate;
+            }
+        }
+
+        $base = $candidates[0];
+        return mb_strlen($base) > 158 ? mb_strimwidth($base, 0, 155, '...') : $base;
     }
 
     /**

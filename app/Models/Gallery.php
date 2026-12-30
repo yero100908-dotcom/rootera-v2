@@ -153,80 +153,65 @@ class Gallery extends Model
     }
 
     /**
-     * Get local showcases with hierarchical fallback from 90+ real gallery records.
-     * Uses B-tree indexed lookups on (is_active, district_id) and (is_active, city_id)
-     * without full table scan LIKE '%...%' queries.
+     * Invalidate all cached getLocalShowcases() entries via version bump.
+     */
+    public static function bumpShowcaseCacheVersion(): void
+    {
+        $ver = (int) \Illuminate\Support\Facades\Cache::get('gallery_showcases_ver', 1);
+        \Illuminate\Support\Facades\Cache::forever('gallery_showcases_ver', $ver + 1);
+    }
+
+    /**
+     * Get local showcases with hierarchical fallback from real gallery records.
+     * Consolidated into a single indexed query (cached 1h per area/limit combination)
+     * with version-based invalidation from Admin\GalleryController.
      */
     public static function getLocalShowcases(?int $cityId = null, ?int $districtId = null, int $limit = 3)
     {
-        $results = collect();
+        $ver = (int) \Illuminate\Support\Facades\Cache::get('gallery_showcases_ver', 1);
+        $cacheKey = "gallery_showcases_arr_v{$ver}_c" . ($cityId ?? 0) . "_d" . ($districtId ?? 0) . "_l{$limit}";
 
-        // 1. Primary B-tree Index lookup by District ID
-        if ($districtId) {
-            $matched = static::where('is_active', true)
-                ->where('district_id', $districtId)
-                ->latest('published_at')
-                ->latest('id')
+        // Store plain arrays in cache to avoid __PHP_Incomplete_Class unserialize issues
+        $cachedRows = \Illuminate\Support\Facades\Cache::remember($cacheKey, 3600, function () use ($cityId, $districtId, $limit): array {
+            $dId = $districtId ?? 0;
+            $cId = $cityId ?? 0;
+
+            // Single SQL query ranking: 0 = exact district match, 1 = city match, 2 = featured, 3 = latest active
+            $prioritySql = match (true) {
+                $dId > 0 && $cId > 0 => "CASE WHEN district_id = {$dId} THEN 0 WHEN city_id = {$cId} THEN 1 WHEN is_featured = 1 THEN 2 ELSE 3 END",
+                $dId > 0             => "CASE WHEN district_id = {$dId} THEN 0 WHEN is_featured = 1 THEN 2 ELSE 3 END",
+                $cId > 0             => "CASE WHEN city_id = {$cId} THEN 1 WHEN is_featured = 1 THEN 2 ELSE 3 END",
+                default              => "CASE WHEN is_featured = 1 THEN 2 ELSE 3 END",
+            };
+
+            return static::where('is_active', true)
+                ->selectRaw("*, ({$prioritySql}) as _match_rank")
+                ->orderBy('_match_rank')
+                ->orderByDesc('published_at')
+                ->orderByDesc('id')
                 ->take($limit)
-                ->get();
+                ->get()
+                ->map(function ($g) use ($dId, $cId) {
+                    $rank = (int) ($g->_match_rank ?? 3);
+                    $attrs = $g->getAttributes();
+                    unset($attrs['_match_rank']);
+                    $attrs['_is_fallback'] = match (true) {
+                        $dId > 0 => $rank > 0,
+                        $cId > 0 => $rank > 1,
+                        default  => false,
+                    };
+                    return $attrs;
+                })
+                ->all();
+        });
 
-            foreach ($matched as $g) {
-                $g->is_fallback = false;
-                $results->push($g);
-            }
-        }
-
-        // 2. Secondary B-tree Index lookup by City ID
-        if ($results->count() < $limit && $cityId) {
-            $existingIds = $results->pluck('id')->toArray();
-            $matched = static::where('is_active', true)
-                ->whereNotIn('id', $existingIds)
-                ->where('city_id', $cityId)
-                ->latest('published_at')
-                ->latest('id')
-                ->take($limit - $results->count())
-                ->get();
-
-            foreach ($matched as $g) {
-                $g->is_fallback = $districtId ? true : false;
-                $results->push($g);
-            }
-        }
-
-        // 3. Fallback to featured active galleries (using compound index: is_active, is_featured)
-        if ($results->count() < $limit) {
-            $existingIds = $results->pluck('id')->toArray();
-            $featured = static::where('is_active', true)
-                ->whereNotIn('id', $existingIds)
-                ->where('is_featured', true)
-                ->latest('published_at')
-                ->latest('id')
-                ->take($limit - $results->count())
-                ->get();
-
-            foreach ($featured as $g) {
-                $g->is_fallback = ($districtId || $cityId) ? true : false;
-                $results->push($g);
-            }
-        }
-
-        // 4. Ultimate fallback to latest active galleries
-        if ($results->count() < $limit) {
-            $existingIds = $results->pluck('id')->toArray();
-            $general = static::where('is_active', true)
-                ->whereNotIn('id', $existingIds)
-                ->latest('published_at')
-                ->latest('id')
-                ->take($limit - $results->count())
-                ->get();
-
-            foreach ($general as $g) {
-                $g->is_fallback = ($districtId || $cityId) ? true : false;
-                $results->push($g);
-            }
-        }
-
-        return $results;
+        return collect(is_array($cachedRows) ? $cachedRows : [])->map(function (array $attrs) {
+            $isFallback = (bool) ($attrs['_is_fallback'] ?? false);
+            unset($attrs['_is_fallback']);
+            $model = (new static())->newFromBuilder($attrs);
+            $model->is_fallback = $isFallback;
+            return $model;
+        });
     }
 
     public function getToolsUsedAttribute(): array

@@ -63,9 +63,9 @@ class LocalSchemaService
             }
         }
 
-        $hasRealPhysicalBranch = (bool) ($city->has_physical_branch ?? false)
-            && !empty($city->street_address)
-            && !str_contains((string) $city->street_address, '(Pos Cabang');
+        $hasVerifiedOffice = (bool) ($hub['is_verified_office'] ?? false);
+        $mapsUrl = (string) config('seo.google_maps_cid_url', self::GOOGLE_MAPS_CID_URL);
+        $igUrl = (string) config('seo.instagram_profile_url', self::INSTAGRAM_PROFILE_URL);
 
         // 1. Plumber / LocalBusiness Schema
         $plumbingSchema = [
@@ -81,10 +81,10 @@ class LocalSchemaService
             'image' => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
             'logo' => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
             'url' => $canonical,
-            'hasMap' => self::GOOGLE_MAPS_CID_URL,
+            'hasMap' => $mapsUrl,
             'sameAs' => [
-                self::GOOGLE_MAPS_CID_URL,
-                self::INSTAGRAM_PROFILE_URL,
+                $mapsUrl,
+                $igUrl,
             ],
             'telephone' => $hub['telephone'] ?? config('rootera.telephone', '+6281385404000'),
             'description' => "Layanan jasa perbaikan saluran pipa mampet 24 jam tanpa bongkar di {$locationName}. Panggil tukang pipa mampet profesional bergaransi resmi 30 hari.",
@@ -102,13 +102,21 @@ class LocalSchemaService
             ],
         ];
 
-        if ($hasRealPhysicalBranch) {
+        if ($hasVerifiedOffice) {
             $plumbingSchema['address'] = [
                 '@type' => 'PostalAddress',
                 'streetAddress' => $hub['street_address'] ?? $city->street_address,
                 'addressLocality' => $district ? "{$district->name}, {$cityName}" : ($hub['locality'] ?? $cityName),
                 'addressRegion' => $hub['province_name'] ?? ($city->province->name ?? 'Indonesia'),
                 'postalCode' => $district->postal_code ?? ($hub['postal_code'] ?? ($city->postal_code ?? '10000')),
+                'addressCountry' => 'ID',
+            ];
+        } else {
+            // Service Area Business: omit placeholder streetAddress to prevent GBP/Schema policy issues
+            $plumbingSchema['address'] = [
+                '@type' => 'PostalAddress',
+                'addressLocality' => $district ? "{$district->name}, {$cityName}" : $cityName,
+                'addressRegion' => $hub['province_name'] ?? ($city->province->name ?? 'Indonesia'),
                 'addressCountry' => 'ID',
             ];
         }

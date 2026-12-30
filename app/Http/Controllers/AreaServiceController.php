@@ -13,7 +13,6 @@ use App\Models\Technology;
 use App\Services\SpintaxService;
 use App\Services\RegionalAssetResolver;
 use App\Services\PhysicalHubResolver;
-use App\Services\LocalSchemaService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
@@ -171,10 +170,7 @@ class AreaServiceController extends Controller
                 'is_indexable' => true,
             ];
 
-            // TUGAS 3: Dynamic JSON-LD Schema (AEO/GEO Ready)
-            $schemas = LocalSchemaService::buildSchemas($city, null, $physicalHub, null, $canonical, $faqs->toArray());
-
-            // Natural, non-stuffed H1 & Dynamic Text Generation
+            // JSON-LD schema rendered directly inside pages/area-city.blade.php (no dead double-computation)
             $seedKey = "city_hub_" . md5($canonical);
             $heroHeadline = "Jasa Saluran &amp; Pipa Mampet <span class='text-emerald-700'>" . e($city->name) . "</span> — Tanpa Bongkar";
             $heroSubtitle = $this->spintaxService->generateHeroSubtitle("Saluran Pipa Mampet", $city->full_name, $physicalHub['estimated_arrival'], $seedKey);
@@ -188,7 +184,6 @@ class AreaServiceController extends Controller
                 'projectShowcases',
                 'localProjects',
                 'physicalHub',
-                'schemas',
                 'relatedArticles',
                 'faqs',
                 'seo',
@@ -421,10 +416,7 @@ class AreaServiceController extends Controller
                 'is_indexable' => (bool) $district->is_indexable,
             ];
 
-            // TUGAS 3: Dynamic JSON-LD Schema (AEO/GEO Ready)
-            $schemas = LocalSchemaService::buildSchemas($city, $district, $physicalHub, null, $canonical, $faqs->toArray());
-
-            // Natural, non-stuffed H1 & Dynamic Text Generation
+            // JSON-LD schema rendered directly inside pages/area-district.blade.php (no dead double-computation)
             $seedKey = "district_hub_" . md5($canonical);
             $heroHeadline = "Jasa Saluran &amp; Pipa Mampet <span class='text-emerald-700'>" . e($district->name) . "</span>, " . e($city->name) . " — Tanpa Bongkar";
             $heroSubtitle = $this->spintaxService->generateHeroSubtitle("Saluran Pipa Mampet", $district->name . ", " . $city->name, $estimatedArrival, $seedKey);
@@ -440,7 +432,6 @@ class AreaServiceController extends Controller
                 'projectShowcases',
                 'localProjects',
                 'physicalHub',
-                'schemas',
                 'relatedArticles',
                 'faqs',
                 'technologies',

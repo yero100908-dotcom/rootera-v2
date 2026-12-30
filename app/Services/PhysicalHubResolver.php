@@ -87,9 +87,10 @@ class PhysicalHubResolver
                     'latitude'         => -6.3134,
                     'longitude'        => 106.8625,
                     'coverage_region'  => 'Jakarta Timur, DKI Jakarta, & Seluruh Jabodetabek',
-                    'is_jabodetabek'   => true,
-                    'is_headquarters'  => true,
-                    'headquarters'     => $headquartersInfo,
+                    'is_jabodetabek'     => true,
+                    'is_headquarters'    => true,
+                    'is_verified_office' => true,
+                    'headquarters'       => $headquartersInfo,
                 ];
             } else {
                 // Hub Pool Armada Lokal di Kota Tersebut (dengan status is_jabodetabek = true)
@@ -182,9 +183,10 @@ class PhysicalHubResolver
                     'latitude'         => $lat,
                     'longitude'        => $lng,
                     'coverage_region'  => $coverageRegion,
-                    'is_jabodetabek'   => true,
-                    'is_headquarters'  => false,
-                    'headquarters'     => $headquartersInfo,
+                    'is_jabodetabek'     => true,
+                    'is_headquarters'    => false,
+                    'is_verified_office' => false,
+                    'headquarters'       => $headquartersInfo,
                 ];
             }
         } 
@@ -213,10 +215,11 @@ class PhysicalHubResolver
                         'radius_km'        => 45,
                         'latitude'         => $city->latitude ? (float) $city->latitude : -5.388639,
                         'longitude'        => $city->longitude ? (float) $city->longitude : 105.265417,
-                        'coverage_region'  => 'Bandar Lampung, Metro, & Seluruh Provinsi Lampung',
-                        'is_jabodetabek'   => false,
-                        'is_headquarters'  => false,
-                        'headquarters'     => null,
+                        'coverage_region'    => 'Bandar Lampung, Metro, & Seluruh Provinsi Lampung',
+                        'is_jabodetabek'     => false,
+                        'is_headquarters'    => false,
+                        'is_verified_office' => true,
+                        'headquarters'       => null,
                     ];
                 } else {
                     $hasRealBranch = $city && (bool) ($city->has_physical_branch ?? false)
@@ -244,10 +247,11 @@ class PhysicalHubResolver
                         'radius_km'        => 45,
                         'latitude'         => ($city && $city->latitude) ? (float) $city->latitude : -5.388639,
                         'longitude'        => ($city && $city->longitude) ? (float) $city->longitude : 105.265417,
-                        'coverage_region'  => "Seluruh Kecamatan di " . ($city->full_name ?? $cityName) . " & Sekitarnya",
-                        'is_jabodetabek'   => false,
-                        'is_headquarters'  => false,
-                        'headquarters'     => null,
+                        'coverage_region'    => "Seluruh Kecamatan di " . ($city->full_name ?? $cityName) . " & Sekitarnya",
+                        'is_jabodetabek'     => false,
+                        'is_headquarters'    => false,
+                        'is_verified_office' => $hasRealBranch,
+                        'headquarters'       => null,
                     ];
                 }
             } 
@@ -275,25 +279,26 @@ class PhysicalHubResolver
                     : "Armada Layanan Mobile Area {$cityName}";
 
                 $hub = [
-                    'name'             => $hasRealBranch ? "Pool Armada Cabang {$cityName}" : "Service Area Hub {$cityName}",
-                    'code'             => 'HUB-PLG-' . strtoupper(substr(preg_replace('/[^a-z]/', '', str_replace('kabupaten-', '', $citySlug)) ?: 'PLG', 0, 3)),
-                    'street_address'   => $street,
-                    'locality'         => $locality,
-                    'city_name'        => $cityName,
-                    'province_name'    => 'Sumatera Selatan',
-                    'postal_code'      => $postal,
-                    'full_address'     => $hasRealBranch
+                    'name'               => $hasRealBranch ? "Pool Armada Cabang {$cityName}" : "Service Area Hub {$cityName}",
+                    'code'               => 'HUB-PLG-' . strtoupper(substr(preg_replace('/[^a-z]/', '', str_replace('kabupaten-', '', $citySlug)) ?: 'PLG', 0, 3)),
+                    'street_address'     => $street,
+                    'locality'           => $locality,
+                    'city_name'          => $cityName,
+                    'province_name'      => 'Sumatera Selatan',
+                    'postal_code'        => $postal,
+                    'full_address'       => $hasRealBranch
                         ? "{$street}, {$locality}, Provinsi Sumatera Selatan {$postal}"
                         : "Layanan Armada Panggilan 24 Jam — Cakupan {$locality}, Provinsi Sumatera Selatan",
-                    'telephone'        => $telFormatted,
-                    'display_phone'    => $displayPhoneFormatted,
-                    'radius_km'        => 40,
-                    'latitude'         => ($city && $city->latitude) ? (float) $city->latitude : -2.976074,
-                    'longitude'        => ($city && $city->longitude) ? (float) $city->longitude : 104.775431,
-                    'coverage_region'  => "Seluruh Kecamatan di " . ($city->full_name ?? $cityName) . " & Sekitarnya",
-                    'is_jabodetabek'   => false,
-                    'is_headquarters'  => false,
-                    'headquarters'     => null,
+                    'telephone'          => $telFormatted,
+                    'display_phone'      => $displayPhoneFormatted,
+                    'radius_km'          => 40,
+                    'latitude'           => ($city && $city->latitude) ? (float) $city->latitude : -2.976074,
+                    'longitude'          => ($city && $city->longitude) ? (float) $city->longitude : 104.775431,
+                    'coverage_region'    => "Seluruh Kecamatan di " . ($city->full_name ?? $cityName) . " & Sekitarnya",
+                    'is_jabodetabek'     => false,
+                    'is_headquarters'    => false,
+                    'is_verified_office' => $hasRealBranch,
+                    'headquarters'       => null,
                 ];
             }
             // Semarang & Jawa Tengah (Semarang, Surakarta, Salatiga, Kudus, dll)
@@ -308,23 +313,24 @@ class PhysicalHubResolver
                 str_contains($provinceName, 'jawa tengah')
             ) {
                 $hub = [
-                    'name'             => 'Pool Armada Cabang Semarang',
-                    'code'             => 'HUB-SMG-02',
-                    'street_address'   => 'Jl. Simpang Lima No. 12, Pleburan',
-                    'locality'         => 'Semarang Selatan',
-                    'city_name'        => 'Semarang',
-                    'province_name'    => 'Jawa Tengah',
-                    'postal_code'      => '50241',
-                    'full_address'     => 'Jl. Simpang Lima No. 12, Pleburan, Kec. Semarang Selatan, Kota Semarang, Jawa Tengah 50241',
-                    'telephone'        => '+6281385404000',
-                    'display_phone'    => '0813-8540-4000',
-                    'radius_km'        => 50,
-                    'latitude'         => -6.9902958,
-                    'longitude'        => 110.4227318,
-                    'coverage_region'  => 'Kota Semarang, Surakarta, Salatiga, & Seluruh Jawa Tengah',
-                    'is_jabodetabek'   => false,
-                    'is_headquarters'  => false,
-                    'headquarters'     => null,
+                    'name'               => 'Pool Armada Cabang Semarang',
+                    'code'               => 'HUB-SMG-02',
+                    'street_address'     => 'Jl. Simpang Lima No. 12, Pleburan',
+                    'locality'           => 'Semarang Selatan',
+                    'city_name'          => 'Semarang',
+                    'province_name'      => 'Jawa Tengah',
+                    'postal_code'        => '50241',
+                    'full_address'       => 'Jl. Simpang Lima No. 12, Pleburan, Kec. Semarang Selatan, Kota Semarang, Jawa Tengah 50241',
+                    'telephone'          => '+6281385404000',
+                    'display_phone'      => '0813-8540-4000',
+                    'radius_km'          => 50,
+                    'latitude'           => -6.9902958,
+                    'longitude'          => 110.4227318,
+                    'coverage_region'    => 'Kota Semarang, Surakarta, Salatiga, & Seluruh Jawa Tengah',
+                    'is_jabodetabek'     => false,
+                    'is_headquarters'    => false,
+                    'is_verified_office' => false,
+                    'headquarters'       => null,
                 ];
             }
             // Surabaya & Jawa Timur
@@ -336,23 +342,24 @@ class PhysicalHubResolver
                 str_contains($provinceName, 'jawa timur')
             ) {
                 $hub = [
-                    'name'             => 'Pool Armada Cabang Surabaya',
-                    'code'             => 'HUB-SBY-04',
-                    'street_address'   => 'Jl. Raya Darmo No. 88, Darmo',
-                    'locality'         => 'Wonokromo',
-                    'city_name'        => 'Surabaya',
-                    'province_name'    => 'Jawa Timur',
-                    'postal_code'      => '60241',
-                    'full_address'     => 'Jl. Raya Darmo No. 88, Darmo, Kec. Wonokromo, Kota Surabaya, Jawa Timur 60241',
-                    'telephone'        => '+6281385404000',
-                    'display_phone'    => '0813-8540-4000',
-                    'radius_km'        => 50,
-                    'latitude'         => -7.28917,
-                    'longitude'        => 112.7344,
-                    'coverage_region'  => 'Kota Surabaya, Sidoarjo, Gresik, & Jawa Timur',
-                    'is_jabodetabek'   => false,
-                    'is_headquarters'  => false,
-                    'headquarters'     => null,
+                    'name'               => 'Pool Armada Cabang Surabaya',
+                    'code'               => 'HUB-SBY-04',
+                    'street_address'     => 'Jl. Raya Darmo No. 88, Darmo',
+                    'locality'           => 'Wonokromo',
+                    'city_name'          => 'Surabaya',
+                    'province_name'      => 'Jawa Timur',
+                    'postal_code'        => '60241',
+                    'full_address'       => 'Jl. Raya Darmo No. 88, Darmo, Kec. Wonokromo, Kota Surabaya, Jawa Timur 60241',
+                    'telephone'          => '+6281385404000',
+                    'display_phone'      => '0813-8540-4000',
+                    'radius_km'          => 50,
+                    'latitude'           => -7.28917,
+                    'longitude'          => 112.7344,
+                    'coverage_region'    => 'Kota Surabaya, Sidoarjo, Gresik, & Jawa Timur',
+                    'is_jabodetabek'     => false,
+                    'is_headquarters'    => false,
+                    'is_verified_office' => false,
+                    'headquarters'       => null,
                 ];
             }
             // Bandung & Sekitarnya
@@ -361,23 +368,24 @@ class PhysicalHubResolver
                 str_contains($cityNameLower, 'cimahi')
             ) {
                 $hub = [
-                    'name'             => 'Pool Armada Cabang Bandung',
-                    'code'             => 'HUB-BDG-05',
-                    'street_address'   => 'Jl. Asia Afrika No. 102, Kebon Pisang',
-                    'locality'         => 'Sumur Bandung',
-                    'city_name'        => 'Bandung',
-                    'province_name'    => 'Jawa Barat',
-                    'postal_code'      => '40112',
-                    'full_address'     => 'Jl. Asia Afrika No. 102, Kebon Pisang, Kec. Sumur Bandung, Kota Bandung, Jawa Barat 40112',
-                    'telephone'        => '+6281385404000',
-                    'display_phone'    => '0813-8540-4000',
-                    'radius_km'        => 40,
-                    'latitude'         => -6.9211,
-                    'longitude'        => 107.6111,
-                    'coverage_region'  => 'Kota Bandung, Cimahi, & Bandung Raya',
-                    'is_jabodetabek'   => false,
-                    'is_headquarters'  => false,
-                    'headquarters'     => null,
+                    'name'               => 'Pool Armada Cabang Bandung',
+                    'code'               => 'HUB-BDG-05',
+                    'street_address'     => 'Jl. Asia Afrika No. 102, Kebon Pisang',
+                    'locality'           => 'Sumur Bandung',
+                    'city_name'          => 'Bandung',
+                    'province_name'      => 'Jawa Barat',
+                    'postal_code'        => '40112',
+                    'full_address'       => 'Jl. Asia Afrika No. 102, Kebon Pisang, Kec. Sumur Bandung, Kota Bandung, Jawa Barat 40112',
+                    'telephone'          => '+6281385404000',
+                    'display_phone'      => '0813-8540-4000',
+                    'radius_km'          => 40,
+                    'latitude'           => -6.9211,
+                    'longitude'          => 107.6111,
+                    'coverage_region'    => 'Kota Bandung, Cimahi, & Bandung Raya',
+                    'is_jabodetabek'     => false,
+                    'is_headquarters'    => false,
+                    'is_verified_office' => false,
+                    'headquarters'       => null,
                 ];
             }
             // Yogyakarta / D.I. Yogyakarta
@@ -389,23 +397,24 @@ class PhysicalHubResolver
                 str_contains($provinceName, 'yogyakarta')
             ) {
                 $hub = [
-                    'name'             => 'Pool Armada Cabang Yogyakarta',
-                    'code'             => 'HUB-YOG-06',
-                    'street_address'   => 'Jl. Malioboro No. 65, Sosromenduran',
-                    'locality'         => 'Gedongtengen',
-                    'city_name'        => 'Yogyakarta',
-                    'province_name'    => 'D.I. Yogyakarta',
-                    'postal_code'      => '55271',
-                    'full_address'     => 'Jl. Malioboro No. 65, Sosromenduran, Kec. Gedongtengen, Kota Yogyakarta, D.I. Yogyakarta 55271',
-                    'telephone'        => '+6281385404000',
-                    'display_phone'    => '0813-8540-4000',
-                    'radius_km'        => 40,
-                    'latitude'         => -7.7956,
-                    'longitude'        => 110.3695,
-                    'coverage_region'  => 'Kota Yogyakarta, Sleman, Bantul, & D.I. Yogyakarta',
-                    'is_jabodetabek'   => false,
-                    'is_headquarters'  => false,
-                    'headquarters'     => null,
+                    'name'               => 'Pool Armada Cabang Yogyakarta',
+                    'code'               => 'HUB-YOG-06',
+                    'street_address'     => 'Jl. Malioboro No. 65, Sosromenduran',
+                    'locality'           => 'Gedongtengen',
+                    'city_name'          => 'Yogyakarta',
+                    'province_name'      => 'D.I. Yogyakarta',
+                    'postal_code'        => '55271',
+                    'full_address'       => 'Jl. Malioboro No. 65, Sosromenduran, Kec. Gedongtengen, Kota Yogyakarta, D.I. Yogyakarta 55271',
+                    'telephone'          => '+6281385404000',
+                    'display_phone'      => '0813-8540-4000',
+                    'radius_km'          => 40,
+                    'latitude'           => -7.7956,
+                    'longitude'          => 110.3695,
+                    'coverage_region'    => 'Kota Yogyakarta, Sleman, Bantul, & D.I. Yogyakarta',
+                    'is_jabodetabek'     => false,
+                    'is_headquarters'    => false,
+                    'is_verified_office' => false,
+                    'headquarters'       => null,
                 ];
             }
             // Kota Cabang / Luar Jabodetabek Lainnya
@@ -416,25 +425,26 @@ class PhysicalHubResolver
                 $displayPhoneFormatted = (string) config('rootera.display_phone', '0813-8540-4000');
 
                 $hub = [
-                    'name'             => $hasBranch ? "Pool Armada Cabang {$cityName}" : "Service Area Hub {$cityName}",
-                    'code'             => 'HUB-LOK-09',
-                    'street_address'   => $hasBranch ? $city->street_address : "Armada Layanan Mobile Area {$cityName}",
-                    'locality'         => $city->district_locality ?? $cityName,
-                    'city_name'        => $cityName,
-                    'province_name'    => $city->province->name ?? 'Indonesia',
-                    'postal_code'      => $city->postal_code ?? '50000',
-                    'full_address'     => $hasBranch
+                    'name'               => $hasBranch ? "Pool Armada Cabang {$cityName}" : "Service Area Hub {$cityName}",
+                    'code'               => 'HUB-LOK-09',
+                    'street_address'     => $hasBranch ? $city->street_address : "Armada Layanan Mobile Area {$cityName}",
+                    'locality'           => $city->district_locality ?? $cityName,
+                    'city_name'          => $cityName,
+                    'province_name'      => $city->province->name ?? 'Indonesia',
+                    'postal_code'        => $city->postal_code ?? '50000',
+                    'full_address'       => $hasBranch
                         ? "{$city->street_address}, {$city->district_locality}, {$cityName}"
                         : "Layanan Armada Panggilan 24 Jam — Cakupan Wilayah {$cityName} & Sekitarnya",
-                    'telephone'        => $telFormatted,
-                    'display_phone'    => $displayPhoneFormatted,
-                    'radius_km'        => 40,
-                    'latitude'         => $city->latitude ? (float) $city->latitude : -7.0,
-                    'longitude'        => $city->longitude ? (float) $city->longitude : 110.0,
-                    'coverage_region'  => "Wilayah {$cityName} & Area Sekitarnya",
-                    'is_jabodetabek'   => false,
-                    'is_headquarters'  => false,
-                    'headquarters'     => null,
+                    'telephone'          => $telFormatted,
+                    'display_phone'      => $displayPhoneFormatted,
+                    'radius_km'          => 40,
+                    'latitude'           => $city->latitude ? (float) $city->latitude : -7.0,
+                    'longitude'          => $city->longitude ? (float) $city->longitude : 110.0,
+                    'coverage_region'    => "Wilayah {$cityName} & Area Sekitarnya",
+                    'is_jabodetabek'     => false,
+                    'is_headquarters'    => false,
+                    'is_verified_office' => $hasBranch,
+                    'headquarters'       => null,
                 ];
             }
         }

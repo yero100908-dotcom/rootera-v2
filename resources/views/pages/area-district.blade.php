@@ -23,19 +23,25 @@ $isSumselArea = in_array($citySlug, ['palembang', 'banyuasin', 'ogan-ilir'], tru
 $districtLat = (isset($district) && !empty($district->latitude)) ? (float)$district->latitude : ((isset($city) && !empty($city->latitude)) ? (float)$city->latitude : -6.3275975);
 $districtLng = (isset($district) && !empty($district->longitude)) ? (float)$district->longitude : ((isset($city) && !empty($city->longitude)) ? (float)$city->longitude : 106.8627125);
 
-$hasRealPhysicalBranch = isset($city) && is_object($city)
-    && (bool) ($city->has_physical_branch ?? false)
-    && !empty($city->street_address)
-    && !str_contains((string) $city->street_address, '(Pos Cabang');
+$hasVerifiedOffice = (bool) ($physicalHub['is_verified_office'] ?? false);
+$mapsCidUrl = (string) config('seo.google_maps_cid_url', 'https://maps.google.com/?cid=16012437648585635749');
+$instagramUrl = (string) config('seo.instagram_profile_url', 'https://www.instagram.com/rootera_plumbing/');
 
-$districtAddress = [
-  "@type" => "PostalAddress",
-  "streetAddress" => $hasRealPhysicalBranch ? $city->street_address : ("Layanan Mobile Kecamatan " . $districtName),
-  "addressLocality" => $districtName . ", " . $cityNameClean,
-  "addressRegion" => $cityProvName,
-  "postalCode" => (isset($district) && !empty($district->postal_code)) ? $district->postal_code : ((isset($city) && !empty($city->postal_code)) ? $city->postal_code : "10000"),
-  "addressCountry" => "ID"
-];
+$districtAddress = $hasVerifiedOffice
+  ? [
+      "@type" => "PostalAddress",
+      "streetAddress" => $physicalHub['street_address'] ?? $city->street_address,
+      "addressLocality" => $districtName . ", " . $cityNameClean,
+      "addressRegion" => $cityProvName,
+      "postalCode" => (isset($district) && !empty($district->postal_code)) ? $district->postal_code : ((isset($city) && !empty($city->postal_code)) ? $city->postal_code : "10000"),
+      "addressCountry" => "ID"
+    ]
+  : [
+      "@type" => "PostalAddress",
+      "addressLocality" => $districtName . ", " . $cityNameClean,
+      "addressRegion" => $cityProvName,
+      "addressCountry" => "ID"
+    ];
 
 $districtCatalogItems = [
       [
@@ -95,10 +101,10 @@ $districtBusinessSchema = [
   "alternateName" => ["Rootera " . $districtName, "Jasa Perbaikan Pipa Mampet " . $districtName, "Tukang Pipa Mampet " . $districtName],
   "description" => $seo['description'] ?? "Pusat layanan pelancaran saluran pipa mampet 24 jam di Kecamatan {$districtName}, {$cityNameClean} bergaransi resmi.",
   "url" => $districtCanonical,
-  "hasMap" => "https://maps.google.com/?cid=16012437648585635749",
+  "hasMap" => $mapsCidUrl,
   "sameAs" => [
-    "https://maps.google.com/?cid=16012437648585635749",
-    "https://www.instagram.com/rootera_plumbing/"
+    $mapsCidUrl,
+    $instagramUrl
   ],
   "telephone" => "+" . $cityPhone,
   "logo" => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
@@ -123,13 +129,6 @@ $districtBusinessSchema = [
       "name" => $cityNameClean
     ]
   ],
-  "aggregateRating" => [
-    "@type" => "AggregateRating",
-    "ratingValue" => "4.9",
-    "reviewCount" => "120",
-    "bestRating" => "5",
-    "worstRating" => "1"
-  ],
   "openingHoursSpecification" => [
     [
       "@type" => "OpeningHoursSpecification",
@@ -143,7 +142,7 @@ $districtBusinessSchema = [
     "latitude" => $districtLat,
     "longitude" => $districtLng
   ],
-  "hasMap" => "https://maps.google.com/?cid=16012437648585635749",
+  "address" => $districtAddress,
   "hasOfferCatalog" => [
     "@type" => "OfferCatalog",
     "name" => "Katalog Layanan Pipa Mampet Kecamatan " . $districtName,
@@ -151,8 +150,15 @@ $districtBusinessSchema = [
   ]
 ];
 
-if ($hasRealPhysicalBranch) {
-  $districtBusinessSchema["address"] = $districtAddress;
+$ratingCfg = config('seo.aggregate_rating', []);
+if (!empty($ratingCfg['emit_on_city_district'])) {
+    $districtBusinessSchema['aggregateRating'] = [
+        "@type" => "AggregateRating",
+        "ratingValue" => (string) ($ratingCfg['rating_value'] ?? '4.9'),
+        "reviewCount" => (string) ($ratingCfg['review_count'] ?? '120'),
+        "bestRating" => (string) ($ratingCfg['best_rating'] ?? '5'),
+        "worstRating" => (string) ($ratingCfg['worst_rating'] ?? '1'),
+    ];
 }
 
 $districtBreadcrumbs = [
@@ -380,6 +386,15 @@ $graphSchema = [
         </div>
     </div>
 </section>
+
+{{-- ========================================================================= --}}
+{{-- 1.5. GEO DIRECT ANSWER & TABEL PERBANDINGAN METODE                        --}}
+{{-- ========================================================================= --}}
+<x-method-comparison-table
+    :areaName="'Kecamatan ' . $districtName . ', ' . $cityNameClean"
+    :estimatedArrival="$estimatedArrival ?? ($district->estimated_arrival ?? '20–35 Menit')"
+    :excludeCctv="$isSumselArea"
+/>
 
 {{-- ========================================================================= --}}
 {{-- 2. KATALOG ALL-IN-ONE LAYANAN TERPADU KECAMATAN                           --}}
@@ -717,7 +732,11 @@ $graphSchema = [
                         {{ $physicalHub['name'] }}
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        <strong>Area / Alamat Operasional:</strong> {{ $physicalHub['full_address'] }}<br>
+                        @if(!empty($physicalHub['is_verified_office']))
+                            <strong>Alamat Kantor / Workshop:</strong> {{ $physicalHub['full_address'] }}<br>
+                        @else
+                            <strong>Area Operasional:</strong> {{ $physicalHub['coverage_region'] }} (Armada Panggilan / Service Area Business)<br>
+                        @endif
                         <strong>Radius Siaga Layanan:</strong> Hingga {{ $physicalHub['radius_km'] }} KM (Cakupan: {{ $physicalHub['coverage_region'] }})
                     </p>
                     <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-300 font-semibold">

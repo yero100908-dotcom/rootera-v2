@@ -84,4 +84,24 @@ return [
         'bekasi',
         'depok',
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Centralized Business Entity & Schema Constants
+    |--------------------------------------------------------------------------
+    */
+    'google_maps_cid_url' => 'https://maps.google.com/?cid=16012437648585635749',
+
+    'instagram_profile_url' => 'https://www.instagram.com/rootera_plumbing/',
+
+    'aggregate_rating' => [
+        // Set to true ONLY when genuine, visible user reviews match this exact value on the page.
+        // Kept false for programmatic city/district/service pages to comply with Google Review Snippet policies.
+        'emit_on_home'          => true,
+        'emit_on_city_district' => false,
+        'rating_value'          => '4.9',
+        'review_count'          => '120',
+        'best_rating'           => '5',
+        'worst_rating'          => '1',
+    ],
 ];

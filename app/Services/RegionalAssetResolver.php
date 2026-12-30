@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\City;
 use App\Models\District;
+use Illuminate\Support\Facades\Cache;
 
 class RegionalAssetResolver
 {
@@ -39,17 +40,28 @@ class RegionalAssetResolver
             $folder = 'jakarta';
         }
 
-        $publicDir = public_path("assets/wilayah/{$folder}");
-        if (file_exists($publicDir) && is_dir($publicDir)) {
-            $files = scandir($publicDir);
-            $validFiles = [];
-            foreach ($files as $file) {
-                if ($file === '.' || $file === '..') continue;
+        // Cache scandir() directory listing for 24h to eliminate repeated synchronous disk I/O
+        $validFiles = Cache::remember("wilayah_dir_files_{$folder}_v1", 86400, function () use ($folder) {
+            $publicDir = public_path("assets/wilayah/{$folder}");
+            if (!is_dir($publicDir)) {
+                return [];
+            }
+
+            $list = [];
+            foreach (scandir($publicDir) ?: [] as $file) {
+                if ($file === '.' || $file === '..') {
+                    continue;
+                }
                 $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
-                if (in_array($ext, ['webp', 'jpg', 'jpeg', 'png'])) {
-                    $validFiles[] = $file;
+                if (in_array($ext, ['webp', 'jpg', 'jpeg', 'png'], true)) {
+                    $list[] = $file;
                 }
             }
+
+            return $list;
+        });
+
+        if (!empty($validFiles)) {
 
             // Search Strategy 1: Match by City Slug or City Name
             $keywords = array_filter([
