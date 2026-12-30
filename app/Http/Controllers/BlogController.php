@@ -314,18 +314,25 @@ class BlogController extends Controller
             ? Article::select(Article::LIST_COLUMNS)->whereIn('id', $relatedIds)->get()
             : collect();
 
-        $citiesData = Cache::remember('active_cities_12_v2', 86400, function () {
-            return \App\Models\City::where('is_active', true)
+        $citiesData = Cache::remember('active_priority_cities_v1', 86400, function () {
+            $targetSlugs = config('seo.blog_target_city_slugs', [
+                'jakarta-selatan', 'jakarta-timur', 'jakarta-barat', 'jakarta-pusat',
+                'jakarta-utara', 'tangerang-selatan', 'bekasi', 'depok',
+            ]);
+            $rows = \App\Models\City::where('is_active', true)
+                ->whereIn('slug', $targetSlugs)
                 ->select(['id', 'name', 'slug'])
-                ->orderBy('sort_order')
-                ->take(12)
                 ->get()
-                ->map(fn($c) => [
-                    'id'   => $c->id,
-                    'name' => $c->name,
-                    'slug' => $c->slug,
-                ])
-                ->toArray();
+                ->keyBy('slug');
+
+            $ordered = [];
+            foreach ($targetSlugs as $slug) {
+                if (isset($rows[$slug])) {
+                    $c = $rows[$slug];
+                    $ordered[] = ['id' => $c->id, 'name' => $c->name, 'slug' => $c->slug];
+                }
+            }
+            return $ordered;
         });
         $cities = collect($citiesData)->map(fn($item) => (object) $item);
 

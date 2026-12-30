@@ -138,7 +138,11 @@ class SitemapController extends Controller
         $this->prepareCanonicalUrls();
         $content = Cache::remember(self::CACHE_KEYS['sitemap_services'], 86400, function () {
             $categories = ServiceCategory::where('is_active', true)->get();
-            $cities = City::where('is_active', true)->whereNotIn('slug', $this->aliasSlugs)->get();
+            $tier1Slugs = config('seo.tier1_city_slugs', []);
+            $cities = City::where('is_active', true)
+                ->whereNotIn('slug', $this->aliasSlugs)
+                ->whereIn('slug', $tier1Slugs)
+                ->get();
             $sectors = ServiceSector::where('is_active', true)->get();
             $aliases = \App\Models\ServiceAlias::active()
                 ->landingPage()
@@ -161,8 +165,10 @@ class SitemapController extends Controller
         $this->prepareCanonicalUrls();
         $content = Cache::remember(self::CACHE_KEYS['sitemap_cities'], 86400, function () {
             $cities = City::where('is_active', true)->whereNotIn('slug', $this->aliasSlugs)->orderBy('sort_order')->orderBy('name')->get();
+            $tier1Slugs = config('seo.tier1_city_slugs', []);
+            $tier1Cities = $cities->whereIn('slug', $tier1Slugs)->values();
             $propertyTypes = PropertyType::where('is_active', true)->get();
-            return view('sitemap-cities', compact('cities', 'propertyTypes'))->render();
+            return view('sitemap-cities', compact('cities', 'tier1Cities', 'propertyTypes'))->render();
         });
 
         return response(trim($content), 200)->header('Content-Type', 'text/xml; charset=utf-8');
@@ -257,10 +263,9 @@ class SitemapController extends Controller
     {
         $this->prepareCanonicalUrls();
         $content = Cache::remember(self::CACHE_KEYS['sitemap_clusters'], 86400, function () {
-            $clusters   = ResidentialCluster::indexable()->orderBy('sort_order')->get();
-            $categories = ServiceCategory::where('is_active', true)->orderBy('sort_order')->get();
+            $clusters = ResidentialCluster::indexable()->orderBy('sort_order')->get();
 
-            return view('sitemap-clusters', compact('clusters', 'categories'))->render();
+            return view('sitemap-clusters', compact('clusters'))->render();
         });
 
         return response(trim($content), 200)->header('Content-Type', 'text/xml; charset=utf-8');

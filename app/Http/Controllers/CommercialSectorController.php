@@ -112,7 +112,7 @@ class CommercialSectorController extends Controller
      */
     public function showSectorCity(string $sectorSlug, string $citySlug)
     {
-        $cacheKey = "sector_city_v5_{$sectorSlug}_{$citySlug}";
+        $cacheKey = "sector_city_v6_{$sectorSlug}_{$citySlug}";
 
         $html = Cache::remember($cacheKey, 86400, function () use ($sectorSlug, $citySlug) {
             $sector = ServiceSector::where('slug', $sectorSlug)
@@ -148,11 +148,15 @@ class CommercialSectorController extends Controller
 
             $faqs = Faq::where('is_active', true)->take(4)->get();
 
+            $tier1Slugs = config('seo.tier1_city_slugs', []);
+            $isIndexable = in_array($city->slug, $tier1Slugs, true);
+
             $seo = [
-                'title'       => "Jasa Plumbing {$sector->sector_name} di {$city->full_name} - Rootera B2B",
-                'description' => "Spesialis pelancaran pipa tersumbat & kontrak maintenance {$sector->sector_name} di {$city->full_name}. Layanan darurat 24 Jam, Faktur Pajak PPN & garansi resmi.",
-                'canonical'   => url("/sektor-plumbing/{$sector->slug}/{$city->slug}"),
-                'og_image'    => $sector->image_url,
+                'title'        => "Jasa Plumbing {$sector->sector_name} di {$city->full_name} - Rootera B2B",
+                'description'  => "Spesialis pelancaran pipa tersumbat & kontrak maintenance {$sector->sector_name} di {$city->full_name}. Layanan darurat 24 Jam, Faktur Pajak PPN & garansi resmi.",
+                'canonical'    => url("/sektor-plumbing/{$sector->slug}/{$city->slug}"),
+                'og_image'     => $sector->image_url,
+                'is_indexable' => $isIndexable,
             ];
 
             return view('pages.b2b.sector-detail', compact(

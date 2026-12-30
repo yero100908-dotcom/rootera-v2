@@ -105,7 +105,7 @@ class PropertyTypeController extends Controller
      */
     public function showCity(string $slug, string $citySlug)
     {
-        $html = Cache::remember("property_city_v5_{$slug}_{$citySlug}", 86400, function () use ($slug, $citySlug) {
+        $html = Cache::remember("property_city_v6_{$slug}_{$citySlug}", 86400, function () use ($slug, $citySlug) {
             $property = PropertyType::where('slug', $slug)
                 ->where('is_active', true)
                 ->firstOrFail();
@@ -144,11 +144,15 @@ class PropertyTypeController extends Controller
 
             $faqs = Faq::where('is_active', true)->take(4)->get();
 
+            $tier1Slugs = config('seo.tier1_city_slugs', []);
+            $isIndexable = in_array($city->slug, $tier1Slugs, true);
+
             $seo = [
-                'title'       => "Jasa Pelancaran Saluran Mampet {$property->name} di {$city->full_name} - Rootera",
-                'description' => "Tukang pelancar saluran tersumbat terdekat untuk {$property->name} di {$city->full_name}. Respon cepat ({$city->estimated_arrival}), tanpa bongkar ubin, & garansi resmi 30 hari.",
-                'canonical'   => url("/solusi-properti/{$property->slug}/{$city->slug}"),
-                'og_image'    => asset('images/JnJ.webp'),
+                'title'        => "Jasa Pelancaran Saluran Mampet {$property->name} di {$city->full_name} - Rootera",
+                'description'  => "Tukang pelancar saluran tersumbat terdekat untuk {$property->name} di {$city->full_name}. Respon cepat ({$city->estimated_arrival}), tanpa bongkar ubin, & garansi resmi 30 hari.",
+                'canonical'    => url("/solusi-properti/{$property->slug}/{$city->slug}"),
+                'og_image'     => asset('images/JnJ.webp'),
+                'is_indexable' => $isIndexable,
             ];
 
             return view('pages.property.show', compact(

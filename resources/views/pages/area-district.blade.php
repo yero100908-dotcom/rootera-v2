@@ -186,21 +186,61 @@ $districtBreadcrumbs = [
   ]
 ];
 
-// Structured FAQ Data for Rich Results Schema
-$districtFaqs = [
+// Structured FAQ Data: 2 hyper-local district FAQs + 3 relevant DB FAQs (synced between HTML & JSON-LD)
+$districtLandmarksRaw = collect($district->landmarks ?? [])
+    ->map(fn($lm) => is_array($lm) ? trim((string) ($lm['name'] ?? ($lm['title'] ?? ''))) : trim((string) $lm))
+    ->filter()
+    ->take(3)
+    ->values()
+    ->all();
+$districtFirstIssue = collect($district->typical_issues ?? [])
+    ->filter(fn($it) => !empty($it))
+    ->first();
+$districtIssueText = is_array($districtFirstIssue)
+    ? trim((string) ($districtFirstIssue['issue'] ?? ($districtFirstIssue['title'] ?? '')))
+    : trim((string) $districtFirstIssue);
+$districtSolutionText = is_array($districtFirstIssue)
+    ? trim((string) ($districtFirstIssue['solution'] ?? ($districtFirstIssue['detail'] ?? ($districtFirstIssue['description'] ?? ''))))
+    : '';
+$districtLandmarkSnippet = !empty($districtLandmarksRaw)
+    ? ' termasuk kawasan ' . implode(', ', $districtLandmarksRaw)
+    : '';
+$hubNameText = isset($physicalHub['name']) ? $physicalHub['name'] : "posko armada {$cityNameClean}";
+
+$hyperLocalFaqAnswer2 = $districtIssueText !== ''
+    ? "Di Kecamatan {$districtName}, {$cityNameClean}, keluhan yang paling sering ditangani tim kami adalah: {$districtIssueText}. " . ($districtSolutionText !== '' ? $districtSolutionText : 'Penanganan dilakukan secara mekanis dengan mesin rotary spiral RIDGID dan hydro-jetting tanpa membongkar keramik.')
+    : "Di Kecamatan {$districtName}, {$cityNameClean}" . (!empty($district->soil_water_profile) ? ' (' . lcfirst(rtrim((string) $district->soil_water_profile, '.')) . ')' : '') . ", masalah umum meliputi wastafel berlemak, floor drain tersumbat rambut/sabun, serta drainase utama yang lambat surut. Seluruhnya ditangani mekanis tanpa bongkar lantai (bukan sedot WC).";
+
+$hyperLocalFaqs = [
     [
-        'question' => 'Berapa lama estimasi teknisi tiba di area Kecamatan ' . $districtName . '?',
-        'answer' => 'Teknisi Rootera disiagakan di posko armada ' . $districtName . ' dengan estimasi kedatangan ' . ($district->estimated_arrival ?? '20-35 Menit') . ' setelah pemesanan dikonfirmasi via WhatsApp CS 24 jam.'
+        'question' => "Berapa lama estimasi teknisi tiba di area Kecamatan {$districtName}{$districtLandmarkSnippet}?",
+        'answer'   => "Armada teknisi Rootera disiagakan dari {$hubNameText} dengan estimasi kedatangan " . ($district->estimated_arrival ?? '20-35 Menit') . " ke seluruh wilayah Kecamatan {$districtName}, {$cityNameClean}{$districtLandmarkSnippet} setelah konfirmasi jadwal via WhatsApp 24 jam."
     ],
     [
-        'question' => 'Apakah pengerjaan di Kecamatan ' . $districtName . ' membutuhkan pembongkaran lantai?',
-        'answer' => 'Tanpa Bongkar Keramik. Kami menggunakan mesin rotary kabel spiral baja fleksibel buatan USA yang menembus lekukan pipa (P-Trap/S-Trap) tanpa merusak keramik atau ubin rumah Anda.'
+        'question' => "Apa penyebab saluran mampet yang paling sering ditemui di Kecamatan {$districtName}?",
+        'answer'   => $hyperLocalFaqAnswer2,
     ],
-    [
-        'question' => 'Bagaimana garansi layanan untuk wilayah ' . $districtName . '?',
-        'answer' => 'Seluruh pengerjaan pelancaran saluran di ' . $districtName . ' dilengkapi Garansi Resmi 30 Hari pasca pengerjaan dengan skema Tuntas Baru Bayar.'
-    ]
 ];
+
+$dbFaqItems = collect($faqs ?? [])
+    ->reject(function ($f) use ($isSumselArea) {
+        $q = strtolower(strip_tags((string) ($f->question ?? '')));
+        $a = strtolower(strip_tags((string) ($f->answer ?? '')));
+        if ($isSumselArea && (str_contains($q, 'cctv') || str_contains($q, 'kamera') || str_contains($a, 'cctv') || str_contains($a, 'kamera'))) {
+            return true;
+        }
+        return false;
+    })
+    ->take(3)
+    ->map(fn($f) => [
+        'question' => trim(strip_tags((string) $f->question)),
+        'answer'   => trim(strip_tags((string) $f->answer)),
+    ])
+    ->filter(fn($f) => $f['question'] !== '' && $f['answer'] !== '')
+    ->values()
+    ->all();
+
+$districtFaqs = array_merge($hyperLocalFaqs, $dbFaqItems);
 
 $faqSchemaEntities = [];
 foreach ($districtFaqs as $fItem) {
@@ -828,13 +868,20 @@ $graphSchema = [
             <p class="text-xs sm:text-sm text-slate-600 mt-1">Armada teknisi Rootera (PT Jawa Jaya Group) juga siaga melayani kecamatan sekitar:</p>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
             @foreach($siblingDistricts as $sDist)
             <a href="{{ url('/jasa-saluran-mampet/' . $citySlug . '/' . $sDist->slug) }}"
                class="bg-white hover:bg-emerald-600 hover:text-white hover:border-emerald-600 text-slate-800 font-semibold text-xs p-3 rounded-lg border border-slate-200 text-center transition-colors truncate">
                 {{ $sDist->name }}
             </a>
             @endforeach
+        </div>
+
+        <div class="mt-6 text-center">
+            <a href="{{ url('/jasa-saluran-mampet/' . $citySlug) }}"
+               class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emerald-700 hover:text-emerald-800 hover:underline">
+                &larr; Lihat Semua Kecamatan di {{ $cityNameClean }}
+            </a>
         </div>
     </div>
 </section>

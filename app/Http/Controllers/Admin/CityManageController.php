@@ -138,7 +138,7 @@ class CityManageController extends Controller
         Cache::forget('area_directory_index_v5');
         Cache::forget('home_page_html_v7');
         Cache::forget('navbar_province_hubs_v1');
-        Cache::forget('active_cities_12_v2');
+        Cache::forget('active_priority_cities_v1');
         Cache::forget('diagnostic_cities_v1');
         Cache::forget('sitemap_cities_xml_v5');
         Cache::forget('sitemap_pages_xml_v5');

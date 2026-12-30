@@ -338,9 +338,11 @@ class AreaServiceController extends Controller
 
             $heroImage = $this->assetResolver->resolveHeroImage($city, $district);
 
-            $siblingDistricts = $city->districts->filter(function ($d) use ($district) {
-                return $d->id !== $district->id;
-            })->take(12)->values();
+            $siblingDistricts = $city->districts
+                ->filter(fn ($d) => $d->id !== $district->id)
+                ->sortByDesc(fn ($d) => (int) $d->is_indexable)
+                ->take(6)
+                ->values();
 
             $siblingCities = City::where('province_id', $city->province_id)
                 ->where('id', '!=', $city->id)
@@ -392,6 +394,7 @@ class AreaServiceController extends Controller
                 ->when($isSumselArea, function ($q) {
                     $q->whereRaw("LOWER(question) NOT LIKE '%cctv%' AND LOWER(question) NOT LIKE '%kamera%' AND LOWER(answer) NOT LIKE '%cctv%' AND LOWER(answer) NOT LIKE '%kamera%'");
                 })
+                ->orderByDesc('is_featured_home')
                 ->orderBy('sort_order')
                 ->take(5)
                 ->get();
