@@ -112,8 +112,8 @@ class GenerateSitemapCommand extends Command
         // ── Build the requested sitemap(s) ───────────────────────────────────
         $generatedFiles = [];
 
-        if ($only === 'all' || $only === 'static') {
-            $generatedFiles[] = $this->buildStaticSitemap($dryRun);
+        if ($only === 'static') {
+            $this->warn('ℹ️  sitemap-static.xml dinonaktifkan karena 4 URL di dalamnya sudah dicakup sitemap-pages.xml, sitemap-cities.xml, dan sitemap-gallery.xml.');
         }
 
         if ($only === 'all' || $only === 'services') {
@@ -125,7 +125,7 @@ class GenerateSitemapCommand extends Command
             $generatedFiles = array_merge($generatedFiles, $pseoFiles);
         }
 
-        if ($only === 'all' || $only === 'articles') {
+        if ($only === 'articles') {
             $generatedFiles[] = $this->buildArticlesSitemap($dryRun);
         }
 
@@ -210,6 +210,8 @@ class GenerateSitemapCommand extends Command
 
         $aliases = \App\Models\ServiceAlias::active()
             ->landingPage()
+            ->where('slug', 'not like', '%kuras-toren%')
+            ->where('slug', 'not like', '%cuci-toren%')
             ->with('serviceCategory')
             ->get();
 
@@ -223,8 +225,10 @@ class GenerateSitemapCommand extends Command
         }
 
         $sectors = \App\Models\ServiceSector::where('is_active', true)->get();
+        $tier1Slugs = config('seo.tier1_city_slugs', []);
         $sectorCities = City::where('is_active', true)
             ->whereNotIn('slug', self::ALIAS_SLUGS)
+            ->whereIn('slug', $tier1Slugs)
             ->get();
 
         foreach ($sectors as $sec) {
@@ -376,12 +380,12 @@ class GenerateSitemapCommand extends Command
      */
     protected function buildClustersSitemapFile(bool $dryRun): string
     {
-        $clusters   = ResidentialCluster::indexable()->orderBy('sort_order')->get();
-        $categories = ServiceCategory::where('is_active', true)->orderBy('sort_order')->get();
+        $clusters = ResidentialCluster::indexable()->orderBy('sort_order')->get();
 
         $entries = [];
 
-        // Cluster landing pages (/area-perumahan/{slug})
+        // Cluster landing pages only (/area-perumahan/{slug})
+        // Cluster × Category intersection pages are noindex, follow to prevent thin cannibalization.
         foreach ($clusters as $cluster) {
             $entries[] = [
                 'loc'        => $this->baseUrl . '/area-perumahan/' . $cluster->slug,
@@ -391,22 +395,7 @@ class GenerateSitemapCommand extends Command
             ];
         }
 
-        // Cluster × Category intersection pages (/area-perumahan/{clusterSlug}/{categorySlug})
-        foreach ($clusters as $cluster) {
-            foreach ($categories as $cat) {
-                $entries[] = [
-                    'loc'        => $this->baseUrl . '/area-perumahan/' . $cluster->slug . '/' . $cat->slug,
-                    'priority'   => '0.55',
-                    'changefreq' => 'monthly',
-                    'lastmod'    => ($cluster->updated_at ?? now())->tz('UTC')->toAtomString(),
-                ];
-            }
-        }
-
-        $this->info("📄 sitemap-clusters.xml — "
-            . count($clusters) . " clusters × "
-            . count($categories) . " categories = "
-            . count($entries) . " total URLs");
+        $this->info("📄 sitemap-clusters.xml — " . count($clusters) . " indexable cluster landing pages (cluster×service excluded)");
 
         return $this->writeXml('sitemap-clusters.xml', $entries, $dryRun);
     }

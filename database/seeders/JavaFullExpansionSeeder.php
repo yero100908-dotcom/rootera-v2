@@ -85,9 +85,16 @@ class JavaFullExpansionSeeder extends Seeder
                     ? true
                     : (bool) ($region['has_physical_branch'] ?? false);
 
+                $cleanRegionName = trim((string) preg_replace(
+                    '/^' . preg_quote((string) $region['type'], '/') . '\s+/i',
+                    '',
+                    trim((string) $region['name'])
+                ));
                 $cityPayload = [
                     'province_id'         => $province->id,
-                    'name'                => $existingCity ? $existingCity->name : $region['name'],
+                    'name'                => $existingCity
+                        ? trim((string) preg_replace('/^' . preg_quote((string) $existingCity->type, '/') . '\s+/i', '', trim((string) $existingCity->name)))
+                        : $cleanRegionName,
                     'type'                => $existingCity ? $existingCity->type : $region['type'],
                     'whatsapp_number'     => $centralWa,
                     'phone_number'        => $centralWa,

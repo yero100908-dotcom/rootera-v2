@@ -398,7 +398,13 @@
             </h2>
             <a href="{{ route('area-layanan') }}" class="text-xs font-bold text-emerald-700 hover:underline">Lihat Seluruh Area Layanan &rarr;</a>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+            @if(isset($cluster->city) && $cluster->city && isset($cluster->district) && $cluster->district)
+            <a href="{{ url('/jasa-saluran-mampet/' . $cluster->city->slug . '/' . $cluster->district->slug) }}" class="bg-white border border-emerald-200 hover:border-emerald-600 rounded-lg p-4 flex items-center justify-between transition-colors">
+                <span class="font-semibold text-emerald-800">Kecamatan {{ $cluster->district->name }}</span>
+                <span class="font-mono text-emerald-700 font-bold">&rarr;</span>
+            </a>
+            @endif
             @if(isset($cluster->city) && $cluster->city)
             <a href="{{ url('/jasa-saluran-mampet/' . $cluster->city->slug) }}" class="bg-white border border-slate-200 hover:border-emerald-600 rounded-lg p-4 flex items-center justify-between transition-colors">
                 <span class="font-semibold text-slate-900">Cabang {{ $cluster->city->name }}</span>

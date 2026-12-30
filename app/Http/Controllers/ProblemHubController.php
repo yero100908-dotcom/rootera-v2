@@ -15,7 +15,23 @@ class ProblemHubController extends Controller
 {
     public function show(string $problemSlug, ?string $citySlug = null)
     {
-        $cacheKey = "problem_hub_v5_{$problemSlug}_" . ($citySlug ?? 'all');
+        if ($citySlug !== null && trim($citySlug) !== '') {
+            $aliasMap = [
+                'tangerang-kota' => 'tangerang',
+                'kab-tangerang'  => 'kabupaten-tangerang',
+                'cikarang'       => 'kabupaten-bekasi',
+                'karawang'       => 'kabupaten-karawang',
+                'sleman'         => 'kabupaten-sleman',
+                'sidoarjo'       => 'kabupaten-sidoarjo',
+                'gresik'         => 'surabaya',
+                'solo'           => 'surakarta',
+            ];
+            $normalizedCitySlug = $aliasMap[strtolower(trim($citySlug))] ?? strtolower(trim($citySlug));
+
+            return redirect(url('/jasa-saluran-mampet/' . $normalizedCitySlug), 301);
+        }
+
+        $cacheKey = "problem_hub_v5_{$problemSlug}_all";
 
         $html = Cache::remember($cacheKey, 86400, function () use ($problemSlug, $citySlug) {
             $problems = [

@@ -79,19 +79,25 @@ if (isset($knownCityFallbacks[$citySlug])) {
     $fallbackLng = (isset($city) && !empty($city->longitude)) ? (float)$city->longitude : 106.8627125;
 }
 
-$hasRealPhysicalBranch = isset($city) && is_object($city)
-    && (bool) ($city->has_physical_branch ?? false)
-    && !empty($city->street_address)
-    && !str_contains((string) $city->street_address, '(Pos Cabang');
+$hasVerifiedOffice = (bool) ($physicalHub['is_verified_office'] ?? false);
+$mapsCidUrl = (string) config('seo.google_maps_cid_url', 'https://maps.google.com/?cid=16012437648585635749');
+$instagramUrl = (string) config('seo.instagram_profile_url', 'https://www.instagram.com/rootera_plumbing/');
 
-$cityAddress = [
-  "@type" => "PostalAddress",
-  "streetAddress" => (isset($city) && !empty($city->street_address)) ? $city->street_address : $fallbackStreet,
-  "addressLocality" => (isset($city) && !empty($city->district_locality)) ? $city->district_locality : $fallbackLocality,
-  "addressRegion" => $cityProvName,
-  "postalCode" => (isset($city) && !empty($city->postal_code)) ? $city->postal_code : $fallbackPostal,
-  "addressCountry" => "ID"
-];
+$cityAddress = $hasVerifiedOffice
+  ? [
+      "@type" => "PostalAddress",
+      "streetAddress" => $physicalHub['street_address'] ?? ((isset($city) && !empty($city->street_address)) ? $city->street_address : $fallbackStreet),
+      "addressLocality" => (isset($city) && !empty($city->district_locality)) ? $city->district_locality : $fallbackLocality,
+      "addressRegion" => $cityProvName,
+      "postalCode" => (isset($city) && !empty($city->postal_code)) ? $city->postal_code : $fallbackPostal,
+      "addressCountry" => "ID"
+    ]
+  : [
+      "@type" => "PostalAddress",
+      "addressLocality" => $cityNameClean,
+      "addressRegion" => $cityProvName,
+      "addressCountry" => "ID"
+    ];
 
 $areaServedList = [
   [
@@ -179,10 +185,10 @@ $cityBusinessSchema = [
   "alternateName" => ["Rootera " . $cityNameClean, "Jasa Perbaikan Pipa Mampet " . $cityNameClean, "Tukang Pipa Mampet " . $cityNameClean],
   "description" => $seo['description'] ?? "Pusat layanan perbaikan saluran pipa mampet 24 jam di {$cityNameClean} bergaransi resmi tanpa bongkar.",
   "url" => $cityCanonical,
-  "hasMap" => "https://maps.google.com/?cid=16012437648585635749",
+  "hasMap" => $mapsCidUrl,
   "sameAs" => [
-    "https://maps.google.com/?cid=16012437648585635749",
-    "https://www.instagram.com/rootera_plumbing/"
+    $mapsCidUrl,
+    $instagramUrl
   ],
   "telephone" => "+" . $cityBranchPhone,
   "logo" => asset('images/brand/logo-utama-rooteraplumbing-jasa-saluran-pipa-mampet.webp'),
@@ -194,13 +200,6 @@ $cityBusinessSchema = [
     "url" => url('/')
   ],
   "areaServed" => $areaServedList,
-  "aggregateRating" => [
-    "@type" => "AggregateRating",
-    "ratingValue" => (string) ($city->rating_value ?? 4.9),
-    "reviewCount" => (string) ($city->review_count ?? 85),
-    "bestRating" => "5",
-    "worstRating" => "1"
-  ],
   "openingHoursSpecification" => [
     [
       "@type" => "OpeningHoursSpecification",
@@ -224,10 +223,18 @@ $cityBusinessSchema["geo"] = [
   "latitude" => $latVal,
   "longitude" => $lngVal
 ];
-if ($hasRealPhysicalBranch) {
-  $cityBusinessSchema["address"] = $cityAddress;
+$cityBusinessSchema["address"] = $cityAddress;
+
+$ratingCfg = config('seo.aggregate_rating', []);
+if (!empty($ratingCfg['emit_on_city_district'])) {
+    $cityBusinessSchema["aggregateRating"] = [
+        "@type" => "AggregateRating",
+        "ratingValue" => (string) ($ratingCfg['rating_value'] ?? '4.9'),
+        "reviewCount" => (string) ($ratingCfg['review_count'] ?? '120'),
+        "bestRating" => (string) ($ratingCfg['best_rating'] ?? '5'),
+        "worstRating" => (string) ($ratingCfg['worst_rating'] ?? '1'),
+    ];
 }
-$cityBusinessSchema["hasMap"] = "https://maps.google.com/?cid=16012437648585635749";
 
 $cityBreadcrumbs = [
   "@type" => "BreadcrumbList",
@@ -415,6 +422,15 @@ $graphSchema = [
         </div>
     </div>
 </section>
+
+{{-- ========================================================================= --}}
+{{-- 1.5. GEO DIRECT ANSWER & TABEL PERBANDINGAN METODE                        --}}
+{{-- ========================================================================= --}}
+<x-method-comparison-table
+    :areaName="$cityName"
+    :estimatedArrival="$city->estimated_arrival ?? '25–45 Menit'"
+    :excludeCctv="$isSumselArea"
+/>
 
 {{-- ========================================================================= --}}
 {{-- 2. ESTIMASI BIAYA & POPULAR HIGHLIGHT (PURE WHITE #FFFFFF)                --}}
@@ -999,7 +1015,11 @@ $graphSchema = [
                         {{ $physicalHub['name'] }}
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        <strong>Area / Alamat Operasional:</strong> {{ $physicalHub['full_address'] }}<br>
+                        @if(!empty($physicalHub['is_verified_office']))
+                            <strong>Alamat Kantor / Workshop:</strong> {{ $physicalHub['full_address'] }}<br>
+                        @else
+                            <strong>Area Operasional:</strong> {{ $physicalHub['coverage_region'] }} (Armada Panggilan / Service Area Business)<br>
+                        @endif
                         <strong>Radius Siaga Layanan:</strong> Hingga {{ $physicalHub['radius_km'] }} KM (Cakupan: {{ $physicalHub['coverage_region'] }})
                     </p>
                     <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-300 font-semibold">

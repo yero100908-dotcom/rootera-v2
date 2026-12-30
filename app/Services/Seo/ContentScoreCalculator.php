@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\Model;
 final class ContentScoreCalculator
 {
     public const THRESHOLD = 70;
+    public const MAX_SCORE_WITHOUT_GALLERY = 65;
 
     public const MIN_LANDMARKS     = 3;
     public const MIN_ISSUES        = 2;
@@ -40,7 +41,15 @@ final class ContentScoreCalculator
             'coordinates' => ($model->latitude !== null && $model->longitude !== null) ? 10 : 0,
         ];
 
-        return ['score' => array_sum($breakdown), 'breakdown' => $breakdown];
+        $rawScore = array_sum($breakdown);
+
+        // Anti-doorway hardening: pages without real linked ProjectGallery proof
+        // cannot auto-pass THRESHOLD purely from templated intro text + coordinates.
+        $score = $galleryCount >= 1
+            ? $rawScore
+            : min($rawScore, self::MAX_SCORE_WITHOUT_GALLERY);
+
+        return ['score' => $score, 'breakdown' => $breakdown];
     }
 
     /**

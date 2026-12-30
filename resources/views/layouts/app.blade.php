@@ -5,12 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-NW5VLV9R');</script>
+    <!-- Google Tag Manager (Deferred with 0ms dataLayer buffer so zero events are lost) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+      (function() {
+        var gtmLoaded = false;
+        function loadGTM() {
+          if (gtmLoaded) return;
+          gtmLoaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NW5VLV9R';
+          document.head.appendChild(s);
+        }
+        var events = ['scroll', 'pointerdown', 'touchstart', 'mousemove', 'keydown'];
+        events.forEach(function(e) {
+          window.addEventListener(e, loadGTM, { once: true, passive: true });
+        });
+        setTimeout(loadGTM, 2500);
+      })();
+    </script>
     <!-- End Google Tag Manager -->
 
     <!-- Yandex Webmaster Verification -->
@@ -125,24 +140,24 @@
     @php
         $defaultOgImage = secure_url('images/og/rootera-default.jpg');
 
-        // Resolve title
+        // Resolve title (decode once to prevent &amp;amp; when child views use @section('meta_title', $str))
         if (View::hasSection('meta_title')) {
-            $effectiveTitle = trim(View::getSection('meta_title'));
+            $effectiveTitle = html_entity_decode(trim(View::getSection('meta_title')), ENT_QUOTES, 'UTF-8');
         } elseif (!empty($seo['title'])) {
-            $effectiveTitle = $seo['title'];
+            $effectiveTitle = html_entity_decode((string) $seo['title'], ENT_QUOTES, 'UTF-8');
         } elseif (request()->routeIs('home') || request()->path() === '/') {
             $effectiveTitle = 'Rootera Plumbing — Jasa Saluran Pipa Mampet No. 1 & Tanpa Bongkar';
         } else {
-            $effectiveTitle = $title ?? 'Rootera Plumbing - Jasa Saluran Pipa Mampet & Deteksi CCTV 24 Jam';
+            $effectiveTitle = html_entity_decode((string) ($title ?? 'Rootera Plumbing - Jasa Saluran Pipa Mampet & Deteksi CCTV 24 Jam'), ENT_QUOTES, 'UTF-8');
         }
 
         // Resolve description
         if (View::hasSection('meta_description')) {
-            $effectiveDescription = trim(View::getSection('meta_description'));
+            $effectiveDescription = html_entity_decode(trim(View::getSection('meta_description')), ENT_QUOTES, 'UTF-8');
         } elseif (!empty($seo['description'])) {
-            $effectiveDescription = $seo['description'];
+            $effectiveDescription = html_entity_decode((string) $seo['description'], ENT_QUOTES, 'UTF-8');
         } else {
-            $effectiveDescription = 'Layanan pelancaran pipa mampet, deteksi pipa bocor, dan inspeksi kamera CCTV 24 jam bergaransi.';
+            $effectiveDescription = 'Layanan pelancaran saluran pipa mampet tanpa bongkar keramik (bergaransi 30 hari) serta inspeksi visual kamera CCTV pipa 24 jam.';
         }
 
         // Resolve OG Image

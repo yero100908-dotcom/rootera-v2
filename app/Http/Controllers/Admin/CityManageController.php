@@ -122,19 +122,24 @@ class CityManageController extends Controller
     protected function invalidateCityCache(string $slug, ?string $oldSlug = null, ?string $provinceSlug = null, ?string $oldProvinceSlug = null): void
     {
         Cache::forget("pseo_city_show_v13_{$slug}");
+        \App\Http\Middleware\CheckActiveRegionAndService::forgetCity($slug);
         if ($oldSlug && $oldSlug !== $slug) {
             Cache::forget("pseo_city_show_v13_{$oldSlug}");
+            \App\Http\Middleware\CheckActiveRegionAndService::forgetCity($oldSlug);
         }
         if ($provinceSlug) {
-            Cache::forget("area_region_v4_{$provinceSlug}");
+            Cache::forget("area_region_v5_{$provinceSlug}");
+            \App\Http\Middleware\CheckActiveRegionAndService::forgetProvince($provinceSlug);
         }
         if ($oldProvinceSlug && $oldProvinceSlug !== $provinceSlug) {
-            Cache::forget("area_region_v4_{$oldProvinceSlug}");
+            Cache::forget("area_region_v5_{$oldProvinceSlug}");
+            \App\Http\Middleware\CheckActiveRegionAndService::forgetProvince($oldProvinceSlug);
         }
-        Cache::forget('area_directory_index_v4');
-        Cache::forget('home_page_html_v6');
-        Cache::forget('navbar_lampung_cities_v2');
-        Cache::forget('navbar_sumsel_cities_v1');
+        Cache::forget('area_directory_index_v5');
+        Cache::forget('home_page_html_v7');
+        Cache::forget('navbar_province_hubs_v1');
+        Cache::forget('active_priority_cities_v1');
+        Cache::forget('diagnostic_cities_v1');
         Cache::forget('sitemap_cities_xml_v5');
         Cache::forget('sitemap_pages_xml_v5');
         Cache::forget('sitemap_index_xml_v5');
@@ -147,7 +152,8 @@ class CityManageController extends Controller
     {
         Cache::forget("pseo_district_show_v10_{$citySlug}_{$districtSlug}");
         Cache::forget("pseo_city_show_v13_{$citySlug}");
-        Cache::forget('area_directory_index_v4');
+        Cache::forget("diagnostic_districts_v1_{$citySlug}");
+        Cache::forget('area_directory_index_v5');
         Cache::forget('sitemap_districts_xml_v5');
     }
 }

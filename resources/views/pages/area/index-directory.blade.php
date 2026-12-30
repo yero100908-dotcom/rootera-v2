@@ -79,6 +79,11 @@ $directorySchema = [
             if (!q) return true;
             return haystack.includes(q);
         },
+        haystackMatchesDistrict(haystack) {
+            const q = this.norm(this.search);
+            if (!q) return false;
+            return haystack.includes(q);
+        },
         matchesProvince(provSlug) {
             if (this.activeTab !== "all" && this.activeTab !== provSlug) return false;
             const q = this.norm(this.search);
@@ -214,7 +219,69 @@ $directorySchema = [
         </div>
     </section>
 
-    {{-- 2. ALL 8 PROVINCES SSR DIRECTORY GRID --}}
+    {{-- 1.5. PRIORITY HUB SECTION: DKI JAKARTA & JABODETABEK (LINK EQUITY FOCUS) --}}
+    @php
+        $priorityDkiSlugs = config('seo.dki_jakarta_slugs', []);
+        $priorityBodeSlugs = config('seo.bodetabek_slugs', []);
+        $allCitiesFlat = $provinces->flatMap(fn($p) => $p->cities);
+        $priorityDkiCities = $allCitiesFlat->whereIn('slug', $priorityDkiSlugs)->values();
+        $priorityBodeCities = $allCitiesFlat->whereIn('slug', $priorityBodeSlugs)->values();
+        $priorityDkiDistricts = $priorityDkiCities->flatMap(function ($c) {
+            return $c->districts->where('is_indexable', true)->map(fn($d) => [
+                'city_slug' => $c->slug,
+                'city_name' => $c->name,
+                'slug'      => $d->slug,
+                'name'      => $d->name,
+            ]);
+        })->take(24)->values();
+    @endphp
+    @if($priorityDkiCities->isNotEmpty() || $priorityBodeCities->isNotEmpty())
+    <section class="py-10 bg-white border-b border-[#E2E8F0]" aria-labelledby="priority-jabodetabek-heading">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[#059669] text-[10px] font-bold uppercase tracking-wider mb-1.5">
+                        Area Prioritas Utama
+                    </span>
+                    <h2 id="priority-jabodetabek-heading" class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
+                        DKI Jakarta &amp; Jabodetabek (Siaga Cepat 24 Jam)
+                    </h2>
+                </div>
+                <p class="text-xs text-[#475569] max-w-md">
+                    Akses langsung ke hub kota dan kecamatan prioritas di DKI Jakarta serta kota penyangga Jabodetabek.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+                @foreach($priorityDkiCities->concat($priorityBodeCities) as $pCity)
+                    <a href="{{ route('area.city', $pCity->slug) }}"
+                       class="bg-[#F8FAFC] hover:bg-emerald-50 border border-[#E2E8F0] hover:border-[#059669] rounded-lg px-3 py-2.5 text-xs font-bold text-[#0F172A] hover:text-[#059669] transition-colors flex items-center justify-between gap-1">
+                        <span class="truncate">{{ $pCity->name }}</span>
+                        <span class="text-[#059669] shrink-0">&rarr;</span>
+                    </a>
+                @endforeach
+            </div>
+
+            @if($priorityDkiDistricts->isNotEmpty())
+            <div class="pt-4 border-t border-[#E2E8F0]">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-2.5">
+                    Kecamatan Prioritas DKI Jakarta ({{ $priorityDkiDistricts->count() }} Titik Utama)
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    @foreach($priorityDkiDistricts as $pd)
+                        <a href="{{ url('/jasa-saluran-mampet/' . $pd['city_slug'] . '/' . $pd['slug']) }}"
+                           class="bg-white hover:bg-[#059669] text-[#0F172A] hover:text-white border border-[#E2E8F0] hover:border-[#059669] rounded-md px-2.5 py-1 text-xs font-semibold transition-colors">
+                            {{ $pd['name'] }}
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+            @endif
+        </div>
+    </section>
+    @endif
+
+    {{-- 2. ALL 8 PROVINCES SSR DIRECTORY GRID (HUB -> CITY ONLY, ANTI LINK BLOAT) --}}
     <section class="py-10 sm:py-14 bg-[#F8FAFC]" aria-labelledby="network-heading">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -318,28 +385,16 @@ $directorySchema = [
                                     Melayani {{ $displayDistricts->count() }} kecamatan {{ $indexableCount > 0 ? "({$indexableCount} prioritas)" : '' }} tanpa bongkar lantai.
                                 </p>
 
-                                @if($displayDistricts->isNotEmpty())
-                                <details class="group border-t border-[#E2E8F0] pt-2">
-                                    <summary class="text-xs font-bold text-[#059669] hover:text-[#047857] cursor-pointer flex items-center justify-between select-none py-1">
-                                        <span>Lihat {{ $displayDistricts->count() }} Kecamatan</span>
-                                        <span class="group-open:rotate-180 transition-transform text-xs shrink-0">&darr;</span>
-                                    </summary>
-
-                                    <div class="flex flex-wrap gap-1.5 mt-2 pt-2 border-t border-slate-100 max-h-40 overflow-y-auto pr-1">
-                                        @foreach($displayDistricts as $dist)
-                                            <a href="{{ url('/jasa-saluran-mampet/' . $city->slug . '/' . $dist->slug) }}"
-                                               class="bg-[#F8FAFC] hover:bg-emerald-50 text-[#475569] hover:text-[#059669] border border-[#E2E8F0] hover:border-[#059669] rounded-md px-2 py-1 text-[11px] font-medium transition-colors">
-                                                {{ $dist->name }}
-                                            </a>
-                                        @endforeach
-                                    </div>
-                                </details>
-                                @endif
+                                <p x-show="norm(search).length > 0 && haystackMatchesDistrict(@js($cityHaystack))"
+                                   x-cloak
+                                   class="text-[11px] font-semibold text-[#059669] bg-emerald-50 border border-emerald-200 rounded-md px-2.5 py-1">
+                                    Mencakup kecamatan yang Anda cari &mdash; buka halaman {{ $city->name }} untuk melihat daftar kecamatan.
+                                </p>
                             </div>
 
                             <a href="{{ route('area.city', $city->slug) }}"
                                class="mt-3 w-full bg-[#0F172A] hover:bg-[#059669] text-white font-bold text-xs py-2.5 px-3 rounded-lg text-center inline-flex items-center justify-center gap-1.5 transition-colors">
-                                <span>Halaman {{ $city->name }}</span>
+                                <span>{{ $city->name }} ({{ $displayDistricts->count() }} Kec.)</span>
                                 <span>&rarr;</span>
                             </a>
                         </div>

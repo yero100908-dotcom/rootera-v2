@@ -11,6 +11,7 @@ use App\Models\District;
 use App\Services\Seo\ContentScoreCalculator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class DistrictController extends Controller
@@ -47,6 +48,7 @@ class DistrictController extends Controller
     public function store(DistrictRequest $request): RedirectResponse
     {
         $district = District::create($request->validated());
+        $this->invalidateDistrictCache($district);
 
         return redirect()->route('admin.districts.edit', $district)
             ->with('success', "Kecamatan {$district->name} dibuat. Skor konten: {$district->content_score}/100.");
@@ -64,8 +66,13 @@ class DistrictController extends Controller
 
     public function update(DistrictRequest $request, District $district): RedirectResponse
     {
+        $oldCityId = $district->city_id;
+        $oldCitySlug = $district->city?->slug;
+        $oldSlug = $district->slug;
+
         $district->update($request->validated());
         $district->refresh();
+        $this->invalidateDistrictCache($district, $oldCitySlug, $oldSlug, $oldCityId);
 
         return redirect()->route('admin.districts.edit', $district)
             ->with('success', "Kecamatan {$district->name} diperbarui. Skor konten: {$district->content_score}/100.");
@@ -74,7 +81,12 @@ class DistrictController extends Controller
     public function destroy(District $district): RedirectResponse
     {
         $name = $district->name;
+        $citySlug = $district->city?->slug;
+        $provinceSlug = $district->city?->province?->slug;
+        $slug = $district->slug;
         $district->delete();
+
+        $this->forgetCacheKeys($citySlug, $slug, $provinceSlug);
 
         return redirect()->route('admin.districts.index')->with('success', "Kecamatan {$name} dihapus.");
     }
@@ -83,6 +95,7 @@ class DistrictController extends Controller
     {
         $district->is_indexable = !$district->is_indexable;
         $district->save();
+        $this->invalidateDistrictCache($district);
 
         return back()->with('success', $district->is_indexable
             ? "{$district->name} sekarang INDEX."
@@ -95,5 +108,35 @@ class DistrictController extends Controller
         return response()->json(
             $city->districts()->get(['id', 'name'])
         );
+    }
+
+    protected function invalidateDistrictCache(District $district, ?string $oldCitySlug = null, ?string $oldSlug = null, ?int $oldCityId = null): void
+    {
+        $district->loadMissing('city.province');
+        $citySlug = $district->city?->slug;
+        $provinceSlug = $district->city?->province?->slug;
+
+        $this->forgetCacheKeys($citySlug, $district->slug, $provinceSlug);
+
+        if ($oldCitySlug && ($oldCitySlug !== $citySlug || $oldSlug !== $district->slug || ($oldCityId && $oldCityId !== $district->city_id))) {
+            $oldProvinceSlug = $oldCityId ? City::with('province:id,slug')->find($oldCityId)?->province?->slug : null;
+            $this->forgetCacheKeys($oldCitySlug, $oldSlug, $oldProvinceSlug);
+        }
+    }
+
+    protected function forgetCacheKeys(?string $citySlug, ?string $districtSlug, ?string $provinceSlug = null): void
+    {
+        if ($citySlug && $districtSlug) {
+            Cache::forget("pseo_district_show_v10_{$citySlug}_{$districtSlug}");
+        }
+        if ($citySlug) {
+            Cache::forget("pseo_city_show_v13_{$citySlug}");
+            Cache::forget("diagnostic_districts_v1_{$citySlug}");
+        }
+        if ($provinceSlug) {
+            Cache::forget("area_region_v5_{$provinceSlug}");
+        }
+        Cache::forget('area_directory_index_v5');
+        Cache::forget('sitemap_districts_xml_v5');
     }
 }

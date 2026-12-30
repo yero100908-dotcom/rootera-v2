@@ -112,7 +112,7 @@ class CommercialSectorController extends Controller
      */
     public function showSectorCity(string $sectorSlug, string $citySlug)
     {
-        $cacheKey = "sector_city_v5_{$sectorSlug}_{$citySlug}";
+        $cacheKey = "sector_city_v6_{$sectorSlug}_{$citySlug}";
 
         $html = Cache::remember($cacheKey, 86400, function () use ($sectorSlug, $citySlug) {
             $sector = ServiceSector::where('slug', $sectorSlug)
@@ -148,11 +148,15 @@ class CommercialSectorController extends Controller
 
             $faqs = Faq::where('is_active', true)->take(4)->get();
 
+            $tier1Slugs = config('seo.tier1_city_slugs', []);
+            $isIndexable = in_array($city->slug, $tier1Slugs, true);
+
             $seo = [
-                'title'       => "Jasa Plumbing {$sector->sector_name} di {$city->full_name} - Rootera B2B",
-                'description' => "Spesialis pelancaran pipa tersumbat & kontrak maintenance {$sector->sector_name} di {$city->full_name}. Layanan darurat 24 Jam, Faktur Pajak PPN & garansi resmi.",
-                'canonical'   => url("/sektor-plumbing/{$sector->slug}/{$city->slug}"),
-                'og_image'    => $sector->image_url,
+                'title'        => $this->buildSectorCityTitle($sector->sector_name, $city->full_name),
+                'description'  => $this->buildSectorCityDescription($sector->sector_name, $city->full_name),
+                'canonical'    => url("/sektor-plumbing/{$sector->slug}/{$city->slug}"),
+                'og_image'     => $sector->image_url,
+                'is_indexable' => $isIndexable,
             ];
 
             return view('pages.b2b.sector-detail', compact(
@@ -169,6 +173,44 @@ class CommercialSectorController extends Controller
         });
 
         return response($html);
+    }
+
+    protected function buildSectorCityTitle(string $sectorName, string $cityFullName): string
+    {
+        $shortSector = trim((string) preg_split('/[,&]/', $sectorName)[0]);
+        $candidates = [
+            "Plumbing B2B {$sectorName} {$cityFullName} | Rootera",
+            "Plumbing B2B {$shortSector} {$cityFullName} | Rootera",
+            "Plumbing {$shortSector} {$cityFullName} | Rootera",
+            "Plumbing {$shortSector} | Rootera",
+        ];
+
+        foreach ($candidates as $candidate) {
+            if (mb_strlen($candidate) <= 60) {
+                return $candidate;
+            }
+        }
+
+        return mb_strimwidth("Plumbing {$shortSector} {$cityFullName} | Rootera", 0, 60, '');
+    }
+
+    protected function buildSectorCityDescription(string $sectorName, string $cityFullName): string
+    {
+        $candidates = [
+            "Jasa pelancaran saluran & maintenance B2B {$sectorName} di {$cityFullName} 24 jam. Hydro-jetting, tanpa bongkar & e-Faktur PPN. Hubungi kami!",
+            "Plumbing & maintenance saluran {$sectorName} di {$cityFullName} 24 jam. Hydro-jetting tanpa bongkar, respon cepat & Faktur Pajak PPN.",
+            "Layanan saluran mampet B2B {$sectorName} di {$cityFullName}. Hydro-jetting & mesin spiral tanpa bongkar, siap kontrak & Faktur Pajak.",
+        ];
+
+        foreach ($candidates as $candidate) {
+            $len = mb_strlen($candidate);
+            if ($len >= 130 && $len <= 158) {
+                return $candidate;
+            }
+        }
+
+        $base = $candidates[0];
+        return mb_strlen($base) > 158 ? mb_strimwidth($base, 0, 155, '...') : $base;
     }
 
     /**

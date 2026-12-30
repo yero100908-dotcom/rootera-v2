@@ -34,7 +34,7 @@ class ClusterSeoController extends Controller
 
     public function show(string $clusterSlug): Response
     {
-        $cacheKey = "cluster_show_v2_{$clusterSlug}";
+        $cacheKey = "cluster_show_v3_{$clusterSlug}";
 
         $html = Cache::remember($cacheKey, 3600, function () use ($clusterSlug): string {
             /** @var ResidentialCluster $cluster */
@@ -102,10 +102,16 @@ class ClusterSeoController extends Controller
                 $this->schemaGenerator->getFaqSchema($faqArr),
             ];
 
-            $metaTitle       = $cluster->meta_title
-                ?? "Jasa Tukang Pipa {$cluster->name} | Rootera Plumbing 24 Jam";
+            $metaTitle = $this->resolveClusterMetaTitle($cluster);
             $metaDescription = $cluster->meta_description
-                ?? "Layanan pipa mampet dan instalasi plumbing profesional di {$cluster->name}. Teknisi tersertifikasi, harga transparan, estimasi tiba cepat.";
+                ?? "Jasa saluran & pipa mampet khusus perumahan {$cluster->name} tanpa bongkar keramik. Teknisi siaga 24 jam, metode mesin spiral & hydro-jetting.";
+
+            $seo = [
+                'title'        => $metaTitle,
+                'description'  => $metaDescription,
+                'canonical'    => $canonicalUrl,
+                'is_indexable' => true,
+            ];
 
             return view('pages.cluster-landing', compact(
                 'cluster',
@@ -115,6 +121,7 @@ class ClusterSeoController extends Controller
                 'canonicalUrl',
                 'metaTitle',
                 'metaDescription',
+                'seo',
             ))->render();
         });
 
@@ -127,7 +134,7 @@ class ClusterSeoController extends Controller
 
     public function service(string $clusterSlug, string $categorySlug): Response
     {
-        $cacheKey = "cluster_service_v3_{$clusterSlug}_{$categorySlug}";
+        $cacheKey = "cluster_service_v4_{$clusterSlug}_{$categorySlug}";
 
         $html = Cache::remember($cacheKey, 3600, function () use ($clusterSlug, $categorySlug): string {
             $cluster = ResidentialCluster::with(['city.province', 'district'])
@@ -233,11 +240,27 @@ class ClusterSeoController extends Controller
             $heroHeadline = $this->spintaxService->generateHeroHeadline($category->name, $cluster->name, $seedKey, $category->id);
             $heroSubtitle = $this->spintaxService->generateHeroSubtitle($category->name, $cluster->name, $cluster->estimated_arrival ?? '20–40 menit', $seedKey, $category->id);
 
-            $metaTitle       = "{$category->name} di {$cluster->name} | Rootera Plumbing";
+            $metaTitle       = "{$category->name} Perumahan {$cluster->name} | Rootera";
+            if (mb_strlen($metaTitle) > 60) {
+                $shortCluster = $cluster->short_name ?: $cluster->name;
+                $metaTitle = "{$category->name} {$shortCluster} | Rootera";
+            }
+            if (mb_strlen($metaTitle) > 60) {
+                $metaTitle = mb_strimwidth($metaTitle, 0, 60, '');
+            }
             $waDisplay = config('rootera.telephone', '+6281385404000');
             $metaDescription = $isCctv
-                ? "Layanan {$category->name} di kawasan {$cluster->name}. Pemeriksaan visual pipa kamera HD tanpa bongkar, estimasi terbuka. {$waDisplay}."
-                : "Jasa {$category->name} profesional di kawasan {$cluster->name}. Teknisi berpengalaman, estimasi jelas di awal, garansi pekerjaan. {$waDisplay}.";
+                ? "Layanan {$category->name} di perumahan {$cluster->name}. Pemeriksaan visual pipa kamera HD tanpa bongkar, estimasi terbuka. {$waDisplay}."
+                : "Jasa {$category->name} profesional di perumahan {$cluster->name}. Teknisi berpengalaman, estimasi jelas di awal, garansi pekerjaan. {$waDisplay}.";
+
+            // Thin cluster × service intersections are kept 200 OK for UX but set noindex, follow
+            // so link equity consolidates on the parent cluster & district pages.
+            $seo = [
+                'title'        => $metaTitle,
+                'description'  => $metaDescription,
+                'canonical'    => $canonicalUrl,
+                'is_indexable' => false,
+            ];
 
             return view('pages.cluster-service', compact(
                 'cluster',
@@ -252,9 +275,38 @@ class ClusterSeoController extends Controller
                 'copyAliases',
                 'heroHeadline',
                 'heroSubtitle',
+                'seo',
             ))->render();
         });
 
         return response($html);
+    }
+
+    /**
+     * Resolve housing-complex-specific Meta Title (<= 60 characters)
+     * to differentiate cluster intent from general district pages.
+     */
+    protected function resolveClusterMetaTitle(ResidentialCluster $cluster): string
+    {
+        $custom = trim(strip_tags((string) ($cluster->meta_title ?? '')));
+        if ($custom !== '' && mb_strlen($custom) >= 20 && mb_strlen($custom) <= 60 && stripos($custom, 'perumahan') !== false) {
+            return $custom;
+        }
+
+        $short = trim((string) ($cluster->short_name ?: $cluster->name));
+        $candidates = [
+            "Jasa Saluran Mampet Perumahan {$cluster->name} | Rootera",
+            "Jasa Saluran Mampet Perumahan {$short} | Rootera",
+            "Saluran Mampet Perumahan {$short} | Rootera",
+            "Saluran Mampet {$short} | Rootera",
+        ];
+
+        foreach ($candidates as $candidate) {
+            if (mb_strlen($candidate) <= 60) {
+                return $candidate;
+            }
+        }
+
+        return mb_strimwidth("Saluran Mampet {$short} | Rootera", 0, 60, '');
     }
 }

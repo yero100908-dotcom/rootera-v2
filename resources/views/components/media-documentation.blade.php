@@ -101,7 +101,7 @@ if (!empty($projectShowcases) && (is_countable($projectShowcases) && count($proj
             'tool_used'   => 'Kamera CCTV Endoskopi 1080p',
             'pipe_specs'  => 'Pipa PVC 4 Inch',
             'pipe_length' => '25 Meter',
-            'warranty_days' => 30,
+            'warranty_days' => null,
             'completion_time' => '35 Menit',
             'width'       => 600,
             'height'      => 375,

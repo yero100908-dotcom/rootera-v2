@@ -239,25 +239,6 @@ class ServiceAliasSeeder extends Seeder
 
             'got-saluran-pembuangan' => [
                 [
-                    'keyword'         => 'kuras toren air',
-                    'slug'            => 'kuras-toren-air',
-                    'intent'          => 'transactional',
-                    'usage'           => 'landing_page',
-                    'search_volume'   => 2600,
-                    'intro_override'  => 'Layanan kuras toren penampungan air dan pembersihan endapan lumpur bak kontrol pembuangan rumah agar air kembali jernih, higienis, dan bebas lumut.',
-                    'faq_overrides'   => [
-                        [
-                            'question' => 'Berapa kali sebaiknya toren air dikuras?',
-                            'answer'   => 'Idealnya toren air dikuras secara berkala setiap 3 hingga 6 bulan sekali untuk mencegah lumut tebal, endapan karat pipa, dan bakteri kotor.',
-                        ],
-                        [
-                            'question' => 'Apakah pembersihan toren menggunakan bahan kimia berbahaya?',
-                            'answer'   => 'Tidak. Kami menggunakan pembersihan mekanis water jet bertekanan dan bahan pembersih ramah lingkungan yang aman untuk instalasi air bersih keluarga.',
-                        ],
-                    ],
-                    'is_active'       => true,
-                ],
-                [
                     'keyword'         => 'talang air hujan meluap',
                     'slug'            => 'talang-air-hujan-meluap',
                     'intent'          => 'problem',

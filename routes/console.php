@@ -19,6 +19,6 @@ Schedule::command('seo:push-indexnow --limit=500')
     ->dailyAt('02:30')
     ->withoutOverlapping()
     ->runInBackground();
-Schedule::command('seo:warmup-cache --limit=300')->dailyAt('03:00');
+Schedule::command('seo:warmup-cache --limit=600')->dailyAt('03:00');
 
 

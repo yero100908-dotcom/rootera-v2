@@ -138,9 +138,18 @@ class SitemapController extends Controller
         $this->prepareCanonicalUrls();
         $content = Cache::remember(self::CACHE_KEYS['sitemap_services'], 86400, function () {
             $categories = ServiceCategory::where('is_active', true)->get();
-            $cities = City::where('is_active', true)->whereNotIn('slug', $this->aliasSlugs)->get();
+            $tier1Slugs = config('seo.tier1_city_slugs', []);
+            $cities = City::where('is_active', true)
+                ->whereNotIn('slug', $this->aliasSlugs)
+                ->whereIn('slug', $tier1Slugs)
+                ->get();
             $sectors = ServiceSector::where('is_active', true)->get();
-            $aliases = \App\Models\ServiceAlias::active()->landingPage()->with('serviceCategory')->get();
+            $aliases = \App\Models\ServiceAlias::active()
+                ->landingPage()
+                ->where('slug', 'not like', '%kuras-toren%')
+                ->where('slug', 'not like', '%cuci-toren%')
+                ->with('serviceCategory')
+                ->get();
 
             return view('sitemap-services', compact('categories', 'cities', 'sectors', 'aliases'))->render();
         });
@@ -156,8 +165,10 @@ class SitemapController extends Controller
         $this->prepareCanonicalUrls();
         $content = Cache::remember(self::CACHE_KEYS['sitemap_cities'], 86400, function () {
             $cities = City::where('is_active', true)->whereNotIn('slug', $this->aliasSlugs)->orderBy('sort_order')->orderBy('name')->get();
+            $tier1Slugs = config('seo.tier1_city_slugs', []);
+            $tier1Cities = $cities->whereIn('slug', $tier1Slugs)->values();
             $propertyTypes = PropertyType::where('is_active', true)->get();
-            return view('sitemap-cities', compact('cities', 'propertyTypes'))->render();
+            return view('sitemap-cities', compact('cities', 'tier1Cities', 'propertyTypes'))->render();
         });
 
         return response(trim($content), 200)->header('Content-Type', 'text/xml; charset=utf-8');
@@ -178,9 +189,7 @@ class SitemapController extends Controller
                         ->orderBy('name');
                 }])
                 ->get();
-            $categories = ServiceCategory::where('is_active', true)->get();
-
-            return view('sitemap-districts', compact('cities', 'categories'))->render();
+            return view('sitemap-districts', compact('cities'))->render();
         });
 
         return response(trim($content), 200)->header('Content-Type', 'text/xml; charset=utf-8');
@@ -254,37 +263,11 @@ class SitemapController extends Controller
     {
         $this->prepareCanonicalUrls();
         $content = Cache::remember(self::CACHE_KEYS['sitemap_clusters'], 86400, function () {
-            $clusters   = ResidentialCluster::indexable()->orderBy('sort_order')->get();
-            $categories = ServiceCategory::where('is_active', true)->orderBy('sort_order')->get();
+            $clusters = ResidentialCluster::indexable()->orderBy('sort_order')->get();
 
-            return view('sitemap-clusters', compact('clusters', 'categories'))->render();
+            return view('sitemap-clusters', compact('clusters'))->render();
         });
 
         return response(trim($content), 200)->header('Content-Type', 'text/xml; charset=utf-8');
-    }
-
-    /**
-     * Serve an artisan-generated static sitemap XML file from public/.
-     * Works for: /sitemap-static.xml, /sitemap-pseo.xml, /sitemap-articles.xml
-     * Falls back to a 503 with an XML error body if the file hasn't been generated yet.
-     */
-    public function serveStaticFile(\Illuminate\Http\Request $request): Response
-    {
-        // Derive filename from request path: /sitemap-static.xml -> sitemap-static.xml
-        $filename = ltrim($request->path(), '/');
-        $filepath = public_path($filename);
-
-        if (!file_exists($filepath) || filesize($filepath) === 0) {
-            \Illuminate\Support\Facades\Artisan::call('sitemap:generate');
-        }
-
-        if (!file_exists($filepath) || filesize($filepath) === 0) {
-            $xml = '<?xml version="1.0" encoding="UTF-8"?>'
-                 . '<error>Sitemap not yet generated. Run: php artisan sitemap:generate</error>';
-            return response($xml, 503)->header('Content-Type', 'text/xml; charset=utf-8');
-        }
-
-        $content = file_get_contents($filepath);
-        return response($content, 200)->header('Content-Type', 'text/xml; charset=utf-8');
     }
 }

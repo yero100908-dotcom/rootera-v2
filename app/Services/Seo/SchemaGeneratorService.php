@@ -74,7 +74,7 @@ class SchemaGeneratorService
             ? url("/jasa-saluran-mampet/{$city->slug}")
             : url('/');
 
-        // Resolve address from City model (physical branch) or HQ when no city passed
+        // Resolve address from City model (verified physical branch) or HQ when no city passed
         $hasRealPhysicalBranch = $city === null
             || ((bool) ($city->has_physical_branch ?? false)
                 && !empty($city->street_address)
@@ -98,9 +98,11 @@ class SchemaGeneratorService
             }
         }
 
-        // AggregateRating: use city-specific values when available, else defaults
-        $ratingValue = ($city && $city->rating_value > 0) ? (float) $city->rating_value : 5.0;
-        $reviewCount = ($city && $city->review_count > 0) ? (int) $city->review_count : 127;
+        // Centralized AggregateRating policy: omit hardcoded rating on programmatic pages
+        $ratingCfg = config('seo.aggregate_rating', []);
+        $emitRating = $city === null
+            ? (bool) ($ratingCfg['emit_on_home'] ?? false)
+            : (bool) ($ratingCfg['emit_on_city_district'] ?? false);
 
         // AreaServed: primary City + neighbouring ServiceAreas from DB
         $areaServed = [];
@@ -151,13 +153,6 @@ class SchemaGeneratorService
                 'longitude' => $lng,
             ],
             'areaServed' => $areaServed,
-            'aggregateRating' => [
-                '@type'       => 'AggregateRating',
-                'ratingValue' => $ratingValue,
-                'reviewCount' => $reviewCount,
-                'bestRating'  => 5,
-                'worstRating' => 1,
-            ],
             'openingHoursSpecification' => [
                 '@type'     => 'OpeningHoursSpecification',
                 'dayOfWeek' => [
@@ -177,6 +172,23 @@ class SchemaGeneratorService
 
         if ($hasRealPhysicalBranch) {
             $schema['address'] = array_merge(['@type' => 'PostalAddress'], $address);
+        } else {
+            $schema['address'] = [
+                '@type'           => 'PostalAddress',
+                'addressLocality' => $city->name,
+                'addressRegion'   => $city->province->name ?? 'Indonesia',
+                'addressCountry'  => 'ID',
+            ];
+        }
+
+        if ($emitRating) {
+            $schema['aggregateRating'] = [
+                '@type'       => 'AggregateRating',
+                'ratingValue' => (string) ($ratingCfg['rating_value'] ?? '4.9'),
+                'reviewCount' => (string) ($ratingCfg['review_count'] ?? '120'),
+                'bestRating'  => (string) ($ratingCfg['best_rating'] ?? '5'),
+                'worstRating' => (string) ($ratingCfg['worst_rating'] ?? '1'),
+            ];
         }
 
         return $schema;

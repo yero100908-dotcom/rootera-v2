@@ -81,6 +81,7 @@ class GalleryController extends Controller
         $validated['published_at'] = now();
 
         Gallery::create($validated);
+        Gallery::bumpShowcaseCacheVersion();
 
         return redirect()->route('admin.gallery.index')
             ->with('success', 'Dokumentasi proyek galeri baru berhasil ditambahkan.');
@@ -130,6 +131,7 @@ class GalleryController extends Controller
         $validated['is_featured'] = $request->boolean('is_featured');
 
         $gallery->update($validated);
+        Gallery::bumpShowcaseCacheVersion();
 
         return redirect()->route('admin.gallery.index')
             ->with('success', 'Data galeri proyek berhasil diperbarui.');
@@ -142,6 +144,7 @@ class GalleryController extends Controller
         $webpService->deleteIfExists($gallery->before_image_path);
 
         $gallery->delete();
+        Gallery::bumpShowcaseCacheVersion();
 
         return redirect()->route('admin.gallery.index')
             ->with('success', 'Data galeri berhasil dihapus.');
@@ -150,12 +153,14 @@ class GalleryController extends Controller
     public function toggleActive(Gallery $gallery)
     {
         $gallery->update(['is_active' => !$gallery->is_active]);
+        Gallery::bumpShowcaseCacheVersion();
         return redirect()->back()->with('success', 'Status visibilitas galeri diperbarui.');
     }
 
     public function toggleFeatured(Gallery $gallery)
     {
         $gallery->update(['is_featured' => !$gallery->is_featured]);
+        Gallery::bumpShowcaseCacheVersion();
         return redirect()->back()->with('success', 'Status proyek unggulan diperbarui.');
     }
 }

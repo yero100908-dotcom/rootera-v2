@@ -6,6 +6,7 @@
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
     {{-- ── Cluster landing pages (/area-perumahan/{slug}) ── --}}
+    {{-- Cluster × Category intersection pages are noindex, follow and intentionally omitted --}}
     @foreach($clusters as $cluster)
     <url>
         <loc>{{ url("/area-perumahan/{$cluster->slug}") }}</loc>
@@ -13,18 +14,6 @@
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
-    @endforeach
-
-    {{-- ── Cluster × Category intersection pages ─────────── --}}
-    @foreach($clusters as $cluster)
-        @foreach($categories as $cat)
-        <url>
-            <loc>{{ url("/area-perumahan/{$cluster->slug}/{$cat->slug}") }}</loc>
-            <lastmod>{{ ($cluster->updated_at ?? now())->tz('UTC')->toAtomString() }}</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.55</priority>
-        </url>
-        @endforeach
     @endforeach
 
 </urlset>

@@ -24,8 +24,11 @@
     </url>
     @endforeach
 
-    {{-- Property Types Landing Pages --}}
+    {{-- Property Types Landing Pages (Tier-1 Cities Only to Prevent Crawl Bloat) --}}
     @if(isset($propertyTypes))
+    @php
+        $propCityList = isset($tier1Cities) ? $tier1Cities : $cities;
+    @endphp
     @foreach ($propertyTypes as $prop)
     <url>
         <loc>{{ url("/solusi-properti/{$prop->slug}") }}</loc>
@@ -33,7 +36,7 @@
         <changefreq>weekly</changefreq>
         <priority>0.85</priority>
     </url>
-        @foreach ($cities as $city)
+        @foreach ($propCityList as $city)
         <url>
             <loc>{{ url("/solusi-properti/{$prop->slug}/{$city->slug}") }}</loc>
             <lastmod>{{ ($city->updated_at ?? now())->tz('UTC')->toAtomString() }}</lastmod>

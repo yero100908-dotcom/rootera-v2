@@ -105,7 +105,7 @@ class PropertyTypeController extends Controller
      */
     public function showCity(string $slug, string $citySlug)
     {
-        $html = Cache::remember("property_city_v5_{$slug}_{$citySlug}", 86400, function () use ($slug, $citySlug) {
+        $html = Cache::remember("property_city_v6_{$slug}_{$citySlug}", 86400, function () use ($slug, $citySlug) {
             $property = PropertyType::where('slug', $slug)
                 ->where('is_active', true)
                 ->firstOrFail();
@@ -144,11 +144,15 @@ class PropertyTypeController extends Controller
 
             $faqs = Faq::where('is_active', true)->take(4)->get();
 
+            $tier1Slugs = config('seo.tier1_city_slugs', []);
+            $isIndexable = in_array($city->slug, $tier1Slugs, true);
+
             $seo = [
-                'title'       => "Jasa Pelancaran Saluran Mampet {$property->name} di {$city->full_name} - Rootera",
-                'description' => "Tukang pelancar saluran tersumbat terdekat untuk {$property->name} di {$city->full_name}. Respon cepat ({$city->estimated_arrival}), tanpa bongkar ubin, & garansi resmi 30 hari.",
-                'canonical'   => url("/solusi-properti/{$property->slug}/{$city->slug}"),
-                'og_image'    => asset('images/JnJ.webp'),
+                'title'        => $this->buildPropertyCityTitle($property->name, $city->full_name),
+                'description'  => $this->buildPropertyCityDescription($property->name, $city->full_name),
+                'canonical'    => url("/solusi-properti/{$property->slug}/{$city->slug}"),
+                'og_image'     => asset('images/JnJ.webp'),
+                'is_indexable' => $isIndexable,
             ];
 
             return view('pages.property.show', compact(
@@ -166,5 +170,43 @@ class PropertyTypeController extends Controller
         });
 
         return response($html);
+    }
+
+    protected function buildPropertyCityTitle(string $propertyName, string $cityFullName): string
+    {
+        $shortProp = trim((string) explode('&', $propertyName)[0]);
+        $candidates = [
+            "Pipa Mampet {$propertyName} {$cityFullName} | Rootera",
+            "Pipa Mampet {$shortProp} {$cityFullName} | Rootera",
+            "Saluran Mampet {$shortProp} {$cityFullName} | Rootera",
+            "Pipa Mampet {$shortProp} | Rootera",
+        ];
+
+        foreach ($candidates as $candidate) {
+            if (mb_strlen($candidate) <= 60) {
+                return $candidate;
+            }
+        }
+
+        return mb_strimwidth("Pipa Mampet {$shortProp} {$cityFullName} | Rootera", 0, 60, '');
+    }
+
+    protected function buildPropertyCityDescription(string $propertyName, string $cityFullName): string
+    {
+        $candidates = [
+            "Jasa saluran & pipa mampet {$propertyName} di {$cityFullName} tanpa bongkar keramik. Ditangani mesin spiral & hydro-jetting 24 jam. Hubungi kami!",
+            "Saluran & pipa mampet {$propertyName} di {$cityFullName} tanpa bongkar lantai. Mesin spiral & hydro-jetting 24 jam. Konsultasi via WhatsApp!",
+            "Jasa pipa mampet {$propertyName} di {$cityFullName} tanpa bongkar keramik. Respon cepat 24 jam dengan mesin spiral & hydro-jetting.",
+        ];
+
+        foreach ($candidates as $candidate) {
+            $len = mb_strlen($candidate);
+            if ($len >= 130 && $len <= 158) {
+                return $candidate;
+            }
+        }
+
+        $base = $candidates[0];
+        return mb_strlen($base) > 158 ? mb_strimwidth($base, 0, 155, '...') : $base;
     }
 }
